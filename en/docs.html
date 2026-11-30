@@ -505,20 +505,21 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </table>
       <p>The agent flow canvas shows the resulting topology: which ingresses, guardrails, tools and data sources sit around the Agent.</p>
       <h3>Scripts</h3>
-      <p>Non-interactive Python that runs in a fresh Firecracker VM with no network card attached. A script declares validated JSON input parameters and keeps versions, run history and console output. Runs are admitted as durable background jobs; stopping, timing out or finishing tears the VM down. Scripts can call Agents and use integrations such as Jina Reader, SSH and TypeSafe. MCP integrations are not available to Scripts. Scripts can be scheduled directly; for observable steps and a form that users run themselves, build a Workflow. Script access follows role assignments: <code>resource_viewer</code> can inspect a script and its runs, <code>resource_editor</code> can edit it, and <code>resource_publisher</code> can publish it.</p>
-      <figure class="doc-fig"><div class="shot"><img src="/assets/docs/scripting-agents.png" alt="The Python script editor in Scripting with syntax checking and the Run, Agents &amp; Integrations, Settings and Versions tabs" loading="lazy"></div><figcaption><span class="fc-tag">Scripts</span><span>A Python script with the Agents and integrations it is allowed to call. The Assistant can write the draft, run it and fix errors from the logs.</span></figcaption></figure>
+      <p>Python tools that only an Agent calls. A Script runs in a fresh Firecracker VM, takes validated JSON arguments from the model and returns a typed result; it keeps versions, run history and console output. It can use integrations such as Jina Reader, SSH and TypeSafe, and with <strong>Access to Agent files (/scratch)</strong> it can read or change the calling conversation's workspace. A Script does not call Agents, has no constants or File parameters and is not scheduled; those belong to Workflows. MCP integrations are not available to Scripts. The editor has four tabs: Code, Run, Settings and Versions. Script access follows role assignments: <code>resource_viewer</code> can inspect a script and its runs, <code>resource_editor</code> can edit it, and <code>resource_publisher</code> can publish it.</p>
+      <figure class="doc-fig"><div class="shot"><img src="/assets/docs/scripting-agents.png" alt="The Python script editor in Scripting with syntax checking" loading="lazy"></div><figcaption><span class="fc-tag">Scripts</span><span>A Python script and the integrations it may use. The Assistant can write the draft, run it and fix errors from the logs.</span></figcaption></figure>
       <h3>Workflows</h3>
-      <p>Python workflows with observable steps, for processes that users run themselves. Define the inputs in the editor and preview the form as you edit. <strong>Run</strong> starts the saved draft or a published version, and steps appear as they execute; a diagram shows the possible paths and highlights the steps a run has recorded. Publishing freezes code, parameters, Agent versions and integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
+      <p>Processes that people or the Scheduler start. A <strong>Simple workflow</strong> is a procedure for one Agent in plain words: a start form, files and fixed result fields, with no code. A <strong>Full workflow</strong> is a Python process in steps that calls Agents and integrations and takes files. Define the inputs in the editor and preview the form as you edit. <strong>Run</strong> starts the saved draft or a published version, and steps appear as they execute; a diagram shows the possible paths and highlights the steps a run has recorded. Publishing freezes code, parameters, Agent versions and integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
       <h3>Integrations</h3>
       <p>Connections to external services whose credentials stay on the host. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a>.</p>
       <table class="doc-table">
         <thead><tr><th>Integration</th><th>Used by</th></tr></thead>
         <tbody>
-          <tr><td class="key">Jina Reader</td><td>Agents, Python scripts, linked knowledge sources and the Assistant. Reads web pages as text.</td></tr>
-          <tr><td class="key">Brave Search</td><td>Agents, Python scripts and the Assistant. Web search.</td></tr>
-          <tr><td class="key">SSH</td><td>Python scripts only. Remote commands with host-managed keys and audited connections.</td></tr>
+          <tr><td class="key">Jina Reader</td><td>Agents, Scripts, Workflows, linked knowledge sources and the Assistant. Reads web pages as text.</td></tr>
+          <tr><td class="key">Brave Search</td><td>Agents, Scripts, Workflows and the Assistant. Web search.</td></tr>
+          <tr><td class="key">SSH</td><td>Scripts and Workflows only. Remote commands with host-managed keys and audited connections.</td></tr>
           <tr><td class="key">PostgreSQL</td><td>Datasets only. The read-only source for <strong>Refresh from source</strong>; never a tool for Agents or Scripts.</td></tr>
-          <tr><td class="key">TypeSafe</td><td>Python scripts only. Classification, yes/no questions and scoring; up to 64 HTTP calls per run, audited without bodies or credentials.</td></tr>
+          <tr><td class="key">IMAP</td><td>Scripts and Workflows only, read-only. <strong>Create receive Workflow</strong> sets up a Workflow that reads new mail on a schedule.</td></tr>
+          <tr><td class="key">TypeSafe</td><td>Scripts and Workflows only. Classification, yes/no questions and scoring; up to 64 HTTP calls per run, audited without bodies or credentials.</td></tr>
           <tr><td class="key">MCP</td><td>Agents only. One remote MCP server per integration over Streamable HTTP, with bearer, header or OAuth authentication. Administrators approve the tools Agents may call and choose which calls wait for a person's approval. See <a href="#" onClick="{{ goMcpServer }}">03.4 MCP server</a>.</td></tr>
         </tbody>
       </table>
@@ -536,7 +537,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </table>
       <h2 id="pe-data">Data Sources</h2>
       <h3>Knowledge</h3>
-      <p>Knowledge bases for retrieval-augmented generation (RAG). Sources are uploaded files, linked pages read through Jina Reader, or a website crawled through Firecrawl. A <strong>Website · Firecrawl</strong> source follows links and the sitemap of one site up to a page limit, without other domains, extra subdomains or PDFs; each refresh uses Firecrawl credits, and the key is a Secret of type Firecrawl API key. They are indexed by isolated RAG indexers and retrieved host-side when an Agent answers. A knowledge base keeps versions: <strong>Publish</strong> activates a frozen copy of the current source states, and sources can be shared between bases. Access is granted per base, read-only or read-write.</p>
+      <p>Knowledge bases for retrieval-augmented generation (RAG). Sources are uploaded files, linked pages read through Jina Reader, or a website crawled through Firecrawl. A <strong>Website · Firecrawl</strong> source follows links and the sitemap of one site up to a page limit, without other domains, extra subdomains or PDFs; each refresh uses Firecrawl credits, and the key is a Secret of type Firecrawl API key. They are indexed by isolated RAG indexers and retrieved host-side when an Agent answers. Embeddings come from the built-in multilingual model on the host or from a provider, chosen in Settings → Knowledge Base. A knowledge base keeps versions: <strong>Publish</strong> activates a frozen copy of the current source states, and sources can be shared between bases. Access is granted per base, read-only or read-write.</p>
       <h3>Data &amp; ML</h3>
       <p>Versioned tabular data and the products built from it. Administrators only.</p>
       <table class="doc-table">
@@ -573,10 +574,11 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <tbody>
           <tr><td class="key">API</td><td>OpenAI-compatible endpoint at <code>POST /ingress/{slug}/v1/chat/completions</code>, with API keys, network access rules and its own guardrails</td></tr>
           <tr><td class="key">WebWidget</td><td>A browser chat widget served by the separate chatwidget edge service through a tunnel, with session limits, theming and embed code</td></tr>
+          <tr><td class="key">Voice</td><td>Calls from a browser test call or a PBX over SIP. Local turn detection, speech-to-text and text-to-speech providers chosen per Ingress, and the Agent's published release</td></tr>
         </tbody>
       </table>
       <h3>Scheduler</h3>
-      <p>Scheduled tasks run published Scripts and Workflows. A task holds a name, the Script or Workflow, its parameters, a five-field cron expression and a timezone, and can be enabled or paused. Instead of writing cron by hand you can describe the schedule in plain language (“every Monday at 10:00”) and the Assistant fills in the form; saving applies it.</p>
+      <p>Scheduled tasks run published Workflows; Scripts cannot be scheduled. A task holds a name, the Workflow, its parameters, a five-field cron expression and a timezone, and can be enabled or paused. Instead of writing cron by hand you can describe the schedule in plain language (“every Monday at 10:00”) and the Assistant fills in the form; saving applies it.</p>
       <ul>
         <li>Missed runs coalesce to the latest due time; overlapping executions of the same task are skipped.</li>
         <li>Future runs use the latest published version and the saved parameters. Editing cancels queued executions; running ones continue.</li>
@@ -634,8 +636,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <table class="doc-table">
         <thead><tr><th>Sub-page</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td class="key">Main Settings</td><td>Global default model and output-token limit, chat title and speech-to-text models, and the shared local sidecars: Prompt Guard (the Wolf Defender Small v2 model), the internal PII filter and the token counter</td></tr>
-          <tr><td class="key">Knowledge Base</td><td>Embeddings and chunking defaults</td></tr>
+          <tr><td class="key">Main Settings</td><td>Global default model and output-token limit, chat title and speech-to-text models, and the shared local sidecars: Prompt Guard (the Wolf Defender Small v2 model), the internal PII filter, the token counter, built-in embeddings and voice turn detection</td></tr>
+          <tr><td class="key">Knowledge Base</td><td>Embedding source (built-in embeddings on the host, or a provider's embedding model) and chunking defaults</td></tr>
                     <tr><td class="key">Configuration Assistant</td><td>Its provider and model, and pinned research integrations</td></tr>
           <tr><td class="key">WebWidget</td><td>Session limits shared by all public widgets</td></tr>
           <tr><td class="key">License</td><td>Activation and automatic renewal of the technical token</td></tr>
@@ -644,7 +646,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
       <div class="callout">
         <div class="ct">In short</div>
-        <p>Agents define behaviour and Workflows turn scripts into tools for the whole team; Ingress defines exposure; Guardrails, Tool Profiles and Integrations, including MCP servers, define what an Agent may touch; Knowledge, Data and Ontologies are what it may read; the Scheduler runs Scripts and Workflows on time; the Configuration Assistant helps administrators set all of it up; Budget and Logs record what happened.</p>
+        <p>Agents define behaviour, Scripts give them tools written in code, and Workflows run processes for the whole team; Ingress defines exposure; Guardrails, Tool Profiles and Integrations, including MCP servers, define what an Agent may touch; Knowledge, Data and Ontologies are what it may read; the Scheduler runs Scripts and Workflows on time; the Configuration Assistant helps administrators set all of it up; Budget and Logs record what happened.</p>
       </div>
     </article></sc-if>
 
@@ -653,12 +655,41 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <h1>Release log</h1>
       <p class="lede">Changes in each TakeAny.AI release, newest first. Upgrade notes say what an operator has to do before installing.</p>
 
-      <h2 id="rl-unreleased">Unreleased<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B;margin-left:12px;vertical-align:middle">Next release</span></h2>
+      <h2 id="rl-2026-12-1">v2026.12.1 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
+      <p>Scripts and Workflows get a clear split, Knowledge Bases can embed on the host without a provider, and Agents with many tools load them through a new search. Database migrations run forward at startup; see the upgrade notes.</p>
+
+      <h3>New</h3>
       <ul>
-        <li><strong>Edit message</strong> in Chat: edit any earlier message of your own. The message and everything after it leave the conversation; files and tool actions are not undone, and logs keep the discarded turns. No schema change. See <a href="#" onClick="{{ goPlatformElements }}">Platform elements</a>.</li>
+        <li><strong>Simple workflows.</strong> One Agent follows a procedure written in plain words, with a start form, files and fixed result fields. People or the Scheduler run it, and there is no code to write. <strong>New</strong> in Workflows now offers <strong>Simple workflow</strong> and <strong>Full workflow</strong>; a full workflow stays a Python process in steps with a flow map.</li>
+        <li><strong>Built-in embeddings.</strong> Knowledge Bases can embed with a local model on the host, with no API key or external cost: <code>granite-embedding-97m-multilingual-r2</code>, 384 dimensions, multilingual. Choose it under <strong>Settings → Knowledge Base → Embedding source</strong>. The model reads up to 2,048 tokens per chunk; the source's Knowledge tab counts longer chunks, which full-text search still covers in full.</li>
+        <li><strong>Script access to Agent files.</strong> On a Script's <strong>Settings</strong> tab, <strong>Access to Agent files (/scratch)</strong> is off, read only, or read and write. The Script then works on the workspace of the conversation that calls it, with the caller's own permissions and the same <code>/library</code> rules as the Scratch FS tools. The <strong>Run</strong> tab emulates that workspace for tests.</li>
+        <li><strong>Voice Ingress.</strong> Callers talk to a published Agent from a browser test call or a PBX over SIP. Turn detection runs in a local helper process; speech-to-text and text-to-speech use the providers chosen per Ingress. Calls need <code>transcription.use</code> and <code>speech.use</code> grants on those providers.</li>
+        <li><strong>Mail receive workflows.</strong> <strong>Create receive Workflow</strong> on an IMAP integration creates a Workflow that reads new mail, with a schedule every five minutes and an optional Agent call.</li>
+        <li><strong>Edit message</strong> in Chat: edit any earlier message of your own. The message and everything after it leave the conversation; files and tool actions are not undone, and logs keep the discarded turns.</li>
+        <li><strong>Arrange lists.</strong> Drag a row, or press Alt with the up or down arrow, to reorder Agents, Ingresses, Tool Profiles, Integrations, Data, Knowledge, Scripts, Workflows, Providers, Guardrails and Secrets. The order belongs to your account only.</li>
       </ul>
 
-      <h2 id="rl-2026-11-1">v2026.11.1 · November 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
+      <h3>Improved</h3>
+      <ul>
+        <li><strong>Tool search.</strong> <code>tool_search</code> combines keyword ranking with the built-in multilingual embedding model, so a query in Polish finds a tool described in English. <code>select:name1,name2</code> loads exact names and <code>+word</code> requires a word. On-demand loading now covers MCP tools, Tool Profiles, web integrations and Scripts, and the least recently used tools are unloaded to stay within the up-front limit.</li>
+        <li><strong>Configuration Assistant.</strong> It knows which page and resource you have open, and loads only the tools for that domain, the resources you mention and the tools used earlier in the conversation.</li>
+        <li><strong>Tool descriptions.</strong> Host tools no longer take a <code>help</code> argument; the description and parameter schema are the full contract, which makes definitions smaller. Separate guides remain for Document Renderer, Chart Renderer and Browser Control.</li>
+      </ul>
+
+      <h3>Changed</h3>
+      <ul>
+        <li><strong>Scripts are tools for Agents.</strong> Scripts have their own <strong>Scripts</strong> section in Build and four editor tabs: Code, Run, Settings and Versions. A Script cannot call Agents, has no constants or File parameters, and is not scheduled. Anything people or the Scheduler start, or that calls Agents, is a Workflow.</li>
+        <li><strong>Scheduler</strong> runs published Workflows only.</li>
+        <li><strong>Voice turn detection</strong> has its own switch on System Status, on by default. It cannot be turned off while an enabled Voice Ingress exists.</li>
+      </ul>
+
+      <h3>Upgrade notes</h3>
+      <div class="callout warn">
+        <div class="ct">Check Scripts before upgrading</div>
+        <p>Migrations apply automatically at startup and keep your data. Published Scripts that call Agents, use constants or File parameters, or run on a schedule stop with a clear error after the upgrade; nothing is converted into a Workflow automatically, because that would detach Agent tools and change permissions granted on Scripts. Rebuild those Scripts as Workflows and move their Scheduler tasks before or right after the upgrade.</p>
+      </div>
+
+      <h2 id="rl-2026-11-1">v2026.11.1 · November 2026</h2>
       <p>The first release with a stable database baseline. Installations from earlier versions need a fresh state; see the upgrade notes below.</p>
 
       <h3>New</h3>
@@ -849,7 +880,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
         <li>Data Products have one contract per kind: <code>takeany.operation.association-recommender-query/v1</code> and <code>takeany.operation.customer-segments-query/v1</code>. Each covers both tools of its kind, so one restriction governs search and lookup; a policy tells them apart by whether <code>query</code> or the ID list is empty. A policy naming the other kind's contract is refused at publication.</li>
         <li>Up to 64 test cases with expected results. Compilation and every test must pass before publication.</li>
         <li>Previews evaluate current users and real API and WebWidget Ingresses, bounded to 2,000 decisions; split a broader change instead of accepting a truncated preview.</li>
-        <li>Agent restrictions apply to current and historical releases, and to Script and Scheduler calls of that Agent.</li>
+        <li>Agent restrictions apply to current and historical releases, and to Workflow and Scheduler calls of that Agent.</li>
         <li>Disabling, relaxing or removing a restriction requires authentication within the last 30 minutes.</li>
         <li>Limits: 32 KiB of Rego, 500 expressions, 100 rules, 1 MiB of input, 20 ms evaluation. Only deterministic built-ins are available, with no access to secrets or other packages.</li>
       </ul>
@@ -1528,7 +1559,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
         <div class="pstep"><div class="pb"><div class="where">build · agents</div><h4>Select the integration</h4><p>Open <strong>Build → Agents</strong>, pick the Agent and, on its <strong>Integrations</strong> tab, select the MCP integration next to Brave Search and Jina Reader. The attachment pins the current revision, and the tab shows how many of its tools require approval.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">agent</div><h4>Publish the Agent</h4><p>The tools are available from the next published release. Approving a new catalog never changes an Agent; when a newer revision exists, the tab says so and offers <strong>Use current version</strong>.</p></div></div>
       </div>
-      <p>Each approved tool becomes one function for the model. When an Agent's MCP definitions exceed its up-front limit (a tenth of the model's context window, at most 8,000 tokens), MCP tools load on demand: the Agent gets a <code>tool_search</code> tool and a compact list of tool names, and loads only the tools it needs. The Integrations tab shows the estimated size.</p>
+      <p>Each approved tool becomes one function for the model. When an Agent's MCP, Tool Profile, integration and Script definitions exceed its up-front limit (a tenth of the model's context window, at most 8,000 tokens) or number more than 64, they load on demand: the Agent gets a <code>tool_search</code> tool and a compact list of tool names, and loads only the tools it needs. Search combines keywords with the built-in multilingual embedding model. The Integrations tab shows the estimated size.</p>
 
       <h2 id="mc-chat">Step six · Approve a call in chat</h2>
       <div class="proc">
@@ -1718,10 +1749,10 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
           <tr><td class="key">Reranking</td><td>Re-ordering retrieved passages with a dedicated model so the most relevant come first.</td></tr>
           <tr><td class="key">Role assignment</td><td>One role given to a user or group on one scope.</td></tr>
           <tr><td class="key">Root</td><td>The protected local installation account, independent of roles and of the identity provider.</td></tr>
-          <tr><td class="key">Scheduler</td><td>Runs published Scripts and Workflows on a cron expression and timezone, with run history and Run now.</td></tr>
+          <tr><td class="key">Scheduler</td><td>Runs published Workflows on a cron expression and timezone, with run history and Run now.</td></tr>
           <tr><td class="key">Scope</td><td>What a role assignment applies to: the installation or one resource such as an Agent, workflow or dataset.</td></tr>
           <tr><td class="key">Scratch FS</td><td>The temporary file workspace of an Agent session, also used for pinned Agent files.</td></tr>
-          <tr><td class="key">Script</td><td>A Python program run in an isolated VM with validated parameters and run history.</td></tr>
+          <tr><td class="key">Script</td><td>A Python tool that an Agent calls, run in an isolated VM with validated arguments and run history.</td></tr>
           <tr><td class="key">Secret</td><td>An encrypted credential of one service-specific type, stored on the host. It can be rotated but never displayed.</td></tr>
           <tr><td class="key">SSO</td><td>Single sign-on with a company account through an OIDC identity provider.</td></tr>
           <tr><td class="key">Surface</td><td>A channel an Agent is used through: Internal Chat, WebWidget, API or Content Processing. Guardrails are set per surface.</td></tr>
@@ -1785,7 +1816,7 @@ class Component extends DCLogic {
     whatIsTakeany: [{id:'wa-principle',text:'The host retains authority'},{id:'wa-properties',text:'Five defining properties'}],
     architecture: [{id:'ar-shape',text:'Deployment shape'},{id:'ar-planes',text:'Control planes'},{id:'ar-agent-ingress',text:'The Agent / Ingress model'},{id:'ar-stack',text:'Technology stack'}],
     platformElements: [{id:'pe-map',text:'Console map'},{id:'pe-main',text:'Main'},{id:'pe-build',text:'Build'},{id:'pe-data',text:'Data sources'},{id:'pe-control',text:'Operations'},{id:'pe-governance',text:'Governance'},{id:'pe-settings',text:'Settings'}],
-    releaseLog: [{id:'rl-unreleased',text:'Unreleased'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
+    releaseLog: [{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
     loginAuth: [{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
     accessLevels: [{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],

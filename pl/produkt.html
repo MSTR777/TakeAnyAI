@@ -170,9 +170,11 @@ summary::-webkit-details-marker{display:none}
         "Dwustronne firewalle bezpieczeństwa LLM",
         "14 domen logów do audytu wyszukiwania i tokenów",
         "Architektura BYOK — własne klucze API",
-        "Aplikacje i dashboardy budowane na skryptach Python",
-        "Asystent administratora konfigurujący agentów i aplikacje",
-        "Harmonogram cron dla aplikacji"
+        "Proste i pełne przepływy pracy uruchamiane przez użytkowników lub harmonogram",
+        "Wbudowane wielojęzyczne embeddingi dla RAG",
+        "Wejście głosowe dla połączeń telefonicznych i z przeglądarki",
+        "Asystent administratora konfigurujący agentów i przepływy pracy",
+        "Harmonogram cron dla przepływów pracy"
       ],
       "author": {
         "@id": "https://takeany.ai/en/#organization"
@@ -610,7 +612,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ planesActive0 }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Warstwa 01 · Orkiestracja</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Agenci, wejścia i harmonogram aplikacji.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Agenci, wejścia i harmonogram przepływów pracy.</h3>
           <figure class="showcase" style="margin:8px 0 0">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">chat · session</span></div>
@@ -619,11 +621,11 @@ summary::-webkit-details-marker{display:none}
             <figcaption><span class="fc-tag">Orkiestracja</span><span>Agent odpytuje zbiór danych i model rekomendacji. Każde wywołanie narzędzia jest widoczne i można je rozwinąć.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Agent prowadzi rozmowę i decyduje, po które narzędzie sięgnąć. Powtarzalną logikę zamykasz w skryptach Python, które wywołuje agent, a na ich bazie budujesz aplikacje z formularzem, uruchamiane przez użytkownika albo harmonogram. Każda zmiana trafia najpierw do wersji roboczej i działa dopiero po publikacji nowej wersji.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Agent prowadzi rozmowę i decyduje, po które narzędzie sięgnąć. Powtarzalną logikę zamykasz w skryptach Python, które wywołuje wyłącznie agent. Procesy uruchamiane przez ludzi albo harmonogram to przepływy pracy: prosty przepływ to procedura dla jednego agenta opisana zwykłymi słowami, pełny to proces w Pythonie z krokami, który może wywołać kilku agentów. Każda zmiana trafia najpierw do wersji roboczej i działa dopiero po publikacji nowej wersji.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Trwała historia rozmów w czacie, widżecie i API</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Harmonogram cron dla aplikacji, z historią uruchomień</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Wersje agentów i skryptów z porównaniem zmian</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Harmonogram cron dla przepływów pracy, z historią uruchomień</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Wersje agentów, skryptów i przepływów pracy z porównaniem zmian</span></li>
           </ul></div>
           </details>
         </div>
@@ -647,10 +649,10 @@ summary::-webkit-details-marker{display:none}
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Warstwa 03 · Narzędzia</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Profile narzędzi i integracje pod kontrolą hosta.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Narzędzia, takie jak sterowanie przeglądarką czy klient HTTP, konfigurujesz raz jako profile i podpinasz do wybranych agentów. Integracje, np. wyszukiwarka i odczyt stron, służą agentom i skryptom, a SSH tylko skryptom. Agent dostaje opis narzędzia, a nie hasło czy klucz, więc zakres jego dostępu to Twoja decyzja.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Narzędzia, takie jak sterowanie przeglądarką czy klient HTTP, konfigurujesz raz jako profile i podpinasz do wybranych agentów. Integracje, np. wyszukiwarka i odczyt stron, służą agentom, skryptom i przepływom pracy, a SSH i IMAP tylko skryptom i przepływom. Agent z wieloma narzędziami ładuje tylko te, których potrzebuje, wyszukując je po słowach i znaczeniu w dowolnym języku. Agent dostaje opis narzędzia, a nie hasło czy klucz, więc zakres jego dostępu to Twoja decyzja.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Profile narzędzi wielokrotnego użytku, z historią zmian</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Integracje SSH, TypeSafe i Jina Reader dla skryptów</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Integracje SSH, IMAP, TypeSafe i Jina Reader dla skryptów i przepływów pracy</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Klucze i hasła zaszyfrowane na serwerze</span></li>
           </ul></div>
           </details>
@@ -727,7 +729,7 @@ summary::-webkit-details-marker{display:none}
             <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Dowolny model zgodny z OpenAI</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Dowolny endpoint zgodny z OpenAI: vLLM, Ollama, LocalAI, TGI lub hostowany dostawca modeli frontier.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Dowolny endpoint zgodny z OpenAI: vLLM, Ollama, LocalAI, TGI lub hostowany dostawca modeli frontier. Wielojęzyczne embeddingi dla RAG działają na serwerze, bez klucza API.</p>
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
@@ -741,13 +743,13 @@ summary::-webkit-details-marker{display:none}
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
-        <span class="when">06 · Aplikacje</span>
+        <span class="when">06 · Przepływy pracy</span>
         <details class="exp" style="display:flex;flex-direction:column;gap:14px">
           <summary class="exp-sum" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;cursor:pointer;list-style:none">
-            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Skrypty jako aplikacje dla zespołu</h3>
+            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Przepływy pracy dla zespołu, skrypty dla agentów</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Skrypty Python stają się aplikacjami z formularzem i dashboardami dla użytkowników bez uprawnień administracyjnych. Harmonogram cron uruchamia je o wskazanej porze.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Prosty przepływ pracy opisuje procedurę dla jednego agenta zwykłymi słowami, pełny to proces w Pythonie z krokami. Użytkownicy bez uprawnień administracyjnych uruchamiają je z formularza, a harmonogram cron o wskazanej porze. Skrypty pozostają narzędziami, które wywołuje agent.</p>
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
@@ -1268,7 +1270,7 @@ summary::-webkit-details-marker{display:none}
   <div class="container">
     <header class="section-head">
       <span class="section-num">Moduły platformy</span>
-      <h2>Agenci, aplikacje i dane <strong>w jednym miejscu</strong></h2>
+      <h2>Agenci, przepływy pracy i dane <strong>w jednym miejscu</strong></h2>
     </header>
     <div class="tab-row">
       <div class="tab-rail">
@@ -1283,7 +1285,7 @@ summary::-webkit-details-marker{display:none}
         </button>
                 <button type="button" onClick="{{ blocksSet2 }}" aria-pressed="{{ blocksActive2 }}" style="{{ blocksBtn2 }}">
           <span style="{{ blocksIco2 }}">03</span>
-          <span style="text-align:left">Aplikacje</span>
+          <span style="text-align:left">Przepływy pracy</span>
         </button>
                 <button type="button" onClick="{{ blocksSet3 }}" aria-pressed="{{ blocksActive3 }}" style="{{ blocksBtn3 }}">
           <span style="{{ blocksIco3 }}">04</span>
@@ -1304,7 +1306,7 @@ summary::-webkit-details-marker{display:none}
         </button>
                 <button type="button" onClick="{{ blocksSet7 }}" aria-pressed="{{ blocksActive7 }}" style="{{ blocksBtn7 }}">
           <span style="{{ blocksIco7 }}">08</span>
-          <span style="text-align:left">Aplikacje i dashboardy</span>
+          <span style="text-align:left">Proste i pełne przepływy</span>
         </button>
                 <button type="button" onClick="{{ blocksSet8 }}" aria-pressed="{{ blocksActive8 }}" style="{{ blocksBtn8 }}">
           <span style="{{ blocksIco8 }}">09</span>
@@ -1375,20 +1377,20 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ blocksActive2 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Moduł 03</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Gotowe aplikacje dla całego zespołu.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Przepływy pracy dla całego zespołu.</h3>
           <figure class="showcase" style="margin:0">
             <div class="frame">
-              <div class="bar"><i></i><i></i><i></i><span class="u">apps · dashboard</span></div>
+              <div class="bar"><i></i><i></i><i></i><span class="u">workflows · run</span></div>
               <span class="spr" style="display:block;position:relative;overflow:hidden;aspect-ratio:1400/940"><img src="/assets/docs/sheets/product-1.webp" alt="Opublikowany dashboard w TakeAny.AI z dwoma kafelkami: raport sprzedaży w trakcie działania i formularz sumowania liczb" loading="lazy" style="position:absolute;left:0;top:-190.9574%;width:100%;height:auto;max-width:none"></span>
             </div>
-            <figcaption><span class="fc-tag">Aplikacje</span><span>Każdy kafelek działa niezależnie, z własnym statusem, przyciskiem Stop i formularzem parametrów.</span></figcaption>
+            <figcaption><span class="fc-tag">Przepływy pracy</span><span>Użytkownik uruchamia opublikowany przepływ z formularza i wraca do wyniku, kiedy chce.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Opublikowane dashboardy są dostępne dla każdego zalogowanego użytkownika, także bez uprawnień administracyjnych. Każdy kafelek ma własny formularz, przycisk uruchomienia, status i wynik. Błąd jednego kafelka nie blokuje pozostałych, a wyniki dwóch użytkowników nie mieszają się ze sobą.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Opublikowany przepływ pracy uruchamia każdy, kto ma do niego dostęp, także bez uprawnień administracyjnych: wypełnia formularz, dodaje pliki i dostaje raport, tabele lub wykresy. Kroki pojawiają się w trakcie wykonania, a stronę można zamknąć i wrócić do wyniku później. Wyniki dwóch użytkowników nie mieszają się ze sobą.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Uruchamianie ręczne albo automatycznie przy otwarciu dashboardu</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Otwarte okno zostaje przy swojej wersji, nawet po nowej publikacji</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Zmiany w aplikacji wprowadza tylko administrator, w kreatorze</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Uruchomienie ręczne albo z harmonogramu, z przyciskiem Stop dla każdego przebiegu</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Przebieg w kolejce zachowuje wersję z chwili uruchomienia, nawet po nowej publikacji</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Zmiany wprowadza autor w szkicu i publikuje jako nową wersję</span></li>
           </ul></div>
           </details>
         </div>
@@ -1412,7 +1414,7 @@ summary::-webkit-details-marker{display:none}
             <figcaption><span class="fc-tag">Asystent</span><span>Asystent zbudował skrypt, proces i dashboard, przetestował wynik i opublikował go po zatwierdzeniu.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Administrator opisuje cel, a asystent przygotowuje agenta lub aplikację: dobiera model, integracje i narzędzia, pisze skrypt, tworzy źródła i bazę wiedzy, uruchamia test, czyta logi i poprawia błędy. Zmiany dotyczące sieci, publikacji, harmonogramu i uruchomień opublikowanych wersji wymagają Twojego zatwierdzenia w rozmowie.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Administrator opisuje cel, a asystent przygotowuje agenta lub przepływ pracy: dobiera model, integracje i narzędzia, pisze skrypt, tworzy źródła i bazę wiedzy, uruchamia test, czyta logi i poprawia błędy. Zmiany dotyczące sieci, publikacji, harmonogramu i uruchomień opublikowanych wersji wymagają Twojego zatwierdzenia w rozmowie.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Prywatne rozmowy administratorów z pełnym przebiegiem narzędzi i zmian</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Porównanie i cofnięcie każdej edycji szkicu, przycisk Stop dla każdej tury</span></li>
@@ -1440,36 +1442,36 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ blocksActive6 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="margin-top:8px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Moduł 07</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Python w izolacji, wywoływany ręcznie, przez agenta albo przez aplikację.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Python w izolacji jako narzędzie agenta.</h3>
           <figure class="showcase" style="margin:0">
             <div class="frame">
-              <div class="bar"><i></i><i></i><i></i><span class="u">scripting · agents &amp; integrations</span></div>
-              <img src="/assets/docs/scripting-agents.png" alt="Edytor skryptu Python w TakeAny.AI ze sprawdzaniem składni i zakładkami Run, Agents &amp; Integrations, Settings i Versions" loading="lazy">
+              <div class="bar"><i></i><i></i><i></i><span class="u">scripting · code</span></div>
+              <img src="/assets/docs/scripting-agents.png" alt="Edytor skryptu Python w TakeAny.AI ze sprawdzaniem składni" loading="lazy">
             </div>
-            <figcaption><span class="fc-tag">Skrypty</span><span>Skrypt korzysta z opublikowanych agentów i integracji. Nowe wersje agentów aktualizują szkic skryptu.</span></figcaption>
+            <figcaption><span class="fc-tag">Skrypty</span><span>Skrypt z argumentami, integracjami i historią wersji. Wywołuje go tylko agent.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Piszesz i testujesz kod w edytorze, z historią uruchomień i konsolą. Skrypt może wywołać opublikowanego agenta i dostać od niego ustrukturyzowany wynik. Każde uruchomienie działa w jednorazowej mikromaszynie, a w kreatorze skrypt staje się aplikacją z formularzem, którą można też uruchamiać z harmonogramu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Piszesz i testujesz kod w edytorze z czterema zakładkami: Kod, Uruchom, Ustawienia i Wersje. Agent przekazuje skryptowi argumenty i dostaje typowany wynik. Skrypt może korzystać z integracji, a jeśli na to pozwolisz, także czytać lub zmieniać pliki rozmowy, która go wywołała (<code>/scratch</code>). Każde uruchomienie działa w jednorazowej mikromaszynie. Skrypt nie wywołuje agentów i nie działa w harmonogramie, do tego służą przepływy pracy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
       </sc-if>
       <sc-if value="{{ blocksActive7 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Moduł 08</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Ze skryptu robisz aplikację, a z aplikacji dashboard.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Prosty przepływ bez kodu albo pełny proces w Pythonie.</h3>
           <figure class="showcase" style="margin:0">
             <div class="frame">
-              <div class="bar"><i></i><i></i><i></i><span class="u">build · apps</span></div>
+              <div class="bar"><i></i><i></i><i></i><span class="u">workflows · new</span></div>
               <span class="spr" style="display:block;position:relative;overflow:hidden;aspect-ratio:1400/1014"><img src="/assets/docs/sheets/product-1.webp" alt="Kreator aplikacji w TakeAny.AI: aplikacja agenta z celem, trybem wykonania i weryfikacją kroków oraz listą skryptów i dashboardów" loading="lazy" style="position:absolute;left:0;top:-365.9763%;width:100%;height:auto;max-width:none"></span>
             </div>
-            <figcaption><span class="fc-tag">Aplikacje i dashboardy</span><span>Aplikacja może zlecić agentowi cel albo sekwencję kroków sprawdzanych przed przejściem dalej.</span></figcaption>
+            <figcaption><span class="fc-tag">Przepływy pracy</span><span>Prosty przepływ zleca agentowi procedurę, pełny prowadzi proces krok po kroku.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Proces opakowuje opublikowany skrypt albo agenta w formularz i czytelny widok wyniku, bez pisania frontendu. Dashboard układa wiele takich widgetów na siatce 12 kolumn: przeciągasz, zmieniasz rozmiar, ustawiasz domyślne parametry i tryb uruchamiania. Procesy i dashboardy mają szkic, publikacje i historię wersji.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Prosty przepływ opisuje zwykłymi słowami, co ma zrobić jeden agent: formularz startowy, pliki i stałe pola wyniku. Pełny przepływ to kod w Pythonie z obserwowalnymi krokami, który wywołuje agentów i integracje i przyjmuje pliki, a mapa pokazuje możliwe ścieżki i kroki zarejestrowane w przebiegu. Oba mają szkic, publikacje i historię wersji.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Łańcuch wersji dashboard → proces → skrypt, bez cichych aktualizacji</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Podgląd i edycja układu nigdy nie uruchamiają kodu</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Na telefonie dashboard układa się w jedną kolumnę</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Publikacja zamraża kod, parametry, wersje agentów i powiązania integracji</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Akcje wymagające zatwierdzenia trafiają do <strong>Inbox → Approvals</strong> osoby, która uruchomiła przebieg</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Odbiór poczty z IMAP jako gotowy przepływ, domyślnie co pięć minut</span></li>
           </ul></div>
           </details>
         </div>
@@ -1562,7 +1564,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ blocksActive13 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Moduł 14</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Aplikacje uruchamiane według harmonogramu.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Przepływy pracy uruchamiane według harmonogramu.</h3>
           <figure class="showcase" style="margin:0">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">scheduler · new task</span></div>
@@ -1571,7 +1573,7 @@ summary::-webkit-details-marker{display:none}
             <figcaption><span class="fc-tag">Harmonogram</span><span>Harmonogram możesz wpisać jako cron albo opisać słowami. Podgląd pokazuje najbliższe uruchomienia.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Zadanie łączy opublikowaną aplikację, parametry i wyrażenie cron ze strefą czasową. Harmonogram możesz też opisać zwykłym zdaniem, np. „co poniedziałek o 10:00”, a asystent wypełni formularz. Pominięte terminy łączą się w jedno uruchomienie, a nakładające się wykonania tego samego zadania są pomijane.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Zadanie łączy opublikowany przepływ pracy, parametry i wyrażenie cron ze strefą czasową. Skryptów nie planuje się w harmonogramie. Harmonogram możesz też opisać zwykłym zdaniem, np. „co poniedziałek o 10:00”, a asystent wypełni formularz. Pominięte terminy łączą się w jedno uruchomienie, a nakładające się wykonania tego samego zadania są pomijane.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Historia uruchomień z odnośnikiem do logów każdego wykonania</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Uruchomienie na żądanie bez przesuwania kolejnego terminu</span></li>
@@ -1595,7 +1597,7 @@ summary::-webkit-details-marker{display:none}
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Ustawienia dzielą się na cztery obszary: ogólne, dostawców modeli, użytkowników i sekrety. W części ogólnej wybierasz domyślny model i model asystenta, ustawiasz embeddingi i dzielenie dokumentów, limity WebWidgetu i kolejkę zadań w tle oraz lokalne modele ochronne: Prompt Guard, filtr danych osobowych i licznik tokenów.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Dostawcy zgodni z OpenAI do generowania, embeddingów, rerankingu i transkrypcji</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Użytkownicy z rolą administratora lub użytkownika i dostępem per agent i aplikację</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Użytkownicy z rolą administratora lub użytkownika i dostępem per agent i przepływ pracy</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Licencja z automatycznym odnawianiem i stan systemu: dysk i aktywne środowiska</span></li>
           </ul></div>
           </details>
@@ -1603,7 +1605,7 @@ summary::-webkit-details-marker{display:none}
       </sc-if>
       </div>
     </div>
-    <p class="sub sec-more" style="margin:32px 0 0;max-width:860px">Moduły w kolejności, w jakiej widzisz je w konsoli: codzienna praca z agentami i aplikacjami, budowanie, źródła danych oraz operacje i ustawienia.</p>
+    <p class="sub sec-more" style="margin:32px 0 0;max-width:860px">Moduły w kolejności, w jakiej widzisz je w konsoli: codzienna praca z agentami i przepływami pracy, budowanie, źródła danych oraz operacje i ustawienia.</p>
   </div>
 </section>
 

@@ -165,9 +165,11 @@ summary::-webkit-details-marker{display:none}
         "Dual-boundary LLM safety firewalls",
         "14 log domains for retrieval and token audit",
         "Bring your own key (BYOK) architecture",
-        "Apps and dashboards built on Python scripts",
-        "Admin assistant that configures agents and apps",
-        "Cron scheduler for apps"
+        "Simple and full workflows run by users or the scheduler",
+        "Built-in multilingual embeddings for RAG",
+        "Voice ingress for phone and browser calls",
+        "Admin assistant that configures agents and workflows",
+        "Cron scheduler for workflows"
       ],
       "author": {
         "@id": "https://takeany.ai/#organization"
@@ -551,11 +553,11 @@ summary::-webkit-details-marker{display:none}
             <figcaption><span class="fc-tag">Orchestration</span><span>The agent queries the dataset and the recommendation model. Every tool call is visible and can be expanded.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">The agent runs the conversation and decides which tool to reach for. Repeatable logic goes into Python scripts that the agent calls, and on top of them you build form-based apps run by users or by the scheduler. Every change goes to a draft first and only takes effect once you publish a new version.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">The agent runs the conversation and decides which tool to reach for. Repeatable logic goes into Python scripts that only the agent calls. Processes that people or the scheduler start are workflows: a simple workflow is a procedure for one agent written in plain words, a full workflow is Python in steps that can call several agents. Every change goes to a draft first and only takes effect once you publish a new version.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Persistent conversation history across chat, widget and API</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Cron schedules for apps, with run history</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Agent and script versions with a change diff</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Cron schedules for workflows, with run history</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Agent, script and workflow versions with a change diff</span></li>
           </ul></div>
           </details>
         </div>
@@ -579,10 +581,10 @@ summary::-webkit-details-marker{display:none}
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Plane 03 · Tools</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tool profiles and integrations under host control.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Tools such as web search, browser control or page reading are configured once as profiles and attached to the agents you choose. Integrations, such as SSH, are used by scripts. The agent receives a description of the tool, not a password or key, so the scope of its access is your decision.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Tools such as web search, browser control or page reading are configured once as profiles and attached to the agents you choose. Integrations, such as SSH, are used by scripts and workflows. An agent with many tools loads only the ones a request needs, found by keyword and meaning in any language. The agent receives a description of the tool, not a password or key, so the scope of its access is your decision.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Reusable tool profiles, with change history</span></li>
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>SSH, TypeSafe and Jina Reader integrations for scripts</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>SSH, IMAP, TypeSafe and Jina Reader integrations for scripts and workflows</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Keys and passwords encrypted on the server</span></li>
           </ul></div>
           </details>
@@ -659,7 +661,7 @@ summary::-webkit-details-marker{display:none}
             <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Any OpenAI-compatible model</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Any OpenAI-compatible endpoint: vLLM, Ollama, LocalAI, TGI or a hosted frontier model provider.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Any OpenAI-compatible endpoint: vLLM, Ollama, LocalAI, TGI or a hosted frontier model provider. Multilingual embeddings for RAG run on the host, with no API key.</p>
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
@@ -676,10 +678,10 @@ summary::-webkit-details-marker{display:none}
         <span class="when">06 · Apps</span>
         <details class="exp" style="display:flex;flex-direction:column;gap:14px">
           <summary class="exp-sum" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;cursor:pointer;list-style:none">
-            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Scripts become apps for the team</h3>
+            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Workflows for the team, scripts for agents</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Python scripts become form-based apps and dashboards for users without admin rights. The cron scheduler runs them at set times.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Simple workflows describe a procedure for one agent in plain words; full workflows are Python processes in steps. Users without admin rights start them from a form, and the cron scheduler runs them at set times. Scripts stay tools that agents call.</p>
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
