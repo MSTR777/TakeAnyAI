@@ -107,6 +107,9 @@
 /pl/pricing.html  /pl/cennik  301!
 /pl/legal  /pl/dokumenty-prawne  301!
 /pl/legal.html  /pl/dokumenty-prawne  301!
+/pl/docs  /en/docs  301!
+/pl/docs.html  /en/docs  301!
+/pl/use-cases/llms.txt  /llms.txt  301!
 
 # getaamp.com -> takeany.ai (active once getaamp.com and www.getaamp.com are domain aliases of this Netlify site)
 https://getaamp.com/  https://takeany.ai/en/  301!
@@ -443,6 +446,36 @@ https://getaamp.com/use-case-white-label-ai-pl.dc  https://takeany.ai/pl/zastoso
 https://www.getaamp.com/use-case-white-label-ai-pl.dc  https://takeany.ai/pl/zastosowania/white-label-ai  301!
 https://getaamp.com/use-case-white-label-ai-pl.dc.html  https://takeany.ai/pl/zastosowania/white-label-ai  301!
 https://www.getaamp.com/use-case-white-label-ai-pl.dc.html  https://takeany.ai/pl/zastosowania/white-label-ai  301!
+
+# Old getaamp.com URLs reported as 404 in Search Console (2026-11-30)
+https://getaamp.com/home  https://takeany.ai/en/  301!
+https://www.getaamp.com/home  https://takeany.ai/en/  301!
+https://getaamp.com/Get-started.html  https://takeany.ai/en/get-started  301!
+https://www.getaamp.com/Get-started.html  https://takeany.ai/en/get-started  301!
+https://getaamp.com/get-started.html  https://takeany.ai/en/get-started  301!
+https://www.getaamp.com/get-started.html  https://takeany.ai/en/get-started  301!
+https://getaamp.com/pl/docs  https://takeany.ai/en/docs  301!
+https://www.getaamp.com/pl/docs  https://takeany.ai/en/docs  301!
+https://getaamp.com/pl/use-cases/llms.txt  https://takeany.ai/llms.txt  301!
+https://www.getaamp.com/pl/use-cases/llms.txt  https://takeany.ai/llms.txt  301!
+https://getaamp.com/llms-full/  https://takeany.ai/llms.txt  301!
+https://www.getaamp.com/llms-full/  https://takeany.ai/llms.txt  301!
+https://getaamp.com/llms-full  https://takeany.ai/llms.txt  301!
+https://www.getaamp.com/llms-full  https://takeany.ai/llms.txt  301!
+https://getaamp.com/blog/Blog-agent-sandboxes-pl.dc.html  https://takeany.ai/pl/blog/sandbox-dla-agentow-ai  301!
+https://www.getaamp.com/blog/Blog-agent-sandboxes-pl.dc.html  https://takeany.ai/pl/blog/sandbox-dla-agentow-ai  301!
+https://getaamp.com/blog/Blog-true-cost-of-llm-pl.dc.html  https://takeany.ai/pl/blog/koszt-llm-dla-firm  301!
+https://www.getaamp.com/blog/Blog-true-cost-of-llm-pl.dc.html  https://takeany.ai/pl/blog/koszt-llm-dla-firm  301!
+https://getaamp.com/blog/Blog-agent-sandboxes.dc.html  https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents  301!
+https://www.getaamp.com/blog/Blog-agent-sandboxes.dc.html  https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents  301!
+https://getaamp.com/blog/Blog-true-cost-of-llm.dc.html  https://takeany.ai/en/blog/true-cost-of-llm  301!
+https://www.getaamp.com/blog/Blog-true-cost-of-llm.dc.html  https://takeany.ai/en/blog/true-cost-of-llm  301!
+https://getaamp.com/szkolenia-ai/  https://takeany.ai/pl/  301!
+https://www.getaamp.com/szkolenia-ai/  https://takeany.ai/pl/  301!
+https://getaamp.com/wdrozenia-ai/  https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai  301!
+https://www.getaamp.com/wdrozenia-ai/  https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai  301!
+https://getaamp.com/agent-en/  https://takeany.ai/en/use-cases/build-ai-agents  301!
+https://www.getaamp.com/agent-en/  https://takeany.ai/en/use-cases/build-ai-agents  301!
 
 # Old getaamp.com /en/* and /pl/* paths keep their path
 https://getaamp.com/en/*  https://takeany.ai/en/:splat  301!
