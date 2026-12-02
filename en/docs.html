@@ -508,7 +508,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <p>Python tools that only an Agent calls. A Script runs in a fresh Firecracker VM, takes validated JSON arguments from the model and returns a typed result; it keeps versions, run history and console output. It can use integrations such as Jina Reader, SSH and TypeSafe, and with <strong>Access to Agent files (/scratch)</strong> it can read or change the calling conversation's workspace. A Script does not call Agents, has no constants or File parameters and is not scheduled; those belong to Workflows. MCP integrations are not available to Scripts. The editor has four tabs: Code, Run, Settings and Versions. Script access follows role assignments: <code>resource_viewer</code> can inspect a script and its runs, <code>resource_editor</code> can edit it, and <code>resource_publisher</code> can publish it.</p>
       <figure class="doc-fig"><div class="shot"><img src="/assets/docs/scripting-agents.png" alt="The Python script editor in Scripting with syntax checking" loading="lazy"></div><figcaption><span class="fc-tag">Scripts</span><span>A Python script and the integrations it may use. The Assistant can write the draft, run it and fix errors from the logs.</span></figcaption></figure>
       <h3>Workflows</h3>
-      <p>Processes that people or the Scheduler start. A <strong>Simple workflow</strong> is a procedure for one Agent in plain words: a start form, files and fixed result fields, with no code. A <strong>Full workflow</strong> is a Python process in steps that calls Agents and integrations and takes files. Define the inputs in the editor and preview the form as you edit. <strong>Run</strong> starts the saved draft or a published version, and steps appear as they execute; a diagram shows the possible paths and highlights the steps a run has recorded. Publishing freezes code, parameters, Agent versions and integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
+      <p>Processes that people or the Scheduler start. A <strong>Simple workflow</strong> is a procedure for one Agent in plain words: a start form, files and fixed result fields, with no code. A <strong>Full workflow</strong> is a Python process in steps that calls Agents and integrations and takes files. Define the inputs in the editor and preview the form as you edit. <strong>Run</strong> starts the saved draft or a published version, and steps appear as they execute; a diagram shows the possible paths and highlights the steps a run has recorded. You can also edit a full workflow on the map: <strong>(+)</strong> inserts a step, condition, loop, Agent call or integration, and each change is written to <code>main.py</code> and saves the draft. A Simple workflow can return files and require results from chosen tools on its <strong>Grounding</strong> tab. Publishing freezes code, parameters, Agent versions and integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
       <h3>Integrations</h3>
       <p>Connections to external services whose credentials stay on the host. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a>.</p>
       <table class="doc-table">
@@ -655,7 +655,35 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <h1>Release log</h1>
       <p class="lede">Changes in each TakeAny.AI release, newest first. Upgrade notes say what an operator has to do before installing.</p>
 
-      <h2 id="rl-2026-12-1">v2026.12.1 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
+      <h2 id="rl-2026-12-2">v2026.12.2 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
+      <p>Full workflows can be edited on the flow map, Simple workflows can return files and require evidence from tools, and System Status becomes an operator dashboard. A set of security and reliability fixes from an internal code review is included. No migration and no operator action are needed.</p>
+
+      <h3>New</h3>
+      <ul>
+        <li><strong>Editing on the map.</strong> On the Flow tab of a saved draft, <strong>(+)</strong> between blocks, at the end of a branch or in an empty No branch adds a Step, Condition, Loop, Agent call, Integration or Python code, or starts a message with <strong>Describe to the Assistant</strong>. A selected block offers <strong>Block code</strong> with <strong>Apply</strong>, <strong>Turn into a step</strong> and <strong>Delete block</strong>. <code>main.py</code> stays the only source: each action changes whole lines, saves the draft and redraws the map, and <strong>Undo</strong> above the map takes back the last action. The map cannot be edited with unsaved changes, while the Assistant works, on a published version or on the Run tab.</li>
+        <li><strong>Agent and Integration blocks.</strong> <code>agents.call("alias", …)</code>, <code>jina.read</code>, <code>brave.search</code>, <code>ssh.exec</code> and <code>imap.mailbox</code> appear on the map as their own blocks, titled with the attached Agent or integration. An alias that is not attached is flagged in the block panel.</li>
+        <li><strong>Changes against the published version.</strong> The draft map marks blocks <strong>New</strong>, <strong>Changed</strong> or <strong>Moved</strong> and lists removed steps, compared with the current published version.</li>
+        <li><strong>File result fields.</strong> A Simple workflow result field can have the type <strong>File</strong>: the Agent returns a file it created in the run, such as a chart or a report, and the result shows it as a download. Up to 20 MiB per run; an Agent with an output PII filter cannot return files.</li>
+        <li><strong>Grounding tab.</strong> A Simple workflow can list up to 16 <strong>Required tools</strong> of its Agent. The Agent may answer only after each has returned a successful result; otherwise the run fails with a clear message. Result fields can be made optional, and an empty one shows "No value returned." instead of a guess.</li>
+      </ul>
+
+      <h3>Improved</h3>
+      <ul>
+        <li><strong>System Status.</strong> A dashboard with CPU and core count, load average for 1, 5 and 15 minutes, RAM and swap, tasks, uptime, a 30-minute load chart and <strong>Top processes</strong>. <strong>File systems</strong> shows one row per mount point that holds application data, computed like <code>df</code>. <strong>Storage</strong> is a donut of measured application data, scanned in the background so the page never waits. Each reading reports <strong>Pending</strong>, <strong>Unavailable</strong>, <strong>Stale</strong> or <strong>Partial</strong> on its own.</li>
+        <li><strong>Clear limit messages.</strong> Chat and API replies say when a monthly usage limit is reached and when it resets, and when a conversation or pinned context no longer fits the model's context window, instead of "The service is temporarily unavailable."</li>
+        <li><strong>Simple workflow time limit.</strong> New Simple workflows start with 900 seconds, changeable on the Settings tab.</li>
+      </ul>
+
+      <h3>Fixed</h3>
+      <ul>
+        <li>An isolated runtime could stop the host process through an HTTPS request to <code>host.internal</code>. HTTPS tunnels to <code>host.internal</code> are now refused.</li>
+        <li>Redirects that carry credentials stay on the same origin; workbook uploads are bounded before decoding; the inbox Atom feed requires panel access; egress checks block never-routable address ranges; log redaction fails closed.</li>
+        <li>Single sign-on reauthentication keeps open chat streams. Test chat works for users with <code>agent.test</code> alone, including uploads.</li>
+        <li><code>aampctl upgrade</code> reads the whole secrets keyring, so an upgrade after key rotation starts; a failed upgrade also restores the previous service unit.</li>
+        <li>Browser Control, Scratch Shell, voice and SIP: races, shutdown and cleanup defects fixed.</li>
+      </ul>
+
+      <h2 id="rl-2026-12-1">v2026.12.1 · December 2026</h2>
       <p>Scripts and Workflows get a clear split, Knowledge Bases can embed on the host without a provider, and Agents with many tools load them through a new search. Database migrations run forward at startup; see the upgrade notes.</p>
 
       <h3>New</h3>
@@ -1816,7 +1844,7 @@ class Component extends DCLogic {
     whatIsTakeany: [{id:'wa-principle',text:'The host retains authority'},{id:'wa-properties',text:'Five defining properties'}],
     architecture: [{id:'ar-shape',text:'Deployment shape'},{id:'ar-planes',text:'Control planes'},{id:'ar-agent-ingress',text:'The Agent / Ingress model'},{id:'ar-stack',text:'Technology stack'}],
     platformElements: [{id:'pe-map',text:'Console map'},{id:'pe-main',text:'Main'},{id:'pe-build',text:'Build'},{id:'pe-data',text:'Data sources'},{id:'pe-control',text:'Operations'},{id:'pe-governance',text:'Governance'},{id:'pe-settings',text:'Settings'}],
-    releaseLog: [{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
+    releaseLog: [{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
     loginAuth: [{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
     accessLevels: [{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
