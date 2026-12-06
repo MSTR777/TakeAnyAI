@@ -655,8 +655,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <h1>Release log</h1>
       <p class="lede">Changes in each TakeAny.AI release, newest first. Upgrade notes say what an operator has to do before installing.</p>
 
-      <h2 id="rl-next">Next release · December 2026</h2>
-      <p>Workflows run on the host. Multi-step workflows replace Full workflows: ordered Agent, Python, Approval, If and For each steps, with approvals that hold no worker while they wait. Simple workflows stay. Check your Workflows and schedules before upgrading.</p>
+      <h2 id="rl-2026-12-2">v2026.12.2 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
+      <p>Workflows run on the host. Multi-step workflows replace Full workflows, Simple workflows can return files and require evidence from tools, and System Status becomes an operator dashboard. A set of security and reliability fixes from an internal code review is included. Check your Workflows and schedules before upgrading.</p>
 
       <h3>New</h3>
       <ul>
@@ -665,30 +665,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <li><strong>Data and files between steps.</strong> Each step reads only the inputs it names, from the start form, earlier steps or loop items. Files pass between Agent and Python steps and appear as downloads in the report.</li>
         <li><strong>Test this step and Retry from failed step.</strong> Run one step of a draft again, or continue a failed run from the step that failed, reusing what already succeeded.</li>
         <li><strong>Convert to multi-step workflow.</strong> A Simple workflow can be converted on its Settings tab. The conversion cannot be undone.</li>
-      </ul>
-
-      <h3>Changed</h3>
-      <ul>
-        <li><strong>Full workflows and the flow map are removed.</strong> Workflows that were a Python program orchestrating Agent calls in one VM no longer exist. Rebuild them as multi-step workflows.</li>
-        <li><strong>Action approvals in Workflow runs.</strong> A gated action of a Workflow's Agent now makes the run wait for the decision and continue afterwards, instead of becoming a deferred action that runs after the run ends. Requests expire after 72 hours.</li>
-        <li><strong>Python steps</strong> run in a fresh helper VM each time. A multi-step workflow has at most 64 steps nested 4 levels deep, and its run time limit is 1 to 3600 seconds, 900 by default.</li>
-        <li>Scripts lose their workflow settings and remain tools for Agents.</li>
-      </ul>
-
-      <h3>Upgrade notes</h3>
-      <div class="callout warn">
-        <div class="ct">Check Workflows before upgrading</div>
-        <p>Migrations apply automatically at startup; back up first. Full workflows are deleted, together with the runs and uploads of the old engine. Simple workflow drafts keep their IDs, but published versions are not carried over: publish each one again. Schedules of anything other than a carried-over Simple workflow are removed, and the remaining schedules stay disabled until their workflow is published again. Open approvals of workflow Agent calls are closed, and Script runs that were awaiting approval are marked interrupted.</p>
-      </div>
-
-      <h2 id="rl-2026-12-2">v2026.12.2 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
-      <p>Full workflows can be edited on the flow map, Simple workflows can return files and require evidence from tools, and System Status becomes an operator dashboard. A set of security and reliability fixes from an internal code review is included. No migration and no operator action are needed.</p>
-
-      <h3>New</h3>
-      <ul>
-        <li><strong>Editing on the map.</strong> On the Flow tab of a saved draft, <strong>(+)</strong> between blocks, at the end of a branch or in an empty No branch adds a Step, Condition, Loop, Agent call, Integration or Python code, or starts a message with <strong>Describe to the Assistant</strong>. A selected block offers <strong>Block code</strong> with <strong>Apply</strong>, <strong>Turn into a step</strong> and <strong>Delete block</strong>. <code>main.py</code> stays the only source: each action changes whole lines, saves the draft and redraws the map, and <strong>Undo</strong> above the map takes back the last action. The map cannot be edited with unsaved changes, while the Assistant works, on a published version or on the Run tab.</li>
-        <li><strong>Agent and Integration blocks.</strong> <code>agents.call("alias", …)</code>, <code>jina.read</code>, <code>brave.search</code>, <code>ssh.exec</code> and <code>imap.mailbox</code> appear on the map as their own blocks, titled with the attached Agent or integration. An alias that is not attached is flagged in the block panel.</li>
-        <li><strong>Changes against the published version.</strong> The draft map marks blocks <strong>New</strong>, <strong>Changed</strong> or <strong>Moved</strong> and lists removed steps, compared with the current published version.</li>
         <li><strong>File result fields.</strong> A Simple workflow result field can have the type <strong>File</strong>: the Agent returns a file it created in the run, such as a chart or a report, and the result shows it as a download. Up to 20 MiB per run; an Agent with an output PII filter cannot return files.</li>
         <li><strong>Grounding tab.</strong> A Simple workflow can list up to 16 <strong>Required tools</strong> of its Agent. The Agent may answer only after each has returned a successful result; otherwise the run fails with a clear message. Result fields can be made optional, and an empty one shows "No value returned." instead of a guess.</li>
       </ul>
@@ -700,6 +676,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <li><strong>Simple workflow time limit.</strong> New Simple workflows start with 900 seconds, changeable on the Settings tab.</li>
       </ul>
 
+      <h3>Changed</h3>
+      <ul>
+        <li><strong>Full workflows and the flow map are removed.</strong> Workflows that were a Python program orchestrating Agent calls in one VM no longer exist. Rebuild them as multi-step workflows.</li>
+        <li><strong>Action approvals in Workflow runs.</strong> A gated action of a Workflow's Agent now makes the run wait for the decision and continue afterwards, instead of becoming a deferred action that runs after the run ends. Requests expire after 72 hours.</li>
+        <li><strong>Python steps</strong> run in a fresh helper VM each time. A multi-step workflow has at most 64 steps nested 4 levels deep, and its run time limit is 1 to 3600 seconds, 900 by default.</li>
+        <li>Scripts lose their workflow settings and remain tools for Agents.</li>
+      </ul>
+
       <h3>Fixed</h3>
       <ul>
         <li>An isolated runtime could stop the host process through an HTTPS request to <code>host.internal</code>. HTTPS tunnels to <code>host.internal</code> are now refused.</li>
@@ -708,6 +692,12 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <li><code>aampctl upgrade</code> reads the whole secrets keyring, so an upgrade after key rotation starts; a failed upgrade also restores the previous service unit.</li>
         <li>Browser Control, Scratch Shell, voice and SIP: races, shutdown and cleanup defects fixed.</li>
       </ul>
+
+      <h3>Upgrade notes</h3>
+      <div class="callout warn">
+        <div class="ct">Check Workflows before upgrading</div>
+        <p>Migrations apply automatically at startup; back up first. Full workflows are deleted, together with the runs and uploads of the old engine. Simple workflow drafts keep their IDs, but published versions are not carried over: publish each one again. Schedules of anything other than a carried-over Simple workflow are removed, and the remaining schedules stay disabled until their workflow is published again. Open approvals of workflow Agent calls are closed, and Script runs that were awaiting approval are marked interrupted.</p>
+      </div>
 
       <h2 id="rl-2026-12-1">v2026.12.1 · December 2026</h2>
       <p>Scripts and Workflows get a clear split, Knowledge Bases can embed on the host without a provider, and Agents with many tools load them through a new search. Database migrations run forward at startup; see the upgrade notes.</p>
@@ -1869,7 +1859,7 @@ class Component extends DCLogic {
     whatIsTakeany: [{id:'wa-principle',text:'The host retains authority'},{id:'wa-properties',text:'Five defining properties'}],
     architecture: [{id:'ar-shape',text:'Deployment shape'},{id:'ar-planes',text:'Control planes'},{id:'ar-agent-ingress',text:'The Agent / Ingress model'},{id:'ar-stack',text:'Technology stack'}],
     platformElements: [{id:'pe-map',text:'Console map'},{id:'pe-main',text:'Main'},{id:'pe-build',text:'Build'},{id:'pe-data',text:'Data sources'},{id:'pe-control',text:'Operations'},{id:'pe-governance',text:'Governance'},{id:'pe-settings',text:'Settings'}],
-    releaseLog: [{id:'rl-next',text:'Next release'},{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
+    releaseLog: [{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
     loginAuth: [{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
     accessLevels: [{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
