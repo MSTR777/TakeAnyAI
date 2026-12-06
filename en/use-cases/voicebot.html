@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot">
+<style>
+/* Voicebot hero: sample call (temporary visual) */
+.vb{margin:0;width:100%;display:flex;flex-direction:column;gap:14px}
+.vb-call{background:#fff;border:1px solid #ECE7F2;border-radius:16px;padding:20px 22px 22px;box-shadow:0 40px 80px -48px rgba(59,23,71,.45)}
+.vb-top{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
+.vb-live{width:8px;height:8px;border-radius:50%;background:#8B3DFF;box-shadow:0 0 0 5px rgba(139,61,255,.18)}
+.vb-meta{flex:1}.vb-time{color:#0A0A0A}
+.vb-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:56px;margin:18px 0 6px}
+.vb-wave i{display:block;width:5px;height:calc(var(--h) * 1%);border-radius:3px;background:#DCCCF0}
+.vb-wave i:nth-child(4n+2){background:#8B3DFF}
+@media (prefers-reduced-motion:no-preference){.vb-wave i{animation:vbm 1.6s ease-in-out infinite alternate}.vb-wave i:nth-child(3n){animation-delay:-.4s}.vb-wave i:nth-child(3n+1){animation-delay:-.9s}}
+@keyframes vbm{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.vb-state{margin:0 0 14px;text-align:center;font-size:13px;color:#6B6B6B}
+.vb-log{display:flex;flex-direction:column;gap:10px;border-top:1px solid #ECE7F2;padding-top:16px}
+.vb-msg{max-width:86%;display:flex;flex-direction:column;gap:4px}
+.vb-msg p{margin:0;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.vb-in{align-self:flex-start}.vb-in p{background:#FAF8FC;border:1px solid #ECE7F2;color:#1F1F1F;border-bottom-left-radius:4px}
+.vb-out{align-self:flex-end;align-items:flex-end}.vb-out p{background:#EEE6F8;color:#3B1747;border-bottom-right-radius:4px}
+.vb-who{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
+.vb-who em{font-style:normal;color:#7426E8;margin-left:6px}
+.vb-src{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:#7426E8}
+.vb-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vb-flow li{position:relative;padding:9px 6px;border:1px solid #E7E2EE;border-radius:10px;background:#fff;font-size:12.5px;text-align:center;color:#1F1F1F}
+.vb-flow li.vb-hl{border-color:#8B3DFF;color:#3B1747;background:#F7F3FC}
+.vb-cap{font-size:13px;color:#6B6B6B}
+@media (max-width:560px){.vb-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vb-msg{max-width:94%}}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=3" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+.uc-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+@media (max-width:900px){.uc-hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+.uc-crumb{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.uc-crumb a{color:var(--muted);text-decoration:none}
+.uc-crumb a:hover{color:var(--ink)}
+.uc-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.uc-figslot{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.uc-figslot img{width:100%;height:auto;border-radius:8px}
+.uc-rail{display:flex!important;grid-template-columns:none!important;column-gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:var(--gutter);scroll-padding-right:var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:2px var(--gutter) 8px}
+.uc-rail::-webkit-scrollbar{display:none}
+.uc-rail>.uc-card{flex:0 0 340px;scroll-snap-align:start}
+@media (max-width:760px){.uc-rail>.uc-card{flex:0 0 84%}}
+.uc-card:hover{border-color:var(--lit-deep,#7426E8)}
+[data-rail-nav]:hover:not(:disabled){background:var(--lit-deep,#7426E8)!important;border-color:var(--lit-deep,#7426E8)!important;color:var(--paper)!important}
+[data-rail-nav]:disabled{opacity:.25;cursor:default!important}
+[data-rail-dots] button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--muted);opacity:.3;cursor:pointer;transition:width .25s,opacity .25s,background .25s}
+[data-rail-dots] button[aria-current="true"]{width:24px;opacity:1;background:var(--ink)}
+.page-head .lede strong{color:var(--lit-deep,#7426E8)}
+.section-head .sub strong{color:var(--lit-deep,#7426E8)}
+a:hover .arrow{color:var(--lit-deep,#7426E8)}
+.tab-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+.tab-rail{display:flex;flex-direction:column;gap:2px}
+@media (max-width:1200px){.tab-row{grid-template-columns:200px minmax(0,1fr);gap:28px}}
+@media (max-width:1000px){.uc-caps,.uc-rel{grid-template-columns:1fr}.uc-how{grid-template-columns:1fr;gap:28px}.tab-row{grid-template-columns:1fr;gap:24px}}
+@media (max-width:720px){.section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}.tab-rail{flex-direction:row;flex-wrap:wrap;gap:8px}.tab-rail>div{width:100%}}
+@media (max-width:760px){
+.tab-row{display:flex!important;flex-direction:column;gap:14px;min-width:0;max-width:100%}
+.tab-row>*{min-width:0;max-width:100%}
+.tab-rail{flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;min-width:0;padding:0 0 2px}
+.tab-rail::-webkit-scrollbar{display:none}
+.tab-rail>div,.tab-rail>.blk-grp{display:none!important}
+.tab-rail>button{display:flex!important;align-items:center;flex:0 0 auto!important;width:auto!important;min-width:max-content;padding:9px 14px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:transparent!important;white-space:nowrap}
+.tab-rail>button>span:first-child{display:none!important}
+.tab-rail>button[aria-pressed="true"]{background:var(--ink)!important;border-color:var(--ink)!important}
+.tab-rail>button[aria-pressed="true"] span{color:var(--paper)!important}
+.tab-row>div:last-child>div{padding:22px 18px 24px!important}
+}
+:root{--sig-accent:#8B3DFF;--sig-ink:#1A1A1A}
+.sig{display:inline-block;vertical-align:middle;flex:0 0 auto;width:96px;height:96px;color:var(--sig-ink);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sig-28{width:28px;height:28px;stroke-width:4.4}.sig-40{width:40px;height:40px;stroke-width:3.8}.sig-64{width:64px;height:64px;stroke-width:3.3}.sig-96{width:96px;height:96px;stroke-width:3}
+.sig-mono{--sig-accent:currentColor}.sig-invert{color:#fff}
+@media (max-width:760px){
+.page-head{padding:24px 0 28px}
+.page-head .uc-hero-grid{display:flex!important;flex-direction:column;gap:0!important}
+.page-head .uc-hero-grid>div:first-child{display:contents}
+.page-head .uc-hero-grid>div:first-child>*{order:1}
+.page-head .uc-hero-grid>:not(:first-child){order:2;margin:18px 0 0!important;width:100%;max-width:340px}
+.page-head .uc-hero-grid>.uc-figslot img{max-height:260px;width:100%;object-fit:contain;object-position:top left}
+.page-head .uc-hero-grid>div:first-child>.lede,.page-head .uc-hero-grid>div:first-child>.hero-cta{order:3!important}
+.page-head .uc-hero-grid ul,.page-head .uc-hero-grid .lede + .lede{display:none!important}
+.page-head .uc-crumb{margin:0 0 10px!important}
+.page-head h1{font-size:clamp(30px,8.4vw,40px)!important;margin-top:12px!important;line-height:1.06!important}
+.page-head .lede{font-size:16.5px!important;line-height:1.45!important;margin-top:18px!important}
+.page-head .hero-cta{margin-top:16px!important;gap:10px!important}
+.page-head .hero-cta .btn-lg{padding:12px 20px!important;font-size:15px!important}
+}
+:root{--icn-accent:#8B3DFF;--icn-ink:#1A1A1A}
+.icn{width:24px;height:24px;display:inline-block;vertical-align:middle;flex:0 0 auto;color:var(--icn-ink);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icn-20{width:20px;height:20px;stroke-width:2}
+.section-num:has(.icn)::before{display:none!important}
+/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+.more-s{list-style:none}.more-s::-webkit-details-marker{display:none}.more-s::marker{content:""}
+.more-d:not([open]) .more-p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more-d:not([open]) .more-p1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.more-l::after{content:"More…"}.more-d[open] .more-l{display:none}
+.more-s:hover .more-l{color:var(--lit-deep)}
+@media (max-width:760px){.more-d,.sec-more{margin-top:24px!important}.more-d:not([open]) .more-p{-webkit-line-clamp:3}}
+</style>
+<title>Voicebot with a Knowledge Base — Self-Hosted Voice Agent for Calls | TakeAny.AI</title>
+<meta name="description" content="A voicebot that talks to customers by phone (SIP) or in the browser and answers from your content. End-of-turn detection runs locally, and you choose the speech providers.">
+<meta name="keywords" content="voicebot, AI voice agent, self-hosted voicebot, SIP voicebot, voicebot with knowledge base, TakeAny.AI">
+<link rel="canonical" href="https://takeany.ai/en/use-cases/voicebot">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="Voicebot with a Knowledge Base — Self-Hosted Voice Agent for Calls | TakeAny.AI">
+<meta property="og:description" content="A voicebot that talks to customers by phone (SIP) or in the browser and answers from your content. End-of-turn detection runs locally, and you choose the speech providers.">
+<meta property="og:url" content="https://takeany.ai/en/use-cases/voicebot">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/en/use-cases/voicebot",
+      "name": "A voicebot that answers the phone from your content",
+      "description": "A self-hosted voicebot: calls from the browser or your PBX over SIP, local end-of-turn detection, and speech-to-text and text-to-speech providers chosen per ingress.",
+      "isPartOf": { "@type": "CollectionPage", "url": "https://takeany.ai/en/use-cases" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://takeany.ai/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://takeany.ai/en/use-cases" },
+        { "@type": "ListItem", "position": 3, "name": "Voicebot", "item": "https://takeany.ai/en/use-cases/voicebot" }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  function upd(){ var b=document.getElementById('backTop'); if(!b) return;
+    var on = window.scrollY > 600;
+    b.style.opacity = on ? '1' : '0';
+    b.style.pointerEvents = on ? 'auto' : 'none';
+    b.style.transform = on ? 'translateY(0)' : 'translateY(10px)';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd, {passive:true});
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('#backTop');
+    if (a) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+  setInterval(upd, 500);
+})();
+</script>
+<style>.lang-picker summary::-webkit-details-marker{display:none}.lang-picker summary::marker{content:""}.lang-picker[open] summary svg:last-of-type{transform:rotate(180deg)}.lang-picker a:hover{background:var(--paper-3);color:var(--ink)}</style>
+<script>
+(function(){
+  if (window.__takeanyNav) return; window.__takeanyNav = 1;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('#navToggle');
+    if (t){ e.preventDefault(); document.body.classList.toggle('mm-open'); return; }
+    var link = e.target && e.target.closest && e.target.closest('.mobile-menu a');
+    if (link) document.body.classList.remove('mm-open');
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 820) document.body.classList.remove('mm-open'); }, {passive:true});
+})();
+</script>
+<style>
+.ws-specs{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.ws-specs > div{padding:22px 32px 2px;border-right:1px solid var(--line)}
+.ws-specs > div:first-child{padding-left:0}
+.ws-specs > div:last-child{padding-right:0;border-right:0}
+@media (max-width:820px){
+  .ws-specs{grid-template-columns:1fr 1fr}
+  .ws-specs > div{padding:24px 24px 4px}
+  .ws-specs > div:nth-child(2n){padding-right:0;border-right:0}
+  .ws-specs > div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .ws-specs{grid-template-columns:1fr}
+  .ws-specs > div{padding:22px 0 4px;border-right:0}
+  .ws-specs > div + div{border-top:1px solid var(--line)}
+}
+
+.section-head>.section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+</style>
+<script>
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('[data-rail-nav]');
+    if (!b) return;
+    e.preventDefault();
+    var sec = b.closest('section');
+    var rail = sec && sec.querySelector('.uc-rail');
+    if (!rail) return;
+    var card = rail.querySelector('.uc-card');
+    var step = card ? card.offsetWidth + 20 : 340;
+    var max = rail.scrollWidth - rail.clientWidth;
+    var target = rail.scrollLeft + (b.getAttribute('data-rail-nav') === 'next' ? step : -step);
+    target = Math.max(0, Math.min(max, target));
+    var before = rail.scrollLeft;
+    rail.scrollTo({ left: target, behavior: 'smooth' });
+    setTimeout(function(){ if (Math.abs(rail.scrollLeft - before) < 2) rail.scrollLeft = target; }, 260);
+  });
+</script>
+<script>
+(function(){
+  if (window.__takeanyRailDots) return; window.__takeanyRailDots = 1;
+  function setup(sec){
+    var rail = sec.querySelector('.uc-rail'), dots = sec.querySelector('[data-rail-dots]');
+    if (!rail || !dots || dots.__done) return; dots.__done = 1;
+    var cards = rail.querySelectorAll('.uc-card');
+    var prev = sec.querySelector('[data-rail-nav="prev"]'), next = sec.querySelector('[data-rail-nav="next"]');
+    function pages(){ var c = cards[0]; if (!c) return 1; var step = c.offsetWidth + 20; return Math.max(1, Math.ceil((rail.scrollWidth - rail.clientWidth - 4) / step) + 1); }
+    function build(){
+      var n = pages(); dots.innerHTML = '';
+      for (var i=0;i<n;i++){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Card '+(i+1)); (function(i,n){ d.onclick=function(){ var c=cards[0], mx=rail.scrollWidth-rail.clientWidth; rail.scrollTo({left: i===n-1 ? mx : Math.min(i*(c.offsetWidth+20), mx), behavior:'smooth'}); }; })(i,n); dots.appendChild(d); }
+      upd();
+    }
+    function upd(){
+      var max = rail.scrollWidth - rail.clientWidth, n = dots.children.length;
+      var i = max > 0 ? Math.round(rail.scrollLeft / max * (n-1)) : 0;
+      for (var k=0;k<n;k++) dots.children[k].setAttribute('aria-current', k===i ? 'true' : 'false');
+      if (prev) prev.disabled = rail.scrollLeft < 4;
+      if (next) next.disabled = rail.scrollLeft > max - 4;
+      sec.querySelector('.rail-nav').style.display = max > 4 ? 'flex' : 'none';
+    }
+    rail.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', build, {passive:true});
+    window.addEventListener('load', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (window.ResizeObserver) { var lw = -1; new ResizeObserver(function(){ var w = rail.scrollWidth + 'x' + rail.clientWidth; if (w !== lw) { lw = w; build(); } }).observe(rail); }
+    dots.__build = build;
+    build();
+  }
+  function scan(){ document.querySelectorAll('.uc-rail').forEach(function(r){ var s=r.closest('section'); if (s) setup(s); }); }
+  var tries = 0, iv = setInterval(function(){ scan(); document.querySelectorAll('[data-rail-dots]').forEach(function(d){ if (d.__build) d.__build(); }); if (++tries > 20) clearInterval(iv); }, 300);
+})();
+</script>
+<style>.rm-btn{display:none}
+@media (max-width:760px){
+.rm-p:not(.rm-open)>.rm-hide{display:none!important}
+.rm-p:not(.rm-open)>.rm-clamp,.rm-c:not(.rm-open){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.rm-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;grid-column:1/-1;width:auto;margin:0;padding:8px 0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.rm-btn::after{content:"↓";display:inline-block;text-decoration:none;color:var(--lit)}
+.rm-p.rm-open>.rm-btn::after,.rm-c.rm-open+.rm-btn::after{content:"↑"}
+}</style>
+<script>
+(function(){
+  if (window.__takeanyRM) return; window.__takeanyRM = 1;
+  var mq = window.matchMedia('(max-width:760px)');
+  var pl = (document.documentElement.lang || '').indexOf('pl') === 0;
+  var L = pl ? ['Rozwiń', 'Zwiń'] : ['Show more', 'Show less'];
+  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
+  var MEDIA = 'img,figure,svg,video,iframe,h1,h2,h3,h4,button,input,select,textarea,a.btn';
+  function len(e){ return (e.textContent || '').replace(/\s+/g, ' ').trim().length; }
+  function addBtn(target, after){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rm-btn'; b.textContent = L[0]; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function(){
+      var o = target.classList.toggle('rm-open');
+      b.textContent = o ? L[1] : L[0]; b.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (!o) { var r = target.getBoundingClientRect(); if (0 > r.top) window.scrollBy(0, r.top - 90); }
+    });
+    if (after) after.parentNode.insertBefore(b, after.nextSibling); else target.appendChild(b);
+  }
+  function scan(){
+    if (!mq.matches || document.querySelector('.read-prog')) return;
+    var groups = new Map();
+    document.querySelectorAll('body p, body ul, body ol').forEach(function(e){
+      if (e.closest(SKIP) || e.closest('.rm-p') || e.classList.contains('rm-c')) return;
+      var p = e.parentElement; if (!p || p.getAttribute('data-rm')) return;
+      if (!groups.has(p)) groups.set(p, []);
+      groups.get(p).push(e);
+    });
+    groups.forEach(function(blocks, p){
+      var total = 0; blocks.forEach(function(b){ total += len(b); });
+      if (blocks.length >= 2 && total > 600) {
+        var first = null, hide = [], hidden = 0;
+        [].slice.call(p.children).forEach(function(k){
+          var t = k.tagName.toUpperCase();
+          var textish = /^(P|UL|OL|BLOCKQUOTE)$/.test(t) || (t === 'DIV' && !k.querySelector(MEDIA) && len(k) > 0);
+          if (!textish) return;
+          if (!first) { first = k; return; }
+          hide.push(k); hidden += len(k);
+        });
+        p.setAttribute('data-rm', '1');
+        if (hidden >= 150) {
+          p.classList.add('rm-p');
+          hide.forEach(function(k){ k.classList.add('rm-hide'); });
+          if (first && first.tagName.toUpperCase() === 'P' && len(first) > 300) first.classList.add('rm-clamp');
+          addBtn(p);
+          return;
+        }
+      }
+      blocks.forEach(function(b){
+        if (b.tagName.toUpperCase() === 'P' && len(b) > 300) { b.classList.add('rm-c'); addBtn(b, b); }
+      });
+    });
+  }
+  var t = 0;
+  function queue(){ clearTimeout(t); t = setTimeout(scan, 150); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  if (mq.addEventListener) mq.addEventListener('change', queue);
+  document.addEventListener('DOMContentLoaded', queue);
+  window.addEventListener('load', queue);
+})();
+</script>
+<style>/* mobile pass: shared fixes */
+@media (max-width:720px){
+  html,body{overflow-x:clip}
+  .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+  .section-head > *{grid-column:auto!important;max-width:100%!important;margin-left:0!important;min-width:0}
+  footer .foot-top{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  footer .foot-brand{grid-column:1 / -1}
+  footer .foot-col{min-width:0}
+  footer .foot-col a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+  footer .btn{margin-left:0!important}
+  .exp-sum{min-height:44px}
+  .pr-grid,.pr-incl,.pr-addons,.pr-faq,.lic-steps{grid-template-columns:minmax(0,1fr)!important}
+  .pr-grid > *,.pr-incl > *,.pr-addons > *,.pr-faq > *,.uc-card{min-width:0;overflow-wrap:anywhere}
+  #licensing-brief [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  #licensing-brief *{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding-left:14px!important;padding-right:14px!important;font-size:13px!important}
+}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sec" viewBox="0 0 24 24"><path d="M8 3.6v16.8M16 3.6v16.8"></path><path d="M2.6 12h18.8M18.4 9.2 21.4 12l-3 2.8" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-mdl" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2"></rect><rect x="10.6" y="10.6" width="2.8" height="2.8" rx="0.9" fill="currentColor" stroke="none"></rect><path d="M7 10.2H4.4M7 13.8H4.4M17 10.2h2.6M17 13.8h2.6"></path><path d="M6.4 3.6h11.2M15.4 1.8l2.2 1.8-2.2 1.8" stroke="var(--icn-accent)"></path><path d="M17.6 20.4H6.4M8.6 18.6 6.4 20.4l2.2 1.8" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-cost" viewBox="0 0 24 24"><path d="M3 20.6h18"></path><rect x="4.4" y="9.6" width="4" height="9" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="10" y="12.6" width="4" height="6" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="15.6" y="15.2" width="4" height="3.4" rx="1.2" fill="currentColor" stroke="none"></rect><path d="M5 5.6 12 9l6.6 3.2M18.6 12.2l-2.9-.5M18.6 12.2l.2-2.9" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="2.6" y="3.6" width="18.8" height="16.8" rx="2.6"></rect><path d="M2.6 8.6h18.8"></path><rect x="5.6" y="11.4" width="5.4" height="6.4" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="13.4" y="11.4" width="5" height="2.2" rx="1.1" fill="currentColor" stroke="none"></rect><rect x="13.4" y="15.6" width="5" height="2.2" rx="1.1" fill="var(--icn-accent)" stroke="none"></rect></symbol>
+<symbol id="i-prem" viewBox="0 0 24 24"><rect x="4.6" y="2.8" width="14.8" height="15.4" rx="2.2"></rect><path d="M4.6 7.9h14.8M4.6 13h14.8"></path><circle cx="7.6" cy="5.35" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="7.6" cy="10.45" r="1.05" fill="currentColor" stroke="none"></circle><path d="M2.2 21.4h19.6" stroke="var(--icn-accent)"></path></symbol>
+</defs></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-chat-a" viewBox="0 0 96 96"><path d="M26 30V24A14 14 0 0 1 40 10H72A14 14 0 0 1 86 24V80Q86 84 83.2 81.2L72 70H40A14 14 0 0 1 26 56V50"></path><rect x="38" y="22" width="36" height="8" rx="4" fill="currentColor" stroke="none"></rect><rect x="8" y="36" width="48" height="8" rx="4" fill="var(--sig-accent)" stroke="none"></rect><rect x="38" y="50" width="22" height="8" rx="4" fill="currentColor" stroke="none"></rect></symbol></defs></svg>
+
+
+<div class="nav-wrap ta-nav" data-screen-label="Nav">
+  <div class="container nav">
+    <a class="wordmark" href="/en/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" tone="butter" height="32px" hint-size="168px,32px"></x-import></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/en/use-cases" class="active">Use cases</a>
+      <a href="/en/product">Product</a>
+      <a href="/en/pricing">Pricing</a>
+      <a href="/en/docs">Docs</a>
+      <a href="/en/blog">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ta-btn-light" href="/en/get-started">Get started <span class="arrow">→</span></a>
+      <button id="navToggle" class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <div class="mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="/en/use-cases">Use cases</a>
+        <a href="/en/product">Product</a>
+        <a href="/en/pricing">Pricing</a>
+        <a href="/en/docs">Docs</a>
+        <a href="/en/blog">Blog</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-primary" href="/en/get-started">Get started <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="page-head" data-screen-label="01 Hero">
+  <div class="container uc-hero-grid">
+   <div>
+    <p class="uc-crumb"><a href="/en/use-cases">Use cases</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">Voicebot</span></p>
+    <span class="eyebrow"><span class="dot"></span>Voicebot for hotlines and front desks</span>
+    <h1 style="max-width:26ch">A voicebot that answers the phone <strong>and answers from your content</strong></h1>
+    <p class="lede" style="max-width:76ch">The same agent as in chat, by voice. Callers ring through your phone system or talk in the browser, and the agent answers from the knowledge bases you assign to it, with the same input guardrails as the widget. The platform runs on your infrastructure.</p>
+    <div class="hero-cta" style="margin-top:30px">
+      <a class="btn btn-primary btn-lg" href="/en/get-started">Get started <span class="arrow">→</span></a>
+      <a class="cta-link" href="/en/docs#voice" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">See the docs</a>
+    </div>
+
+   </div>
+   <div class="uc-figslot" style="padding:0;background:none;border:none;min-height:0"><figure class="vb" role="img" aria-label="Sample voicebot call: the caller asks about opening hours, interrupts with a question about Saturday, and the agent answers from the knowledge base">
+<div class="vb-call">
+<div class="vb-top"><span class="vb-live"></span><span class="vb-meta">Incoming call · SIP</span><span class="vb-time">00:42</span></div>
+<div class="vb-wave" aria-hidden="true"><i style="--h:30"></i><i style="--h:55"></i><i style="--h:80"></i><i style="--h:45"></i><i style="--h:95"></i><i style="--h:60"></i><i style="--h:35"></i><i style="--h:70"></i><i style="--h:50"></i><i style="--h:85"></i><i style="--h:40"></i><i style="--h:65"></i><i style="--h:30"></i><i style="--h:55"></i><i style="--h:75"></i><i style="--h:45"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:35"></i><i style="--h:60"></i></div>
+<p class="vb-state">Agent is listening</p>
+<div class="vb-log">
+<div class="vb-msg vb-in"><span class="vb-who">Caller</span><p>Hello, how late are you open today?</p></div>
+<div class="vb-msg vb-out"><span class="vb-who">Voicebot</span><p>Hello. We're open until 6 pm today. Is there anything else I can help with?</p><span class="vb-src">from knowledge base · opening-hours</span></div>
+<div class="vb-msg vb-in"><span class="vb-who">Caller <em>interrupts</em></span><p>And on Saturday?</p></div>
+<div class="vb-msg vb-out"><span class="vb-who">Voicebot</span><p>On Saturday from 9 am to 2 pm.</p></div>
+</div>
+</div>
+<ol class="vb-flow" aria-hidden="true"><li>SIP or browser</li><li>Speech → text</li><li class="vb-hl">Agent + knowledge</li><li>Text → speech</li></ol>
+<figcaption class="vb-cap">Sample call. End of turn detected locally.</figcaption>
+</figure></div>
+  </div>
+</header>
+
+<section class="section" data-screen-label="02 Value">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Value</span></span>
+      <h2>One agent, <strong>chat and phone</strong></h2>
+    </header>
+    <div class="uc-caps uc-rail">
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 01</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">The same agent as in chat</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Voice Ingress connects the call to the published version of an agent. You set up the prompt, knowledge bases and tools once, and the agent handles both chat and phone.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 02</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Your phone system, no telephony swap</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Two SIP modes: a trunk, where your PBX routes calls to a TakeAny.AI address, or a registered line, where TakeAny.AI signs in to your PBX like an ordinary phone. Before you connect a number, you can check the agent in a test call in the browser.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 03</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Natural barge-in</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">When the caller starts speaking during a reply, the agent stops and listens. You set barge-in sensitivity in four levels, from off to high. End of turn is detected by a local process on your server.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 04</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Predictable costs</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Billing per completed run, with 0% token markup. Audio requests show up in the usage panel next to model tokens.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 05</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Speech access only with permission</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Speech recognition and synthesis need separate provider permissions (transcription.use and speech.use). Nobody can run calls on a provider they were not granted.</p>
+      </div>
+    </div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
+      <button type="button" data-rail-nav="prev" aria-label="Previous" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button>
+      <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
+      <button type="button" data-rail-nav="next" aria-label="Next" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
+    </div>
+    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">The TakeAny.AI voicebot is a voice entry point to an agent that already runs on your platform. Speech-to-text and text-to-speech use the providers you choose for each ingress. If a provider is external, the call audio goes to it, so choose one that fits your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+  </div>
+</section>
+
+<section class="section" data-screen-label="03 What you get">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>What you get</span></span>
+      <h2>A voicebot built from <strong>content, not scripts</strong></h2>
+    </header>
+    <div class="tab-row">
+      <div class="tab-rail">
+        <button type="button" onClick="{{ getSet0 }}" aria-pressed="{{ getActive0 }}" style="{{ getBtn0 }}"><span style="{{ getIco0 }}">01</span><span style="text-align:left">Provider and model</span></button>
+        <button type="button" onClick="{{ getSet1 }}" aria-pressed="{{ getActive1 }}" style="{{ getBtn1 }}"><span style="{{ getIco1 }}">02</span><span style="text-align:left">System prompt</span></button>
+        <button type="button" onClick="{{ getSet2 }}" aria-pressed="{{ getActive2 }}" style="{{ getBtn2 }}"><span style="{{ getIco2 }}">03</span><span style="text-align:left">Connected resources</span></button>
+        <button type="button" onClick="{{ getSet3 }}" aria-pressed="{{ getActive3 }}" style="{{ getBtn3 }}"><span style="{{ getIco3 }}">04</span><span style="text-align:left">Speech</span></button>
+        <button type="button" onClick="{{ getSet4 }}" aria-pressed="{{ getActive4 }}" style="{{ getBtn4 }}"><span style="{{ getIco4 }}">05</span><span style="text-align:left">Voice ingress</span></button>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button type="button" onClick="{{ getPrev }}" aria-label="Previous" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:15px;color:var(--muted)">←</button>
+          <button type="button" onClick="{{ getNext }}" aria-label="Next" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:15px;color:var(--muted)">→</button>
+        </div>
+      </div>
+      <div>
+        <sc-if value="{{ getActive0 }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 01</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Any OpenAI-compatible provider, including local models.</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Change the model without touching the voice ingress. The same setup runs a frontier model with your own key or a local model (vLLM, Ollama), depending on your policy.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ getActive1 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 02</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Role, tone and topic scope, set once.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The system prompt sets the agent's role, topic boundaries, tone and language, and the rule to decline when the knowledge base has no answer. For voice, add one more: keep answers short, because the caller is listening, not reading.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+        <sc-if value="{{ getActive2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 03</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Only what you explicitly connect.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The agent uses only the knowledge bases and helpers assigned to it. Nothing else is available. A short prompt note on each base tells the model when to use it, which is enough to separate topics without writing rules.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+        <sc-if value="{{ getActive3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 04</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Speech recognition and synthesis, with the provider you choose.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">For each voice ingress you pick a speech-to-text provider and a text-to-speech provider. End-of-turn detection runs locally and has its own switch in the system health panel.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+        <sc-if value="{{ getActive4 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 05</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">A test call in the browser or a number on your PBX.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">You set the language, greeting, repeat prompt, error message and maximum call length (1 to 120 minutes). In the browser the agent sounds in Opus 48 kHz quality, on the phone in G.711. Test in the browser first, then route calls from your PBX to the agent.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+    <a href="/en/docs#voice" class="uc-foot" style="margin-top:24px;text-decoration:none">
+      <span>See the ingress docs</span>
+      <span class="right">Read the docs <span class="arrow">→</span></span>
+    </a>
+    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">There is no separate IVR tree to draw. The voicebot answers from the knowledge base you build and organise in TakeAny.AI, just like in chat.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+  </div>
+</section>
+
+<section class="section" data-screen-label="04 How it works">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>How it works</span></span>
+      <h2>From call <strong>to answer</strong></h2>
+    </header>
+    <div class="uc-how">
+      <div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">01</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Call</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The caller dials a number on your PBX (SIP) or talks in the browser.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">02</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Recognition and checks</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The chosen provider turns speech into text, and the question passes through the agent's input guardrails.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">03</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">The agent searches the knowledge base</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Search and document-reading tools work only on the bases connected to this agent.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">04</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Answer</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The model drafts an answer from the retrieved passages and the system prompt.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">05</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Speech synthesis</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The chosen provider turns the answer into the voice the caller hears.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">06</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Accounted for</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Model calls and audio requests go to the usage panel.</p>
+          </div>
+        </div>
+      </div>
+      <div class="uc-figslot" style="background:repeating-linear-gradient(135deg,#FAF8FC 0 10px,#F2EEF7 10px 20px)"><span style="font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6B6B6B;text-align:center">Placeholder for a screenshot<br>of the voice ingress settings</span></div>
+    </div>
+    <div class="uc-foot" style="margin-top:24px">
+      <span>Hotline · Front desk · Internal helpdesk</span>
+      <span class="right">Same agent, same knowledge.</span>
+    </div>
+    <p class="sub sec-more" style="max-width:76ch" style="margin:32px 0 0;max-width:860px">Change the content once and the fix works in chat and on the phone.</p>
+  </div>
+</section>
+
+<section class="section" data-screen-label="05 Why it is secure">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-sec"></use></svg><span>Why it is secure</span></span>
+      <h2>Knowledge and secrets <strong>stay with you</strong></h2>
+    </header>
+    <div class="tab-row">
+      <div class="tab-rail">
+        <button type="button" onClick="{{ secSet0 }}" aria-pressed="{{ secActive0 }}" style="{{ secBtn0 }}"><span style="{{ secIco0 }}">01</span><span style="text-align:left">Platform on your server</span></button>
+        <button type="button" onClick="{{ secSet1 }}" aria-pressed="{{ secActive1 }}" style="{{ secBtn1 }}"><span style="{{ secIco1 }}">02</span><span style="text-align:left">Roles and secrets</span></button>
+        <button type="button" onClick="{{ secSet2 }}" aria-pressed="{{ secActive2 }}" style="{{ secBtn2 }}"><span style="{{ secIco2 }}">03</span><span style="text-align:left">Speech permissions</span></button>
+        <button type="button" onClick="{{ secSet3 }}" aria-pressed="{{ secActive3 }}" style="{{ secBtn3 }}"><span style="{{ secIco3 }}">04</span><span style="text-align:left">Speech providers</span></button>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button type="button" onClick="{{ secPrev }}" aria-label="Previous" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:15px;color:var(--muted)">←</button>
+          <button type="button" onClick="{{ secNext }}" aria-label="Next" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:15px;color:var(--muted)">→</button>
+        </div>
+      </div>
+      <div>
+        <sc-if value="{{ secActive0 }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 01</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Agent, knowledge bases and secrets run on your infrastructure.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The TakeAny.AI host (console, agent, knowledge bases, secrets) stays in your internal zone. Provider keys sit in the host's secret store and are not exposed to the agent.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+        <sc-if value="{{ secActive1 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 02</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Administrator, Operator, User, scoped per agent.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Three roles plus access granted per agent and per knowledge base, enforced on the server. Every access change is logged: who, what, to whom and with what result.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+        <sc-if value="{{ secActive2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 03</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Speech only for those you grant it to.</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Calls need transcription.use and speech.use permissions for the chosen providers. Without them the voice ingress will not start.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ secActive3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 04</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">You decide where the audio goes.</h3>
+          <details class="more-d" style="display:block">
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Speech recognition and synthesis go to the provider you pick for that ingress; if it is an external service, the audio leaves your server. The agent's replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Take this into account in your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+          </details>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Supports your GDPR obligations: role-based access, separate speech permissions and a trail of access changes. The control layer, secrets and knowledge stay on your server.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+  </div>
+</section>
+
+<section class="section" data-screen-label="06 Who this is for">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Who this is for</span>
+      <h2>Where the phone rings <strong>with the same questions</strong></h2>
+    </header>
+    <div class="uc-caps uc-rail">
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 01</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Hotline</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Answer recurring questions about products, status and terms, including outside your agents' working hours.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 02</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Front desk and information</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Opening hours, directions, prices and procedures, based on your pages and documents.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 03</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Returns and deliveries</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Guide customers through a return or complaint based on your terms and policy pages.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 04</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Internal helpdesk</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Staff call an internal number and hear answers from HR policies and IT procedures.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 05</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Public sector and finance</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">A hotline based only on approved public content, with the platform on your own infrastructure and a speech provider chosen to fit your policy.</p>
+      </div>
+      <a href="/en/get-started#form" class="uc-card" style="gap:12px;text-decoration:none;justify-content:center;border-style:dashed">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Your case</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink)">Tell us what your voicebot should answer <span class="arrow">→</span></h3>
+      </a>
+    </div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
+      <button type="button" data-rail-nav="prev" aria-label="Previous" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button>
+      <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
+      <button type="button" data-rail-nav="next" aria-label="Next" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip plum" data-screen-label="07 Close">
+  <div class="container cta-grid">
+    <div><h2>A voicebot that answers the phone <strong>and knows your company</strong></h2></div>
+    <div class="cta-bts">
+      <a class="btn btn-lg ta-btn-light" href="/en/get-started">Get started <span class="arrow">→</span></a>
+      <a class="cta-link" href="/en/pricing" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">See pricing →</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top" style="grid-template-columns:1.25fr 1fr 1.35fr 0.9fr">
+      <div class="foot-brand">
+        <a class="wordmark" href="/en/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" height="36px" hint-size="189px,36px"></x-import></a>
+        <details class="lang-picker" style="position:relative;margin-top:14px;width:max-content">
+          <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--ink);padding:6px 0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.9 8h12.2"></path><path d="M8 1.8c1.7 1.7 2.6 3.8 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.8Z"></path></svg><span>English</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;opacity:.7"><path d="M3 4.8 6 7.8l3-3"></path></svg></summary>
+          <div role="group" aria-label="Language" style="position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;min-width:168px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column">
+            <a href="/en/use-cases/voicebot" hreflang="en" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-3)">English<span style="font-size:11px;font-family:var(--font-mono)">✓</span></a>
+            <a href="/pl/zastosowania/voicebot-z-baza-wiedzy" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
+          </div>
+        </details>
+        <p>The control layer for AI agents. Runs on your infrastructure.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Product</h6>
+        <ul>
+          <li><a href="/en/product">Overview</a></li>
+          <li><a href="/en/use-cases">Use cases</a></li>
+          <li><a href="/en/product#security">Security</a></li>
+          <li><a href="/en/product#access">Access &amp; identity</a></li>
+          <li><a href="/en/product#cost">Cost control</a></li>
+          <li><a href="/en/product#models">Model Selection</a></li>
+          <li><a href="/en/pricing">Pricing</a></li>
+          <li><a href="/en/how-we-differ">How we differ</a></li>
+          <li><a href="/en/alternative-n8n">TakeAny.AI vs n8n</a></li>
+          <li><a href="/en/alternative-dify">TakeAny.AI vs Dify.ai</a></li>
+          <li><a href="/en/alternative-flowise-langflow">TakeAny.AI vs Flowise / Langflow</a></li>
+          <li><a href="/en/alternative-lindy">TakeAny.AI vs Lindy.ai</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Use cases</h6>
+        <ul>
+          <li><a href="/en/use-cases/model-freedom">Testing Open-Weight LLMs (vLLM / Ollama)</a></li>
+          <li><a href="/en/use-cases/self-hosted-rag-assistant">Building Local RAG on Confidential Files</a></li>
+          <li><a href="/en/use-cases/chatbot-widget">Answering Customer Questions from Your Content</a></li>
+          <li><a href="/en/use-cases/local-gpu-inference">Unboxing &amp; Accelerating Local GPUs</a></li>
+          <li><a href="/en/use-cases/ai-for-erp-crm">Supercharging ERP &amp; CRM Systems</a></li>
+          <li><a href="/en/use-cases/rfp-automation">Automating Technical RFI &amp; RFP Workflows</a></li>
+          <li><a href="/en/use-cases/build-ai-agents">Sandboxing Web Browsing Agents</a></li>
+          <li><a href="/en/use-cases/build-ai-agents">Enforcing EU AI Act</a></li>
+          <li><a href="/en/use-cases/white-label-ai">Earning on AI Under Your Own Brand</a></li>
+          <li><a href="/en/get-started#form">Your AI idea <span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Get going</h6>
+        <ul>
+          <li><a href="/en/get-started">Get started</a></li>
+          <li><a href="/en/docs">Docs</a></li>
+          <li><a href="/en/blog">Blog</a></li>
+          <li><a href="/en/get-started#talk">Talk to us</a></li>
+          <li><a href="/en/partners">Partnerships</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin:8px 0 28px;min-height:64px;background:var(--surface-plum);border-radius:14px;padding:10px 12px 10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+      <img src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-butter.svg" alt="TakeAny.AI" width="137" height="26" style="height:26px;width:auto;display:block">
+      <span style="width:1px;height:28px;background:rgba(255,255,255,.2)"></span>
+      <div style="position:relative;flex:1 1 360px;min-width:0">
+        <button type="button" onClick="{{ abToggle }}" aria-expanded="{{ abOpenStr }}" style="width:100%;max-width:640px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#fff;font-size:14.5px;cursor:pointer;text-align:left">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-on-plum-muted);white-space:nowrap">Use AI to</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ abCur.full }}</span>
+          <span style="color:var(--text-on-plum-muted)">{{ abCaret }}</span>
+        </button>
+        <ul style="display:{{ abListDisplay }};position:absolute;left:0;bottom:52px;width:100%;max-width:640px;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;z-index:30">
+          <sc-for list="{{ abItems }}" as="it" hint-placeholder-count="5">
+            <li style="border-bottom:1px solid var(--line)"><a href="{{ it.href }}" onClick="{{ it.pick }}" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:baseline;min-height:52px;padding:14px 18px;color:var(--ink);text-decoration:none;background:{{ it.bg }}" style-hover="background:var(--ube-lavender-50)"><span style="font-size:15px;line-height:1.35">{{ it.full }}</span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+      <a class="btn btn-accent" href="/en/get-started#form" style="margin-left:auto">Deliver Your AI idea <span class="arrow">→</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TakeAny.AI</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/en/legal#privacy">Privacy</a> · <a href="/en/legal#terms">Terms</a> · <a href="/en/legal#dpa">DPA</a> · <a href="#" data-cookie-settings="">Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<a id="backTop" href="#" aria-label="Back to top" title="Back to top" style="position:fixed;right:22px;bottom:28px;z-index:70;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--muted);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease,color 160ms ease,border-color 160ms ease" onMouseEnter="this.style.color='var(--ink)';this.style.borderColor='var(--ink)'" onMouseLeave="this.style.color='var(--muted)';this.style.borderColor='var(--line)'"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5"></path><path d="M3 6.3 7 2.3l4 4"></path></svg></a>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return { ...this.__rv0(), ...this.__ab() }; }
+  __ab() {
+    const L = [
+          { n: '01', full: 'Run RAG on documents that can’t leave the building', href: '/en/use-cases/self-hosted-rag-assistant' },
+          { n: '02', full: 'Turn the GPU servers you bought into a secure AI platform', href: '/en/use-cases/local-gpu-inference' },
+          { n: '03', full: 'Let agents into your ERP even when it is ageing and has no API', href: '/en/use-cases/ai-for-erp-crm' },
+          { n: '04', full: 'Juggle LLM models, let open-weight take on the frontier labs', href: '/en/use-cases/model-freedom' },
+          { n: '05', full: 'Sell AI to your clients under your own brand', href: '/en/use-cases/white-label-ai' },
+          { n: '06', full: 'Deliver Your AI idea', href: '/en/get-started#form', hl: true }
+        ];
+    const ab = this.state.ab || 0, open = !!this.state.abOpen;
+    return {
+      abCur: L[ab], abOpenStr: open ? 'true' : 'false', abCaret: open ? '▴' : '▾', abListDisplay: open ? 'block' : 'none',
+      abToggle: () => this.setState(s => ({ abOpen: !s.abOpen })),
+      abItems: L.map((x, k) => ({ ...x, bg: x.hl ? 'var(--ube-lavender-100)' : k === ab ? 'var(--ube-lavender-50)' : '#fff', pick: () => this.setState({ ab: k, abOpen: false }) }))
+    };
+  }
+  groups = { get: 5, sec: 4 };
+  state = { navOpen: false, tabs: { get: 0, sec: 0 } };
+
+  componentDidMount() { document.documentElement.lang = 'en'; }
+
+  step(group, d) {
+    const n = this.groups[group];
+    this.setState(s => ({ tabs: Object.assign({}, s.tabs, { [group]: (s.tabs[group] + d + n) % n }) }));
+  }
+  pick(group, i) {
+    this.setState(s => ({ tabs: Object.assign({}, s.tabs, { [group]: i }) }));
+  }
+
+  btnStyle(active) {
+    return {
+      display: 'grid', gridTemplateColumns: '28px 1fr', alignItems: 'center', gap: 12,
+      width: '100%', padding: '10px 8px', border: 0, borderRadius: 9, cursor: 'pointer',
+      background: active ? 'var(--paper-2)' : 'transparent',
+      fontSize: 16, fontWeight: 400, letterSpacing: '-0.012em', lineHeight: 1.3, textAlign: 'left',
+      color: active ? 'var(--ink)' : 'var(--muted-2)',
+      transition: 'color 160ms ease, background 160ms ease'
+    };
+  }
+  icoStyle(active) {
+    return {
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: 28, height: 28, borderRadius: 7,
+      border: '1px solid ' + (active ? 'var(--ink)' : 'var(--line)'),
+      background: 'var(--paper)',
+      fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600, letterSpacing: '.03em',
+      color: active ? 'var(--ink)' : 'var(--muted-2)',
+      transition: 'border-color 160ms ease, color 160ms ease'
+    };
+  }
+
+  __rv0() {
+    const navOpen = this.state.navOpen;
+    const vals = {
+      toggleMobileNav: () => this.setState(s => ({ navOpen: !s.navOpen })),
+      mobileMenuStyle: { opacity: navOpen ? 1 : 0, pointerEvents: navOpen ? 'auto' : 'none' }
+    };
+    Object.keys(this.groups).forEach(g => {
+      const active = this.state.tabs[g];
+      vals[g + 'Prev'] = () => this.step(g, -1);
+      vals[g + 'Next'] = () => this.step(g, 1);
+      for (let i = 0; i < this.groups[g]; i++) {
+        vals[g + 'Active' + i] = active === i;
+        vals[g + 'Btn' + i] = this.btnStyle(active === i);
+        vals[g + 'Ico' + i] = this.icoStyle(active === i);
+        vals[g + 'Set' + i] = () => this.pick(g, i);
+      }
+    });
+    return vals;
+  }
+}
+
+</script>
+</body>
+</html>
