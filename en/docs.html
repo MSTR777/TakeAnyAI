@@ -473,7 +473,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <li>Every Library change made from a conversation needs the user's current <code>library.write</code>. Limits: 10,000 files and 4 GiB per user, 64 MB per file.</li>
       </ul>
       <h3>Workflows</h3>
-      <p>The published workflows assigned to the user. The user fills in the input form, clicks <strong>Run workflow</strong> and gets the result as a report with tables and charts; <strong>Execution details</strong> show the input used and each step's result. A run can be stopped, and the user can leave the page and come back to the result. Access comes from the <code>workflow_runner</code> role on that workflow; resources and content the workflow uses need their own grants.</p>
+      <p>The published workflows assigned to the user. The user fills in the input form, clicks <strong>Run workflow</strong> and gets the result as a report with tables and charts; <strong>Execution details</strong> show the input used and each step's result. A run can be stopped, and the user can leave the page and come back to the result. A multi-step run shows its steps in order with their status, and waiting approval cards appear on the page. When a run fails, times out or is interrupted, its owner can select <strong>Retry from failed step</strong>. Access comes from the <code>workflow_runner</code> role on that workflow; resources and content the workflow uses need their own grants.</p>
       <h3>Configuration Assistant</h3>
       <p>A host-side assistant for system configuration; it declines requests that are not configuration work. It has its own identity, configuration and private conversations per administrator. It is not a hidden Agent and cannot be exposed through an ingress. It shares the Agent turn engine and the Chat presentation, so every tool call, change and result stays visible after a reload.</p>
       <table class="doc-table">
@@ -508,7 +508,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <p>Python tools that only an Agent calls. A Script runs in a fresh Firecracker VM, takes validated JSON arguments from the model and returns a typed result; it keeps versions, run history and console output. It can use integrations such as Jina Reader, SSH and TypeSafe, and with <strong>Access to Agent files (/scratch)</strong> it can read or change the calling conversation's workspace. A Script does not call Agents, has no constants or File parameters and is not scheduled; those belong to Workflows. MCP integrations are not available to Scripts. The editor has four tabs: Code, Run, Settings and Versions. Script access follows role assignments: <code>resource_viewer</code> can inspect a script and its runs, <code>resource_editor</code> can edit it, and <code>resource_publisher</code> can publish it.</p>
       <figure class="doc-fig"><div class="shot"><img src="/assets/docs/scripting-agents.png" alt="The Python script editor in Scripting with syntax checking" loading="lazy"></div><figcaption><span class="fc-tag">Scripts</span><span>A Python script and the integrations it may use. The Assistant can write the draft, run it and fix errors from the logs.</span></figcaption></figure>
       <h3>Workflows</h3>
-      <p>Processes that people or the Scheduler start. A <strong>Simple workflow</strong> is a procedure for one Agent in plain words: a start form, files and fixed result fields, with no code. A <strong>Full workflow</strong> is a Python process in steps that calls Agents and integrations and takes files. Define the inputs in the editor and preview the form as you edit. <strong>Run</strong> starts the saved draft or a published version, and steps appear as they execute; a diagram shows the possible paths and highlights the steps a run has recorded. You can also edit a full workflow on the map: <strong>(+)</strong> inserts a step, condition, loop, Agent call or integration, and each change is written to <code>main.py</code> and saves the draft. A Simple workflow can return files and require results from chosen tools on its <strong>Grounding</strong> tab. Publishing freezes code, parameters, Agent versions and integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
+      <p>Tasks that people or the Scheduler start; workflows run on the host and come in two kinds. A <strong>Simple workflow</strong> is a procedure for one Agent in plain words: a start form, files and fixed result fields, with no code. A result field can have the type File, and the <strong>Grounding</strong> tab can require results from chosen tools. A <strong>Multi-step workflow</strong> is a fixed sequence of steps: <strong>Agent</strong>, <strong>Python</strong>, <strong>Approval</strong>, <strong>If</strong> and <strong>For each</strong>, followed by a report. Its editor has the tabs Flow (the steps), Inputs (the start form), Output (the report), Run, Settings and Versions. Each step reads only the inputs it names, from the start form, earlier steps or loop items, and files pass between steps. A Python step runs in a fresh helper VM each time. An Approval step pauses the run until the person it works for decides in <strong>Inbox</strong>; the run holds no worker while it waits, and the waiting time does not count toward its time limit. <strong>Run</strong> starts the saved draft or the published version, and <strong>Step details</strong> show each step's input, output and files. <strong>Test this step</strong> runs one step of the draft again, and <strong>Retry from failed step</strong> continues a failed run, reusing what succeeded. A Simple workflow becomes multi-step with <strong>Convert to multi-step workflow</strong> on its Settings tab; this cannot be undone. A workflow has at most 64 steps, nested at most 4 levels, and a run time limit of 1 to 3600 seconds (900 by default). Publishing freezes the start form, the steps, the pinned Agent versions and the integration bindings. Queued runs keep their captured version, and scheduled runs use the latest published one. A workflow needs a published version before it can be scheduled.</p>
       <h3>Integrations</h3>
       <p>Connections to external services whose credentials stay on the host. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a>.</p>
       <table class="doc-table">
@@ -654,6 +654,32 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="crumb"><span>Intro</span><span class="sep">/</span><span>Release log</span></div>
       <h1>Release log</h1>
       <p class="lede">Changes in each TakeAny.AI release, newest first. Upgrade notes say what an operator has to do before installing.</p>
+
+      <h2 id="rl-next">Next release · December 2026</h2>
+      <p>Workflows run on the host. Multi-step workflows replace Full workflows: ordered Agent, Python, Approval, If and For each steps, with approvals that hold no worker while they wait. Simple workflows stay. Check your Workflows and schedules before upgrading.</p>
+
+      <h3>New</h3>
+      <ul>
+        <li><strong>Multi-step workflows.</strong> A workflow can be a fixed sequence of steps run by the host: Agent, Python, Approval, If and For each, followed by a report. The editor has the tabs Flow, Inputs, Output, Run, Settings and Versions.</li>
+        <li><strong>Approval steps.</strong> A run pauses until the person it works for decides in <strong>Inbox</strong>. The run holds no worker while it waits, and the waiting time does not count toward its time limit.</li>
+        <li><strong>Data and files between steps.</strong> Each step reads only the inputs it names, from the start form, earlier steps or loop items. Files pass between Agent and Python steps and appear as downloads in the report.</li>
+        <li><strong>Test this step and Retry from failed step.</strong> Run one step of a draft again, or continue a failed run from the step that failed, reusing what already succeeded.</li>
+        <li><strong>Convert to multi-step workflow.</strong> A Simple workflow can be converted on its Settings tab. The conversion cannot be undone.</li>
+      </ul>
+
+      <h3>Changed</h3>
+      <ul>
+        <li><strong>Full workflows and the flow map are removed.</strong> Workflows that were a Python program orchestrating Agent calls in one VM no longer exist. Rebuild them as multi-step workflows.</li>
+        <li><strong>Action approvals in Workflow runs.</strong> A gated action of a Workflow's Agent now makes the run wait for the decision and continue afterwards, instead of becoming a deferred action that runs after the run ends. Requests expire after 72 hours.</li>
+        <li><strong>Python steps</strong> run in a fresh helper VM each time. A multi-step workflow has at most 64 steps nested 4 levels deep, and its run time limit is 1 to 3600 seconds, 900 by default.</li>
+        <li>Scripts lose their workflow settings and remain tools for Agents.</li>
+      </ul>
+
+      <h3>Upgrade notes</h3>
+      <div class="callout warn">
+        <div class="ct">Check Workflows before upgrading</div>
+        <p>Migrations apply automatically at startup; back up first. Full workflows are deleted, together with the runs and uploads of the old engine. Simple workflow drafts keep their IDs, but published versions are not carried over: publish each one again. Schedules of anything other than a carried-over Simple workflow are removed, and the remaining schedules stay disabled until their workflow is published again. Open approvals of workflow Agent calls are closed, and Script runs that were awaiting approval are marked interrupted.</p>
+      </div>
 
       <h2 id="rl-2026-12-2">v2026.12.2 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
       <p>Full workflows can be edited on the flow map, Simple workflows can return files and require evidence from tools, and System Status becomes an operator dashboard. A set of security and reliability fixes from an internal code review is included. No migration and no operator action are needed.</p>
@@ -946,7 +972,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
         <li>Each MCP integration revision carries its approval policy: <code>off</code>, <code>destructive</code>, <code>writes</code> (default) or <code>all</code>, plus per-tool overrides. Server annotations are untrusted hints, and unannotated tools count as destructive. A stricter current revision applies at once to Agents pinned to older revisions.</li>
         <li>Approval confirms an action; it does not grant one. Execution still re-authorizes the original user with current grants, network rules and restrictions.</li>
         <li>An Ingress is never a responsible principal. Tools that require approval are left out of API, WebWidget and Agent-triggered Script tool lists; for unattended use, create a separate integration with its own policy.</li>
-        <li>In manual and scheduled Script or Workflow runs, a gated Agent call becomes a <strong>deferred action</strong> for the run's verified user in <strong>Inbox → Approvals</strong>. The run continues without it. Approved within seven days, the action runs once after the run succeeds, once the run's original authority has been checked again; a failed or stopped run cancels it.</li>
+        <li>In manual and scheduled Workflow runs, a gated action of the Workflow's Agent makes the run <strong>wait</strong>: the request goes to the run's verified user in <strong>Inbox → Approvals</strong>, the run holds no worker, its waiting time does not count toward its time limit, and its status is <strong>Awaiting approval</strong>. After the decision, within 72 hours, the Agent continues the same conversation: an approved action runs once and the Agent receives its real result; after a rejection it continues without it. A Scheduler task does not start again while its run waits.</li>
         <li>Restoring an MCP revision brings back its tool catalog and approval policy, so it needs <code>integration.bind</code> as well as <code>integration.edit</code>.</li>
       </ul>
 
@@ -1596,8 +1622,8 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
         <div class="pstep"><div class="pb"><div class="where">chat</div><h4>Check the outcome</h4><p>The card records who decided and when, and the final status: <em>Completed</em>, <em>Not executed</em> or <em>Outcome unknown</em>. An unknown outcome is never retried; verify its effect before calling again.</p></div></div>
       </div>
       <ul>
-        <li>The message field stays blocked until every request in the turn is decided, canceled or expired. Requests expire after 24 hours, and an approved action must start within 15 minutes of becoming ready.</li>
-        <li>Requests from manual and scheduled Script or Workflow runs arrive in <strong>Inbox → Approvals</strong> as deferred actions. See <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</li>
+        <li>The message field stays blocked until every request in the turn is decided, canceled or expired. Requests expire after 72 hours, shared by the turn, and an approved action must start within 15 minutes of becoming ready.</li>
+        <li>When a manual or scheduled Workflow run reaches a gated call, the run waits and the request arrives in <strong>Inbox → Approvals</strong>. See <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</li>
         <li><strong>Logs → Action approvals</strong> lists every request and its transitions. Arguments, results and notes stay visible only to the responsible user.</li>
       </ul>
 
@@ -1726,7 +1752,6 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
           <tr><td class="key">Customer Segmentation</td><td>A Data Product that places each customer in one of six RFM segments by recency, frequency and value of past purchases.</td></tr>
           <tr><td class="key">Data Product</td><td>A versioned, publishable model built from a dataset and exposed to Agents as a typed tool.</td></tr>
           <tr><td class="key">Dataset</td><td>Versioned tabular data (CSV, XLSX or a PostgreSQL query snapshot) stored in DuckLake and queryable read-only by Agents.</td></tr>
-          <tr><td class="key">Deferred action</td><td>An Agent action from a background Script or Workflow run that waits in Inbox → Approvals. The run continues without it; once approved, it runs once after the run succeeds.</td></tr>
           <tr><td class="key">DuckLake</td><td>The catalogue format TakeAny.AI uses to version datasets on top of DuckDB and Parquet files.</td></tr>
           <tr><td class="key">Egress proxy</td><td>The host-controlled proxy through which isolated workloads reach the network, with domain rules.</td></tr>
           <tr><td class="key">Embedding</td><td>A numeric vector representing text, used to find relevant passages in a knowledge base.</td></tr>
@@ -1788,7 +1813,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
           <tr><td class="key">Tool Profile</td><td>A configured tool with its own policy and credentials, attached to Agents: HTTP Client, Calculator, Inbox Delivery, Browser Control or Browser Control Light.</td></tr>
           <tr><td class="key">TypeSafe</td><td>A classification provider added under Settings → Providers. Used by the System 1 Classifier, the Knowledge Reranker and Python scripts.</td></tr>
           <tr><td class="key">WebWidget</td><td>A public browser chat surface for one Agent, served through the chatwidget edge service.</td></tr>
-          <tr><td class="key">Workflow</td><td>A Python workflow with observable steps, an input form and a step diagram. Published workflows are assigned to users, who run them under Main → Workflows.</td></tr>
+          <tr><td class="key">Workflow</td><td>A task that people or the Scheduler start. A Simple workflow has one Agent follow a written task; a multi-step workflow runs ordered Agent, Python, Approval, If and For each steps on the host, with an input form and a report. Published workflows are assigned to users, who run them under Main → Workflows.</td></tr>
         </tbody>
       </table>
     </article></sc-if>
@@ -1844,7 +1869,7 @@ class Component extends DCLogic {
     whatIsTakeany: [{id:'wa-principle',text:'The host retains authority'},{id:'wa-properties',text:'Five defining properties'}],
     architecture: [{id:'ar-shape',text:'Deployment shape'},{id:'ar-planes',text:'Control planes'},{id:'ar-agent-ingress',text:'The Agent / Ingress model'},{id:'ar-stack',text:'Technology stack'}],
     platformElements: [{id:'pe-map',text:'Console map'},{id:'pe-main',text:'Main'},{id:'pe-build',text:'Build'},{id:'pe-data',text:'Data sources'},{id:'pe-control',text:'Operations'},{id:'pe-governance',text:'Governance'},{id:'pe-settings',text:'Settings'}],
-    releaseLog: [{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
+    releaseLog: [{id:'rl-next',text:'Next release'},{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
     loginAuth: [{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
     accessLevels: [{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
