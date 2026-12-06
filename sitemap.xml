@@ -114,6 +114,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://takeany.ai/en/use-cases/voicebot</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
