@@ -892,11 +892,11 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   </div>
 </section>
 
-<section class="section" id="benefits" data-screen-label="04 Benefits vs Gartner">
+<section class="section" id="benefits" data-screen-label="04 Benefits vs analyst requirements">
   <div class="container">
     <header class="section-head">
       <span class="section-num">Co zyskujesz</span>
-      <h2>Trzy korzyści <strong>wobec wymagań Gartnera</strong></h2>
+      <h2>Trzy korzyści <strong>wobec wymagań analityków</strong></h2>
     </header>
     <div class="bn-mod">
       <div class="bn-tabs" role="tablist" aria-label="Korzyści">
@@ -909,35 +909,35 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <h3>Dane i zasady zostają u Ciebie</h3>
         <p class="bn-lede">Całość działa na Twojej infrastrukturze. Z modelami lokalnymi także bez dostępu do sieci.</p>
         <div class="bn-rows">
-          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie Gartnera</span><span>Jak to spełnia TakeAny.AI</span></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Egzekwowanie zasad w czasie działania agenta</div><div class="bn-ans"><span>TakeAny.AI</span>Guardrails sprawdzają prośbę, zanim trafi do agenta. Filtr danych osobowych maskuje je w odpowiedzi. Gdy kontrola nie może zdecydować, blokuje.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Weryfikacja zabezpieczeń w jednym widoku</div><div class="bn-ans"><span>TakeAny.AI</span>Role, uprawnienia do agentów i baz wiedzy oraz klucze w magazynie hosta widzisz w jednej konsoli.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Ciągła kontrola zgodności</div><div class="bn-ans"><span>TakeAny.AI</span>Każda decyzja zabezpieczeń i każda zmiana dostępu jest zapisana. Na audyt przychodzisz z logiem, nie z deklaracją.</div></div>
+          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie analityków</span><span>Jak to spełnia TakeAny.AI</span></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Egzekwowanie zasad w czasie działania agenta</div><div class="bn-ans"><span>TakeAny.AI</span>Guardrails sprawdzają prośbę, zanim trafi do agenta. Filtr danych osobowych maskuje je w odpowiedzi. Gdy kontrola nie może zdecydować, blokuje.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Weryfikacja zabezpieczeń w jednym widoku</div><div class="bn-ans"><span>TakeAny.AI</span>Role, uprawnienia do agentów i baz wiedzy oraz klucze w magazynie hosta widzisz w jednej konsoli.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Ciągła kontrola zgodności</div><div class="bn-ans"><span>TakeAny.AI</span>Każda decyzja zabezpieczeń i każda zmiana dostępu jest zapisana. Na audyt przychodzisz z logiem, nie z deklaracją.</div></div>
         </div>
         </sc-if>
         <sc-if value="{{ bnIs1 }}" hint-placeholder-val="{{ false }}">
         <h3>Ty wybierasz model, dostawcę i miejsce</h3>
         <p class="bn-lede">Nie wiążesz się z jednym dostawcą modeli ani z jedną chmurą.</p>
         <div class="bn-rows">
-          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie Gartnera</span><span>Jak to spełnia TakeAny.AI</span></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Kontrola dostępu agentów do modeli i danych</div><div class="bn-ans"><span>TakeAny.AI</span>Modele lokalne (vLLM, Ollama) albo API dostawców z Twoimi kluczami. Agent nigdy nie widzi kluczy. Dostęp do bazy wiedzy nadajesz osobno.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Elastyczne wdrożenie: on-premise, prywatna chmura, offline</div><div class="bn-ans"><span>TakeAny.AI</span>Instalujesz na własnych serwerach lub w prywatnej chmurze. Z modelami lokalnymi działa bez internetu.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Zarządzanie integracjami agentów</div><div class="bn-ans"><span>TakeAny.AI</span>API zgodne z OpenAI podłącza Twoje aplikacje. Treść zwracaną przez narzędzia sprawdzamy, zanim wróci do agenta.</div></div>
+          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie analityków</span><span>Jak to spełnia TakeAny.AI</span></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Kontrola dostępu agentów do modeli i danych</div><div class="bn-ans"><span>TakeAny.AI</span>Modele lokalne (vLLM, Ollama) albo API dostawców z Twoimi kluczami. Agent nigdy nie widzi kluczy. Dostęp do bazy wiedzy nadajesz osobno.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Elastyczne wdrożenie: on-premise, prywatna chmura, offline</div><div class="bn-ans"><span>TakeAny.AI</span>Instalujesz na własnych serwerach lub w prywatnej chmurze. Z modelami lokalnymi działa bez internetu.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Zarządzanie integracjami agentów</div><div class="bn-ans"><span>TakeAny.AI</span>API zgodne z OpenAI podłącza Twoje aplikacje. Treść zwracaną przez narzędzia sprawdzamy, zanim wróci do agenta.</div></div>
         </div>
         </sc-if>
         <sc-if value="{{ bnIs2 }}" hint-placeholder-val="{{ false }}">
         <h3>Koszt przewidywalny i przypisany do pracy</h3>
         <p class="bn-lede">Płacisz za wykonaną pracę, nie za liczbę agentów.</p>
         <div class="bn-rows">
-          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie Gartnera</span><span>Jak to spełnia TakeAny.AI</span></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Koszt agenta powiązany z rezultatem</div><div class="bn-ans"><span>TakeAny.AI</span>Płacisz za ukończone uruchomienie. Każde zostawia zapis zużycia tokenów, więc koszt przypiszesz do procesu.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Bez opłat za liczbę agentów</div><div class="bn-ans"><span>TakeAny.AI</span>Rozliczenie za uruchomienia. Tokeny kupujesz po cenie dostawcy, bez naszej marży.</div></div>
-          <div class="bn-row"><div class="bn-req"><span>Gartner</span>Rejestr agentów i analityka użycia</div><div class="bn-ans"><span>TakeAny.AI</span>W jednej konsoli widzisz wszystkie agenty, kto z nich korzysta i ile tokenów zużył.</div></div>
+          <div class="bn-hdr" aria-hidden="true"><span>Wymaganie analityków</span><span>Jak to spełnia TakeAny.AI</span></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Koszt agenta powiązany z rezultatem</div><div class="bn-ans"><span>TakeAny.AI</span>Płacisz za ukończone uruchomienie. Każde zostawia zapis zużycia tokenów, więc koszt przypiszesz do procesu.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Bez opłat za liczbę agentów</div><div class="bn-ans"><span>TakeAny.AI</span>Rozliczenie za uruchomienia. Tokeny kupujesz po cenie dostawcy, bez naszej marży.</div></div>
+          <div class="bn-row"><div class="bn-req"><span>Wymaganie</span>Rejestr agentów i analityka użycia</div><div class="bn-ans"><span>TakeAny.AI</span>W jednej konsoli widzisz wszystkie agenty, kto z nich korzysta i ile tokenów zużył.</div></div>
         </div>
         </sc-if>
       </div>
     </div>
-    <p class="bn-note">Wymagania na podstawie raportu Gartner® Magic Quadrant™ for AI Agent Management Platforms (2026). Zestawienie przygotowało TakeAny.AI. Nie jest oceną ani rekomendacją Gartnera. <a href="/pl/dlaczego-takeany">Dlaczego TakeAny.AI →</a></p>
+    <p class="bn-note">Wymagania, które analitycy rynku stawiają platformom do zarządzania agentami AI. Zestawienie przygotowało TakeAny.AI. <a href="/pl/dlaczego-takeany">Dlaczego TakeAny.AI →</a></p>
   </div>
 </section>
 

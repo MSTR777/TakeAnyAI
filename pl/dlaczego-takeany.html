@@ -593,12 +593,12 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Dlaczego:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-sov"></use></svg><span>suwerenność</span></span>
-      <h2>Na Twojej infrastrukturze. <strong>100% suwerenność danych, zgodność z UE AI Act</strong></h2>
+      <h2>Na Twojej infrastrukturze. <strong>suwerenność danych i wsparcie obowiązków z RODO i AI Act</strong></h2>
     </header>
     <div class="ws-grid">
       <div class="ws-copy">
-        <p class="lede">Działa na Twojej infrastrukturze, w Twojej jurysdykcji. Nie ma podmiotu trzeciego, któremu trzeba by zaufać.&nbsp;Pełna izolacja sieciowa i sprzętowa w jednym pliku binarnym — zero telemetrii, brak wycieków danych do chmury i twarda obsługa wymogów RODO, NIS2 oraz DORA</p>
-        <p style="margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--muted)">Twój własny, w pełni odizolowany AI Control Plane — bez wycieku danych, bez telemetrii i bez ryzyka złamania regulacji.</p>
+        <p class="lede">Działa na Twojej infrastrukturze, w Twojej jurysdykcji. Nie ma podmiotu trzeciego, któremu trzeba by zaufać. Z modelami lokalnymi może działać w pełni w trybie Air-Gap, a dane zostają wtedy w Twoim środowisku. Wspiera obowiązki z RODO, NIS2 i DORA konkretnymi mechanizmami: kontrolą dostępu, filtrem danych osobowych i śladem audytowym.</p>
+        <p style="margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--muted)">Twój własny AI Control Plane, w całości pod Twoją kontrolą.</p>
       </div>
     </div>
     <div class="sov-mod" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px;margin-top:38px;align-items:start">
@@ -620,10 +620,10 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <sc-if value="{{ sovIs0 }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">RODO / GDPR</span>
-        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Zero transferu PII</h3>
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Dane osobowe pod kontrolą</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">100% Native Air-Gap</b> — zapewnia zerowy transfer PII do zewnętrznych chmur.</span></li>
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Dual Safety Firewalls</b> — filtrują wycieki danych i ataki Prompt Injection.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Air-Gap z modelami lokalnymi</b> — dane osobowe nie opuszczają Twojego środowiska.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Guardrails i filtr PII</b> — wejście sprawdzane pod kątem prompt injection, wykryte dane osobowe zamieniane na oznaczenia. To środek ograniczania ryzyka, nie certyfikat ani pełny program RODO.</span></li>
         </ul>
       </div>
       </sc-if>
@@ -633,7 +633,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Pełna ścieżka audytu</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Full Audit Trail</b> — 14 domen logów zapisywanych w lokalnej bazie <code style="font-family:var(--font-mono);font-size:12.5px">takeany.sqlite3</code>.</span></li>
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Zero Training Risk</b> — zapytania nigdy nie zasilają zewnętrznych modeli AI.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Modele lokalne</b> — z modelami lokalnymi zapytania nie trafiają do zewnętrznych dostawców.</span></li>
         </ul>
       </div>
       </sc-if>
@@ -642,7 +642,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">NIS2 / DORA</span>
         <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Cyber-resilience</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Firecracker MicroVM</b> — sprzętowa izolacja KVM wyklucza promień rażenia (blast radius).</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Firecracker MicroVM</b> — trzy procesy pomocnicze (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG) działają w izolowanych mikromaszynach.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">On-Premise Reliability</b> — ciągłość działania procesów bez zależności od SaaS.</span></li>
         </ul>
       </div>
@@ -675,36 +675,35 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Jak TakeAny.AI realizuje wymogi suwerenności danych (Data Sovereignty) w UE?</b> TakeAny.AI dostarcza suwerenność danych dzięki architektury Single Go Binary, bazie takeany.sqlite3 w trybie 100% Air-Gap (zero telemetrii) oraz sprzętowemu sandboxowi Firecracker MicroVM. Chroni to organizację przed wymogami US CLOUD Act i zapewnia pełną zgodność z regulacjami EU AI Act (retencja logów w 14 domenach), RODO, NIS2 oraz DORA.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Jak TakeAny.AI realizuje wymogi suwerenności danych (Data Sovereignty) w UE?</b> TakeAny.AI działa na Twojej infrastrukturze, a z modelami lokalnymi może pracować w pełni w trybie Air-Gap. Wspiera obowiązki z RODO i EU AI Act (art. 10 i 12) kontrolą dostępu, filtrem danych osobowych i śladem audytowym w 14 domenach logów. Filtr PII to środek ograniczania ryzyka, nie certyfikat zgodności.</p>
     </div>
     <div class="ws-specs">
       <div>
         <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">01</span>
-        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Izolacja kodu</h3>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Izolacja procesów pomocniczych</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Firecracker MicroVM</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">KVM Sandboxing</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Ograniczenie Blast Radius</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Przeglądarka, dokumenty, indeksowanie RAG</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Agenci po stronie hosta</span>
         </div>
       </div>
       <div>
         <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">02</span>
         <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Bezpieczeństwo</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">100% Native Air-Gap</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Zero Telemetrii</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Dual Safety Firewalls</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Air-Gap z modelami lokalnymi</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Guardrails + filtr PII</span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">SSO (OIDC)</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">RBAC + polityki Rego</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">RBAC: Admin, Operator, User</span>
         </div>
       </div>
       <div>
         <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">03</span>
-        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Compliance UE</h3>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Wsparcie regulacji UE</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">EU AI Act (Art. 12)</span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">14 Domen Logów</span>
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Brak US CLOUD Act</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Instalacja w Twojej jurysdykcji</span>
         </div>
       </div>
     </div>
@@ -716,11 +715,11 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Dlaczego:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>koszty</span></span>
-      <h2>Pełna kontrola budżetu AI:&nbsp;<strong>Wykorzystaj darmowe modele lokalne i unikaj drogich dostawców chmurowych</strong></h2>
+      <h2>Przewidywalny koszt AI:&nbsp;<strong>płacisz za wykonaną pracę, tokeny po cenie dostawcy</strong></h2>
     </header>
     <div class="ws-grid">
       <div class="ws-copy">
-        <p class="lede">Płać wyłącznie za ukończone zadania biznesowe, a nie za wewnętrzne pętle myślowe agenta — z pełną swobodą podłączania własnych kluczy API lub darmowych modeli lokalnych.<br>Pełny wgląd w rozliczenia modeli LLM, elastyczny model BYOK oraz sprzętowa izolacja agentów w Twojej własnej infrastrukturze.</p>
+        <p class="lede">Płać wyłącznie za ukończone zadania biznesowe, a nie za wewnętrzne pętle myślowe agenta — z pełną swobodą podłączania własnych kluczy API lub darmowych modeli lokalnych.<br>Pełny wgląd w zużycie tokenów i elastyczny model BYOK.</p>
         <p style="margin:20px 0 0;font-size:20px;font-weight:600;letter-spacing:-0.02em;line-height:1.3;color:var(--ink)">Kontroluj Budżet AI: 0% Marży na Tokenach i Brak „Step Tax"</p>
       </div>
       <figure class="ws-media">
@@ -793,7 +792,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
     </svg>
 
         </div>
-        <figcaption class="av-cap"><i></i><b>Routing warstwowy</b> — trzy czwarte ruchu nigdy nie dociera do modelu frontier</figcaption>
+        <figcaption class="av-cap"><i></i><b>Mission Control</b> — zużycie tokenów i wyniki agentów w jednym widoku</figcaption>
       </figure>
     </div>
     <div class="ws-specs">
@@ -893,7 +892,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Łączenie Chmury i Local AI (np. Ollama)</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Dowolny Dostawca</b>: Swobodnie mieszaj OpenAI, Anthropic czy Google Bedrock z lokalnymi modelami open-weights (Ollama, vLLM).</span></li>
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Smart Routing</b>: Kieruj proste zapytania do tanich modeli lokalnych, a złożone zadania do chmury.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Model per agent</b>: Do prostych zadań przypisz model lokalny, do złożonych model z chmury.</span></li>
         </ul>
       </div>
       </sc-if>
@@ -910,7 +909,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <div style="display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px 26px">
         <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Deterministyczna Logika (Starlark)</h3>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Wykluczenie Halucynacji</b>: Połącz syntezę tekstową z precyzyjnymi obliczeniami w bezpiecznym języku Starlark.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Precyzyjne obliczenia</b>: Połącz syntezę tekstową z precyzyjnymi obliczeniami w bezpiecznym języku Starlark.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Lokalna Ochrona PII</b>: Filtruj dane wrażliwe przed wysłaniem zapytania do zewnętrznych modeli API.</span></li>
         </ul>
       </div>
@@ -921,7 +920,6 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Dostęp per agent i per grupa</b>: Przypisuj role grupom — do jednego agenta albo do wszystkich. Grupy mapujesz z SSO (OIDC, SCIM).</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Kontrola dostawców modeli</b>: Osobne uprawnienia do podglądu, dodawania i konfiguracji dostawców LLM. Model zmienia tylko ten, kto ma do tego prawo.</span></li>
-          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Polityki i asystent dostępu</b>: Dodatkowe ograniczenia w Rego, np. „Finanse korzystają z agenta tylko przez GUI”. Zmiany opisujesz po polsku, a przed aktywacją widzisz ich skutki.</span></li>
         </ul>
       </div>
       </sc-if>
@@ -962,7 +960,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym jest architektura Model Agnostic w TakeAny.AI i jak działa z Ollama?</b> TakeAny.AI działa jako neutralny dla modeli AI Agent Control Plane. Nie narzuca własnych modeli ani nie pośredniczy w marżach na tokenach (model BYOK). Pozwala na równoległe wykorzystanie chmurowych API (OpenAI, Anthropic) oraz lokalnych silników typu Ollama / vLLM do pracy w reżimie 100% Air-Gap. Ollama odpowiada za bezpieczne serwowanie wag modeli (Model Runner), podczas gdy TakeAny.AI dostarcza izolację wykonania kodu (Firecracker MicroVM), dwukierunkowe zapory bezpieczeństwa (Dual Safety Firewalls) oraz rejestrację logów pod wymogi EU AI Act.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym jest architektura Model Agnostic w TakeAny.AI i jak działa z Ollama?</b> TakeAny.AI działa jako neutralny dla modeli AI Agent Control Plane. Nie narzuca własnych modeli ani nie pośredniczy w marżach na tokenach (model BYOK). Pozwala na równoległe wykorzystanie chmurowych API (OpenAI, Anthropic) oraz lokalnych silników typu Ollama / vLLM do pracy w trybie Air-Gap. Ollama serwuje wagi modeli, a TakeAny.AI dodaje guardrails na wejściu, filtr danych osobowych na wyjściu oraz ślad audytowy wspierający obowiązki z EU AI Act.</p>
     </div>
     <div data-ow-strip="" style="margin-top:36px">
       <div data-ow-head="" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase">
