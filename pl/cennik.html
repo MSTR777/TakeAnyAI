@@ -279,7 +279,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   var mq = window.matchMedia('(max-width:760px)');
   var pl = (document.documentElement.lang || '').indexOf('pl') === 0;
   var L = pl ? ['Rozwiń', 'Zwiń'] : ['Show more', 'Show less'];
-  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
+  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.gs-hero,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
   var MEDIA = 'img,figure,svg,video,iframe,h1,h2,h3,h4,button,input,select,textarea,a.btn';
   function len(e){ return (e.textContent || '').replace(/\s+/g, ' ').trim().length; }
   function addBtn(target, after){
@@ -355,6 +355,23 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   .nav-cta .btn{padding-left:14px!important;padding-right:14px!important;font-size:13px!important}
 }
 </style>
+<style>/* pricing: short lede + read more, plan tiles as a swipe row on phones */
+.pr-more{margin-top:14px}
+.pr-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--lit);text-decoration-thickness:2px;text-underline-offset:5px}
+.pr-more summary::-webkit-details-marker{display:none}
+.pr-more[open] summary{display:none}
+.page-head .pr-more .lede{margin-top:0}
+@media (max-width:720px){
+  #dc-root .page-head[data-screen-label="01 Pricing head"]{padding-bottom:20px!important}
+  #dc-root .page-head .pr-lede{margin-top:14px!important;font-size:17px!important}
+  #dc-root .page-head .pr-more .lede{font-size:16px!important}
+  #dc-root #plans{padding-top:8px!important}
+  #dc-root #plans .pr-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--m-gutter,24px));padding:4px var(--m-gutter,24px) 12px;scroll-padding-left:var(--m-gutter,24px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #dc-root #plans .pr-grid::-webkit-scrollbar{display:none}
+  #dc-root #plans .pr-grid > *{flex:0 0 84%;scroll-snap-align:start;min-height:0!important}
+  #dc-root #plans .pr-grid span[style*="background:var(--lit)"]{white-space:nowrap}
+}
+</style>
 </helmet>
 
 <div class="nav-wrap ta-nav" data-screen-label="Nav">
@@ -393,7 +410,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <span class="eyebrow"><span class="dot"></span>Cennik</span>
     <h1 style="max-width:26ch">Wybierasz najtańszy model, <strong>my nie dopisujemy marży</strong></h1>
-    <p class="lede" style="max-width:74ch">Gdy inne platformy każą Ci płacić za drogą subskrypcję, marże na tokenach czy złożone pętle agentowe, nasza platforma daje Ci pełną swobodę. Pozwala korzystać z najbardziej ekonomicznych modeli otwartych i lokalnych, gwarantuje twardą zgodność z RODO oraz EU AI Act, a także daje natychmiastowy, pełny wgląd w koszty i działanie rozwiązań AI.</p>
+    <p class="lede pr-lede" style="max-width:74ch">Bez marży na tokenach i bez dopłat za kroki i pętle agentów.</p>
+    <details class="pr-more"><summary>Czytaj więcej <span aria-hidden="true">↓</span></summary><p class="lede" style="max-width:74ch">Gdy inne platformy każą Ci płacić za drogą subskrypcję, marże na tokenach czy złożone pętle agentowe, nasza platforma daje Ci pełną swobodę. Korzystasz z modeli otwartych i lokalnych albo z własnych kluczy API. Platforma wspiera Twoje obowiązki z RODO i EU AI Act filtrowaniem danych osobowych, kontrolą dostępu i śladem audytowym, a do tego daje pełny wgląd w koszty i działanie rozwiązań AI.</p></details>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px">
       <div style="display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper)">
         <button type="button" onClick="{{ setMonthly }}" style="{{ monthlyBtnStyle }}">Miesięcznie</button>

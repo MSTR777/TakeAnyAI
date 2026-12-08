@@ -371,3 +371,31 @@ body.ta-scrolled .ta-bar,body.mm-open .ta-bar{transform:none}
 .ta-nav .nav-links a:hover,.ta-nav .nav-links a.active{color:#fff}
 .ta-nav .nav-toggle{background:transparent;border-color:rgba(255,255,255,0.32);border-radius:var(--radius-pill);width:44px;height:44px}
 .ta-nav .nav-toggle span{background:#fff}
+
+/* ===== Mobile layout tokens (one scale for all pages, ≤720px) ===== */
+:root{--m-gutter:24px;--m-head-top:32px;--m-crumb-gap:12px;--m-eyebrow-gap:16px;--m-h1:36px;--m-h1-lh:1.08;--m-ring:5px}
+/* eyebrow dot: its glow ring sits inside the text gutter, not outside it */
+.eyebrow .dot{margin-left:var(--m-ring)}
+/* blog breadcrumb, styled like the use-case crumbs */
+.breadcrumb{display:flex;align-items:center;gap:10px;padding-top:28px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb + .page-head{padding-top:28px}
+@media (max-width:720px){
+  #dc-root .container{padding-left:var(--m-gutter)!important;padding-right:var(--m-gutter)!important}
+  /* same gap under the top bar on every page head */
+  #dc-root .page-head,#dc-root .gs-hero{padding-top:var(--m-head-top)!important}
+  #dc-root .page-head .uc-crumb,#dc-root .gs-hero .uc-crumb{margin-top:0!important;margin-bottom:var(--m-crumb-gap)!important}
+  #dc-root .page-head .pg-nav{margin-top:0!important;margin-bottom:20px!important}
+  #dc-root .page-head h1,#dc-root .gs-hero h1:not(:only-child){margin-top:var(--m-eyebrow-gap)!important}
+  #dc-root .page-head h1{font-size:var(--m-h1)!important;line-height:var(--m-h1-lh)!important}
+  #dc-root .gs-hero .gs-shout{margin-top:0!important}
+  #dc-root .page-head .eyebrow,#dc-root .gs-hero .eyebrow{display:flex;width:fit-content;justify-self:start;align-self:start}
+  #dc-root .gs-hero:not(:has(.gs-shout)) .gs-copy h1{font-size:var(--m-h1)!important;line-height:var(--m-h1-lh)!important}
+  #dc-root .breadcrumb{padding-top:var(--m-head-top)}
+  #dc-root .breadcrumb + .page-head{padding-top:var(--m-crumb-gap)!important}
+  /* "Dla kogo": icon in one row with the title */
+  #dc-root [data-who-col]{grid-row:auto!important;grid-template-rows:none!important;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:12px!important;align-items:center}
+  #dc-root [data-who-col] > *{grid-column:1 / -1}
+  #dc-root [data-who-col] > svg{grid-column:1;width:44px!important;height:44px!important}
+  #dc-root [data-who-col] > h3{grid-column:2;margin:0!important}
+}
