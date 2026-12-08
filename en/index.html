@@ -810,6 +810,18 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
 @media (max-width:760px){#benefits .ucc-ic{width:112px;height:112px;border-radius:28px}#benefits .ucc-ic svg{width:58px;height:58px}}
 @media (max-width:760px){.gx-lede{margin:-4px 0 24px}}
 #who-its-for .section-num{color:var(--lit)!important}
+.pf-sub-wrap{position:relative;display:flex;justify-content:center;width:100%}
+.pf-sub-next{display:none}
+@media (max-width:720px){
+  .pf-sub-wrap{justify-content:flex-start;margin:0 -24px;width:calc(100% + 48px)}
+  .pf-sub-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 64px 2px 24px;scroll-padding-left:24px;width:100%;box-sizing:border-box}
+  .pf-sub-tabs::-webkit-scrollbar{display:none}
+  .pf-sub-tabs button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+  .pf-sub-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:72px;pointer-events:none;background:linear-gradient(90deg,rgba(250,248,252,0),var(--ube-lavender-50,#FAF8FC) 60%)}
+  .pf-sub-next{display:flex;align-items:center;justify-content:center;position:absolute;right:20px;top:50%;transform:translateY(-50%);z-index:1;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:16px;cursor:pointer;box-shadow:0 1px 2px rgba(20,10,30,.06)}
+  .pf-sub-next:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+  .pf-split-copy h3::before{display:inline-block;margin:0 10px 0 0;vertical-align:middle;position:relative;top:-2px}
+}
 </style>
 
 </helmet>
@@ -1065,7 +1077,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
     </div>
     <div class="pf-panel" id="pf-panel" role="tabpanel">
       <sc-if value="{{ pfIs0 }}" hint-placeholder-val="{{ true }}">
-      <div class="pf-sub-tabs" role="tablist" aria-label="Ways to build"><button type="button" role="tab" aria-selected="{{ pbAria0 }}" aria-pressed="{{ pbAria0 }}" onClick="{{ pbPick0 }}">Configuration Assistant</button><button type="button" role="tab" aria-selected="{{ pbAria1 }}" aria-pressed="{{ pbAria1 }}" onClick="{{ pbPick1 }}">Workflow</button><button type="button" role="tab" aria-selected="{{ pbAria2 }}" aria-pressed="{{ pbAria2 }}" onClick="{{ pbPick2 }}">Scripts</button><button type="button" role="tab" aria-selected="{{ pbAria3 }}" aria-pressed="{{ pbAria3 }}" onClick="{{ pbPick3 }}">Integrations</button></div>
+      <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Ways to build"><button type="button" role="tab" aria-selected="{{ pbAria0 }}" aria-pressed="{{ pbAria0 }}" onClick="{{ pbPick0 }}">Configuration Assistant</button><button type="button" role="tab" aria-selected="{{ pbAria1 }}" aria-pressed="{{ pbAria1 }}" onClick="{{ pbPick1 }}">Workflow</button><button type="button" role="tab" aria-selected="{{ pbAria2 }}" aria-pressed="{{ pbAria2 }}" onClick="{{ pbPick2 }}">Scripts</button><button type="button" role="tab" aria-selected="{{ pbAria3 }}" aria-pressed="{{ pbAria3 }}" onClick="{{ pbPick3 }}">Integrations</button></div><button type="button" class="pf-sub-next" aria-label="Show more" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ pbIs0 }}" hint-placeholder-val="{{ true }}">
       <div class="pf-split"><div class="pf-split-copy"><h3>Configuration Assistant</h3><p>The Configuration Assistant is a smart way to build: you type instructions in a chat and the application builds itself, step by step, with your approval.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-assistant.png" alt="TakeAny.AI console: Configuration Assistant" loading="lazy"></figure></div>
       </sc-if>
@@ -1080,7 +1092,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs1 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-sub-tabs" role="tablist" aria-label="Channels and resources"><button type="button" role="tab" aria-selected="{{ puAria0 }}" aria-pressed="{{ puAria0 }}" onClick="{{ puPick0 }}">Chatbot</button><button type="button" role="tab" aria-selected="{{ puAria1 }}" aria-pressed="{{ puAria1 }}" onClick="{{ puPick1 }}">Voicebot</button><button type="button" role="tab" aria-selected="{{ puAria2 }}" aria-pressed="{{ puAria2 }}" onClick="{{ puPick2 }}">RAG</button><button type="button" role="tab" aria-selected="{{ puAria3 }}" aria-pressed="{{ puAria3 }}" onClick="{{ puPick3 }}">Any model</button><button type="button" role="tab" aria-selected="{{ puAria4 }}" aria-pressed="{{ puAria4 }}" onClick="{{ puPick4 }}">Agent access for users</button></div>
+      <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Channels and resources"><button type="button" role="tab" aria-selected="{{ puAria0 }}" aria-pressed="{{ puAria0 }}" onClick="{{ puPick0 }}">Chatbot</button><button type="button" role="tab" aria-selected="{{ puAria1 }}" aria-pressed="{{ puAria1 }}" onClick="{{ puPick1 }}">Voicebot</button><button type="button" role="tab" aria-selected="{{ puAria2 }}" aria-pressed="{{ puAria2 }}" onClick="{{ puPick2 }}">RAG</button><button type="button" role="tab" aria-selected="{{ puAria3 }}" aria-pressed="{{ puAria3 }}" onClick="{{ puPick3 }}">Any model</button><button type="button" role="tab" aria-selected="{{ puAria4 }}" aria-pressed="{{ puAria4 }}" onClick="{{ puPick4 }}">Agent access for users</button></div><button type="button" class="pf-sub-next" aria-label="Show more" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ puIs0 }}" hint-placeholder-val="{{ true }}">
       <div class="pf-split"><div class="pf-split-copy"><h3>Chatbot</h3><p>The same agent works across channels. As a chatbot it talks to customers on your website or in your app and answers from your own knowledge.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-chatbot.png" alt="TakeAny.AI console: Chatbot" loading="lazy"></figure></div>
       </sc-if>
@@ -1098,7 +1110,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs2 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-sub-tabs" role="tablist" aria-label="Governance areas"><button type="button" role="tab" aria-selected="{{ pnAria0 }}" aria-pressed="{{ pnAria0 }}" onClick="{{ pnPick0 }}">Roles and permissions</button><button type="button" role="tab" aria-selected="{{ pnAria1 }}" aria-pressed="{{ pnAria1 }}" onClick="{{ pnPick1 }}">Audit trail</button><button type="button" role="tab" aria-selected="{{ pnAria2 }}" aria-pressed="{{ pnAria2 }}" onClick="{{ pnPick2 }}">Guardrail management</button><button type="button" role="tab" aria-selected="{{ pnAria3 }}" aria-pressed="{{ pnAria3 }}" onClick="{{ pnPick3 }}">Agent evaluation</button></div>
+      <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Governance areas"><button type="button" role="tab" aria-selected="{{ pnAria0 }}" aria-pressed="{{ pnAria0 }}" onClick="{{ pnPick0 }}">Roles and permissions</button><button type="button" role="tab" aria-selected="{{ pnAria1 }}" aria-pressed="{{ pnAria1 }}" onClick="{{ pnPick1 }}">Audit trail</button><button type="button" role="tab" aria-selected="{{ pnAria2 }}" aria-pressed="{{ pnAria2 }}" onClick="{{ pnPick2 }}">Guardrail management</button><button type="button" role="tab" aria-selected="{{ pnAria3 }}" aria-pressed="{{ pnAria3 }}" onClick="{{ pnPick3 }}">Agent evaluation</button></div><button type="button" class="pf-sub-next" aria-label="Show more" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ pnIs0 }}" hint-placeholder-val="{{ true }}">
       <div class="pf-split"><div class="pf-split-copy"><h3>Roles and permissions</h3><p>Built-in and custom roles, with versions. Grant access per agent and per knowledge base.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-gov-roles.png" alt="TakeAny.AI console: Roles and permissions" loading="lazy"></figure></div>
       </sc-if>
@@ -1635,6 +1647,7 @@ class Component extends DCLogic {
           o['bnIs'+k] = bn === k; o['bnAria'+k] = bn === k ? 'true' : 'false'; o['bnPick'+k] = () => this.setState({ bn: k }); });
         const gx = d => { const t = document.querySelector('#benefits .ucc-track'); const c = t && t.querySelector('.ucc-card'); if (!c) return; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollBy({ left: d * (c.getBoundingClientRect().width + (window.matchMedia('(max-width:760px)').matches ? 14 : 20)), behavior: reduce ? 'auto' : 'smooth' }); };
         o.gxPrev = () => gx(-1); o.gxNext = () => gx(1);
+        o.pfSubNext = () => { const t = document.querySelector('#platform .pf-sub-tabs'); if (!t) return; const end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollTo({ left: end ? 0 : t.scrollLeft + t.clientWidth * 0.7, behavior: reduce ? 'auto' : 'smooth' }); };
         return o; })(),
       sovIs0: mb || (this.state.sov || 0) === 0,
       sovIs1: mb || (this.state.sov || 0) === 1,
