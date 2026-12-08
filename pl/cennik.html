@@ -136,7 +136,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "Co to jest host z Linuksem i KVM?",
-          "acceptedAnswer": { "@type": "Answer", "text": "To maszyna — fizyczna lub wirtualna — na której działa TakeAny.AI: system Linux z włączoną wirtualizacją KVM, ponieważ agenci uruchamiani są w izolowanych microVM Firecracker. Typowy przykład to serwer w Twojej serwerowni, np. Dell PowerEdge z Ubuntu Server 22.04 LTS, 8 rdzeniami, 32 GB RAM i dyskiem NVMe, z dostępem po SSH. Równie dobrze działa maszyna wirtualna w firmowej wirtualizacji (Proxmox, VMware) — pod warunkiem włączonej wirtualizacji zagnieżdżonej — albo instancja bare-metal u dostawcy IaaS, jeśli firma nie ma własnego sprzętu. Nie zadziała kontener bez dostępu do /dev/kvm, macOS ani hosting współdzielony." }
+          "acceptedAnswer": { "@type": "Answer", "text": "To maszyna — fizyczna lub wirtualna — na której działa TakeAny.AI: system Linux z włączoną wirtualizacją KVM, ponieważ procesy pomocnicze (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG) działają w izolowanych microVM Firecracker. Typowy przykład to serwer w Twojej serwerowni, np. Dell PowerEdge z Ubuntu Server 22.04 LTS, 8 rdzeniami, 32 GB RAM i dyskiem NVMe, z dostępem po SSH. Równie dobrze działa maszyna wirtualna w firmowej wirtualizacji (Proxmox, VMware) — pod warunkiem włączonej wirtualizacji zagnieżdżonej — albo instancja bare-metal u dostawcy IaaS, jeśli firma nie ma własnego sprzętu. Nie zadziała kontener bez dostępu do /dev/kvm, macOS ani hosting współdzielony." }
         },
         {
           "@type": "Question",

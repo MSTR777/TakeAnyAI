@@ -72,10 +72,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://takeany.ai/en/#organization",
-      "name": "TakeAny.AI",
+      "@id": "https://takeany.ai/#organization",
+      "alternateName": ["TakeAny", "aamp"], "logo": "https://takeany.ai/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-classic.svg", "name": "TakeAny.AI",
       "url": "https://takeany.ai/en/",
-      "description": "TakeAny.AI builds an air-gapped, self-hosted control plane for autonomous LLM agents."
+      "description": "TakeAny.AI builds a self-hosted, air-gap capable control plane for autonomous LLM agents."
     },
     {
       "@type": "WebSite",
@@ -83,7 +83,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "name": "TakeAny.AI",
       "url": "https://takeany.ai/en/",
       "inLanguage": "en",
-      "publisher": { "@id": "https://takeany.ai/en/#organization" }
+      "publisher": { "@id": "https://takeany.ai/#organization" }
     },
     {
       "@type": "SoftwareApplication",
@@ -92,16 +92,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux (KVM required)",
       "url": "https://takeany.ai/en/",
-      "description": "Air-gapped, self-hosted control plane for autonomous LLM agents with Firecracker microVM isolation, resource-scoped RBAC with SSO, dual-boundary safety firewalls and 14 audit log domains.",
+      "description": "Self-hosted control plane for autonomous LLM agents that can run fully air-gapped with local models, with Firecracker microVM isolation of helper workloads, resource-scoped RBAC with SSO, dual-boundary safety firewalls and 14 audit log domains.",
       "featureList": [
-        "100% air-gapped data sovereignty",
+        "Can run fully air-gapped with local open-weight models",
         "Local model support (vLLM, Ollama, LocalAI, TGI)",
-        "Firecracker microVM isolation boundary",
+        "Firecracker microVM isolation for helper workloads (browser automation, document rendering, RAG indexing)",
         "Resource-scoped RBAC with SSO (OIDC) and SCIM",
         "Dual-boundary LLM safety firewalls",
         "14 log domains for retrieval and token audit"
       ],
-      "author": { "@id": "https://takeany.ai/en/#organization" }
+      "author": { "@id": "https://takeany.ai/#organization" }
     },
     {
       "@type": "Blog",
@@ -110,7 +110,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "url": "https://takeany.ai/en/blog",
       "inLanguage": "en",
       "description": "Practical knowledge on data sovereignty, LLM cost, and AI agent architecture for business.",
-      "publisher": { "@id": "https://takeany.ai/en/#organization" },
+      "publisher": { "@id": "https://takeany.ai/#organization" },
       "isPartOf": { "@id": "https://takeany.ai/en/#website" },
       "about": { "@id": "https://takeany.ai/en/#software" },
       "blogPost": [

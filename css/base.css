@@ -1,6 +1,6 @@
 /* site.css */
 /* TakeAny.AI — marketing component layer.
-   Ported from getaamp.com (aamp-site.css + aamp-cutaway.css + rhythm.css), warm theme as default,
+   Ported from the earlier site (aamp-site.css + aamp-cutaway.css + rhythm.css), warm theme as default,
    achromatic ink. Class names are the contract the React components render. */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}

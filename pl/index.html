@@ -278,9 +278,9 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     {
       "@type": "Organization",
       "@id": "https://takeany.ai/#organization",
-      "name": "TakeAny.AI",
+      "alternateName": ["TakeAny", "aamp"], "logo": "https://takeany.ai/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-classic.svg", "name": "TakeAny.AI",
       "url": "https://takeany.ai/en/",
-      "description": "TakeAny.AI tworzy samodzielnie hostowaną warstwę kontroli w trybie air-gap dla autonomicznych agentów LLM."
+      "description": "TakeAny.AI tworzy samodzielnie hostowaną warstwę kontroli dla autonomicznych agentów LLM, z możliwością pracy w trybie air-gap."
     },
     {
       "@type": "WebSite",
@@ -299,12 +299,12 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux (KVM required)",
       "url": "https://takeany.ai/en/",
-      "description": "Samodzielnie hostowana warstwa kontroli w trybie air-gap dla autonomicznych agentów LLM: izolacja Firecracker microVM, trzyrolowy RBAC z uprawnieniami per agent, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
+      "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, która z lokalnymi modelami może działać w pełnym trybie air-gap: izolacja procesów pomocniczych w microVM Firecracker, trzyrolowy RBAC z uprawnieniami per agent, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
       "featureList": [
-        "100% suwerenności danych w trybie air-gap",
+        "Praca w pełnym trybie air-gap z lokalnymi modelami open-weight",
         "Obsługa modeli lokalnych (vLLM, Ollama, LocalAI, TGI)",
         "Rozdzielenie agenta i warstwy wejściowej",
-        "Granica izolacji Firecracker microVM",
+        "Izolacja procesów pomocniczych w microVM Firecracker (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG)",
         "Trzyrolowy RBAC z uprawnieniami per agent",
         "Dwustronne firewalle bezpieczeństwa LLM",
         "14 domen logów do audytu wyszukiwania i tokenów",
@@ -319,8 +319,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     },
     {
       "@type": "WebPage",
-      "@id": "https://takeany.ai/en/#webpage",
-      "url": "https://takeany.ai/en/",
+      "@id": "https://takeany.ai/pl/#webpage",
+      "url": "https://takeany.ai/pl/",
       "name": "TakeAny.AI — samodzielnie hostowana warstwa kontroli agentów LLM (air-gap)",
       "isPartOf": {
         "@id": "https://takeany.ai/#website"
@@ -337,27 +337,27 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "Czym jest TakeAny.AI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI to suwerenna platforma kontroli (Control Plane) i orkiestracji agentów AI przeznaczona do wdrożeń On-Premise i Air-Gap. Działa jako pojedynczy plik binarny Go z lokalną bazą SQLite, zapewniając sprzętowe środowisko uruchomieniowe Firecracker MicroVM oraz brak opłat za kroki wykonania (0% Step Tax)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI to platforma do budowania, uruchamiania i nadzoru agentów AI, którą instalujesz na własnej infrastrukturze (on-premise). Działa jako jeden plik binarny Go z lokalną bazą SQLite. Z lokalnymi modelami open-weight może pracować w pełnym trybie air-gap. Rozliczenie jest za ukończone uruchomienie, bez opłat za kroki pętli agenta (Step Tax)." }
         },
         {
           "@type": "Question",
           "name": "Czym TakeAny.AI różni się od n8n?",
-          "acceptedAnswer": { "@type": "Answer", "text": "W przeciwieństwie do n8n, TakeAny.AI jest zaprojektowany stricte pod kątem autonomicznych agentów AI. Zamiast pobierać opłaty za każdy krok decyzyjny w pętli (step tax), rozlicza się za całościowo wykonane zadanie, gwarantując sprzętową izolację kodu MicroVM i 100% zgodności z EU AI Act oraz RODO." }
+          "acceptedAnswer": { "@type": "Answer", "text": "n8n to platforma automatyzacji przepływów pracy. TakeAny.AI jest zbudowany wokół agentów AI: daje jedną konsolę z rolami i uprawnieniami, guardrails na wejściu i wyjściu, bazą wiedzy (RAG), workflow i rozliczaniem tokenów, a całość działa na Twojej infrastrukturze. Rozliczenie jest za ukończone uruchomienie, nie za kroki pętli agenta." }
         },
         {
           "@type": "Question",
           "name": "Jak TakeAny.AI realizuje wymogi suwerenności danych (Data Sovereignty) w UE?",
-          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI dostarcza suwerenność danych dzięki architektury Single Go Binary, bazie takeany.sqlite3 w trybie 100% Air-Gap (zero telemetrii) oraz sprzętowemu sandboxowi Firecracker MicroVM. Chroni to organizację przed wymogami US CLOUD Act i zapewnia pełną zgodność z regulacjami EU AI Act (retencja logów w 14 domenach), RODO, NIS2 oraz DORA." }
+          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI działa na Twojej infrastrukturze i nie wysyła telemetrii. Z lokalnymi modelami dane zostają w Twoim perymetrze; jeśli podłączysz model w chmurze, ten ruch trafia do wybranego dostawcy. Klucze dostawców są w magazynie sekretów po stronie hosta i nie trafiają do agenta. Platforma wspiera obowiązki z RODO, EU AI Act, NIS2 i DORA konkretnymi mechanizmami: kontrolą dostępu, filtrem danych osobowych i śladem audytowym. Nie jest to certyfikat zgodności." }
         },
         {
           "@type": "Question",
           "name": "Jak TakeAny.AI obniża i stabilizuje koszty wdrażania agentów AI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI stosuje model rozliczeń oparty na ukończonych zadaniach (Execution-Based Billing), wyliczając 0% narzutu na tokeny LLM (Model BYOK) oraz 0% \"Step Tax\". W przeciwieństwie do platform takich jak Make, Zapier czy Lindy.ai, które pobierają opłatę za każdą operację lub pętlę rozumowania, w TakeAny.AI płaci się wyłącznie za pomyślnie ukończone zadanie (1 completed run), z możliwością bezpłatnego dodawania kont przeglądających (Unlimited Free Viewers) i rozliczeniem w PLN z KSeF." }
+          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI rozlicza ukończone uruchomienia (Execution-Based Billing), a nie każdy krok czy iterację pętli agenta (Step Tax). Na tokenach LLM nie ma marży: używasz własnych kluczy API (BYOK) albo modeli lokalnych. Konta przeglądających są bezpłatne i bez limitu na każdym planie. Dzięki temu koszt jest przewidywalny i pod kontrolą." }
         },
         {
           "@type": "Question",
           "name": "Czym jest architektura Model Agnostic w TakeAny.AI i jak działa z Ollama?",
-          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI działa jako neutralny dla modeli AI Agent Control Plane. Nie narzuca własnych modeli ani nie pośredniczy w marżach na tokenach (model BYOK). Pozwala na równoległe wykorzystanie chmurowych API (OpenAI, Anthropic) oraz lokalnych silników typu Ollama / vLLM do pracy w reżimie 100% Air-Gap. Ollama odpowiada za bezpieczne serwowanie wag modeli (Model Runner), podczas gdy TakeAny.AI dostarcza izolację wykonania kodu (Firecracker MicroVM), dwukierunkowe zapory bezpieczeństwa (Dual Safety Firewalls) oraz rejestrację logów pod wymogi EU AI Act." }
+          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI nie narzuca modeli i nie bierze marży na tokenach. Lokalne modele open-weight (vLLM, Ollama, LocalAI, TGI) i API chmurowe z własnymi kluczami działają obok siebie, a model wybierasz dla każdego agenta. Ollama serwuje wagi modelu, a TakeAny.AI dodaje konsolę, role i uprawnienia, guardrails, bazę wiedzy i ślad audytowy. Z samymi modelami lokalnymi całość może działać w trybie air-gap." }
         },
         {
           "@type": "Question",
@@ -367,14 +367,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "W jakich momentach organizacje powinny zastąpić narzędzia no-code (Make, Zapier, n8n) lub Dify.ai platformą TakeAny.AI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Przejście na TakeAny.AI jest wskazane w czterech kluczowych momentach: 1. Bariera kosztowa: Gdy opłaty za kroki w platformach SaaS (step tax) przy długich pętlach decyzyjnych agentów stają się zbyt wysokie (TakeAny.AI oferuje płatność per ukończony run oraz 0% marży na tokenach BYOK). 2. Rygor regulacyjny: Gdy wymogi EU AI Act, RODO, NIS2 lub DORA uniemożliwiają korzystanie z chmury i wymagają 100% trybu Air-Gap z lokalnym zapisem 14 domen logów audytowych. 3. Bezpieczeństwo wykonania: Gdy agent musi bezpiecznie przetwarzać pliki zewnętrznych dostawców lub wykonywać operacje w przeglądarce bez ryzyka zainfekowania systemów ERP/CRM (dzięki sprzętowej izolacji Firecracker MicroVM). 4. Prostota utrzymania: Gdy firma potrzebuje lekkiego środowiska On-Premise bez konieczności utrzymywania złożonych klastrów Docker/Postgres (wdrożenie jako Single Go Binary)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Przejście na TakeAny.AI ma sens w czterech sytuacjach. 1. Koszt: gdy opłaty za operacje przy długich pętlach agentów rosną zbyt szybko (TakeAny.AI rozlicza ukończone uruchomienia, bez marży na tokenach BYOK). 2. Regulacje: gdy RODO, EU AI Act, NIS2 lub DORA i polityka bezpieczeństwa wykluczają chmurę, a ślad audytowy ma zostać lokalnie. 3. Bezpieczeństwo wykonania: gdy agent przetwarza pliki od dostawców lub działa w przeglądarce; automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG działają w izolowanych microVM Firecracker. 4. Prostota utrzymania: gdy firma potrzebuje lekkiego środowiska on-premise bez klastrów Docker/Postgres (jeden plik binarny Go)." }
         }
       ]
     },
     {
       "@type": "DefinedTerm",
       "name": "TakeAny.AI",
-      "description": "TakeAny.AI to samodzielnie hostowana warstwa kontroli w trybie air-gap dla autonomicznych agentów LLM, działająca jako jeden plik binarny Go na lokalnej bazie SQLite. Pozwala organizacjom uruchamiać procesy AI w pełni on-premise na lokalnych silnikach modeli (vLLM, Ollama, LocalAI) lub API chmurowych, bez ujawniania danych, poświadczeń ani telemetrii stronom trzecim.",
+      "description": "TakeAny.AI to samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, działająca jako jeden plik binarny Go na lokalnej bazie SQLite. Pozwala organizacjom uruchamiać procesy AI w pełni on-premise na lokalnych silnikach modeli (vLLM, Ollama, LocalAI) lub API chmurowych. Klucze dostawców zostają w magazynie sekretów po stronie hosta, a platforma nie wysyła telemetrii; z lokalnymi modelami dane zostają w Twojej infrastrukturze.",
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Słownik platformy TakeAny.AI",
@@ -891,8 +891,8 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </a>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym jest TakeAny.AI?</b> TakeAny.AI to suwerenna platforma kontroli (Control Plane) i orkiestracji agentów AI przeznaczona do wdrożeń On-Premise i Air-Gap. Działa jako pojedynczy plik binarny Go z lokalną bazą SQLite, zapewniając sprzętowe środowisko uruchomieniowe Firecracker MicroVM oraz brak opłat za kroki wykonania (0% Step Tax).</p>
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym TakeAny.AI różni się od n8n?</b> W przeciwieństwie do n8n, TakeAny.AI jest zaprojektowany stricte pod kątem autonomicznych agentów AI. Zamiast pobierać opłaty za każdy krok decyzyjny w pętli (step tax), rozlicza się za całościowo wykonane zadanie, gwarantując sprzętową izolację kodu MicroVM i 100% zgodności z EU AI Act oraz RODO.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym jest TakeAny.AI?</b> TakeAny.AI to platforma do budowania, uruchamiania i nadzoru agentów AI, którą instalujesz na własnej infrastrukturze (on-premise). Działa jako jeden plik binarny Go z lokalną bazą SQLite. Z lokalnymi modelami open-weight może pracować w pełnym trybie air-gap. Rozliczenie jest za ukończone uruchomienie, bez opłat za kroki pętli agenta (Step Tax).</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym TakeAny.AI różni się od n8n?</b> n8n to platforma automatyzacji przepływów pracy. TakeAny.AI jest zbudowany wokół agentów AI: daje jedną konsolę z rolami i uprawnieniami, guardrails na wejściu i wyjściu, bazą wiedzy (RAG), workflow i rozliczaniem tokenów, a całość działa na Twojej infrastrukturze. Rozliczenie jest za ukończone uruchomienie, nie za kroki pętli agenta.</p>
     </div>
   </div>
 </section>
@@ -995,7 +995,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         </div></div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">W jakich momentach organizacje powinny zastąpić narzędzia no-code (Make, Zapier, n8n) lub Dify.ai platformą TakeAny.AI?</b> Przejście na TakeAny.AI jest wskazane w czterech kluczowych momentach: 1. Bariera kosztowa: Gdy opłaty za kroki w platformach SaaS (step tax) przy długich pętlach decyzyjnych agentów stają się zbyt wysokie (TakeAny.AI oferuje płatność per ukończony run oraz 0% marży na tokenach BYOK). 2. Rygor regulacyjny: Gdy wymogi EU AI Act, RODO, NIS2 lub DORA uniemożliwiają korzystanie z chmury i wymagają 100% trybu Air-Gap z lokalnym zapisem 14 domen logów audytowych. 3. Bezpieczeństwo wykonania: Gdy agent musi bezpiecznie przetwarzać pliki zewnętrznych dostawców lub wykonywać operacje w przeglądarce bez ryzyka zainfekowania systemów ERP/CRM (dzięki sprzętowej izolacji Firecracker MicroVM). 4. Prostota utrzymania: Gdy firma potrzebuje lekkiego środowiska On-Premise bez konieczności utrzymywania złożonych klastrów Docker/Postgres (wdrożenie jako Single Go Binary).</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">W jakich momentach organizacje powinny zastąpić narzędzia no-code (Make, Zapier, n8n) lub Dify.ai platformą TakeAny.AI?</b> Przejście na TakeAny.AI ma sens w czterech sytuacjach. 1. Koszt: gdy opłaty za operacje przy długich pętlach agentów rosną zbyt szybko (TakeAny.AI rozlicza ukończone uruchomienia, bez marży na tokenach BYOK). 2. Regulacje: gdy RODO, EU AI Act, NIS2 lub DORA i polityka bezpieczeństwa wykluczają chmurę, a ślad audytowy ma zostać lokalnie. 3. Bezpieczeństwo wykonania: gdy agent przetwarza pliki od dostawców lub działa w przeglądarce; automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG działają w izolowanych microVM Firecracker. 4. Prostota utrzymania: gdy firma potrzebuje lekkiego środowiska on-premise bez klastrów Docker/Postgres (jeden plik binarny Go).</p>
     </div>
   </div>
 </section>

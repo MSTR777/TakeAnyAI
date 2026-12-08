@@ -184,7 +184,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "name": "Dlaczego skanowanie wyjścia wymaga wyłączenia strumieniowania?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pełne skanowanie wyjścia waliduje cały blok tekstu zamiast strumieniowania token po tokenie, co gwarantuje, że na ekran użytkownika nie wycieknie żadna wrażliwa dana."
+            "text": "Pełne skanowanie wyjścia waliduje cały blok tekstu zamiast strumieniowania token po tokenie, więc na ekran użytkownika trafia tylko przefiltrowany tekst; jeśli filtr zawiedzie, nic niefiltrowanego nie wychodzi. To środek ograniczający ryzyko, nie certyfikat."
           }
         }
       ]

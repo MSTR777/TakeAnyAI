@@ -139,7 +139,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "Why does output scanning require disabling streaming?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Running a full output scan validates the complete text block instead of token-by-token streaming, which guarantees that zero sensitive data leaks onto the user's screen." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Running a full output scan validates the complete text block instead of token-by-token streaming, so only filtered text reaches the user's screen; if the filter fails, nothing unfiltered goes out. It is a risk-reduction measure, not a certification." }
         }
       ]
     },
