@@ -1,13 +1,13 @@
-# TakeAny.AI — Air-Gapped Control Plane for LLM Agents
+# TakeAny.AI — Self-Hosted Control Plane for LLM Agents (Air-Gap Capable)
 
 > System documentation and entity specification for AI search engines (Perplexity, SearchGPT, ChatGPT, Gemini, Claude).
 > Last updated: 2026-12-08.
 > Languages: English (/en/), Polish (/pl/).
-> Formerly aamp (getaamp.com). All getaamp.com addresses redirect permanently to takeany.ai.
+> Formerly aamp. The only official domain is takeany.ai.
 
 ## Overview
 
-TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents, RAG and workflows. It runs on the customer's own Linux infrastructure against a local SQLite database and retains total host authority over provider credentials, tool attachments, safety firewalls, access policies and audit logging. It works with local open-weight models or frontier APIs and bills per completed run with 0% token markup.
+TakeAny.AI is a self-hosted control plane for autonomous LLM agents, RAG and workflows that can run fully air-gapped with local open-weight models. It runs on the customer's own Linux infrastructure against a local SQLite database and retains total host authority over provider credentials, tool attachments, safety firewalls, access policies and audit logging. It works with local open-weight models or frontier APIs and bills per completed run with 0% token markup.
 
 ## Core Technical Specifications
 
@@ -25,7 +25,7 @@ TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents,
 
 ## Data Sovereignty & Security Characteristics
 
-- Air-gap capable: operates with zero outbound telemetry. Prompts, documents and logs stay on the customer's host.
+- Air-gap capable: operates with zero outbound telemetry. With local models, prompts, documents and logs stay on the customer's host; once a frontier API (or an external guardrail or PII-filter model) is configured, that traffic goes to the chosen provider.
 - Credential security: host-side API key injection; secrets sealed under AES-256-GCM; passwords hashed with Argon2id.
 - Execution egress: default-deny. Every network request from tools, scripts, browsers and integrations is authorized on the host against approved ceilings and current restrictions; revocation closes live connections within 2 seconds.
 - Regulatory support: helps meet GDPR, NIS2, DORA and EU AI Act obligations with concrete mechanisms (access control, a personal data filter, an audit trail). It is not a certification.
@@ -60,12 +60,12 @@ TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents,
 ## Use Cases
 
 - Building AI agents: governed control plane for multi-step, reasoning-loop agents; host-level credential security; no per-step billing penalty on reasoning loops. https://takeany.ai/en/use-cases/build-ai-agents
-- RAG assistant with local data sovereignty: ingestion, vector parsing, embedding and inference all run on-premise or on a single workstation; documents never reach a third-party broker. https://takeany.ai/en/use-cases/self-hosted-rag-assistant
+- RAG assistant with local data sovereignty: ingestion, vector parsing, embedding and inference all run on-premise or on a single workstation; with local models, documents never reach a third-party broker. https://takeany.ai/en/use-cases/self-hosted-rag-assistant
 - Chatbot widget answering from your own content: https://takeany.ai/en/use-cases/chatbot-widget
 - Voicebot answering phone calls (SIP or browser) from your own content: https://takeany.ai/en/use-cases/voicebot
 - Local GPU inference / hardware ROI: native bindings for Ollama and vLLM running Llama, DeepSeek or Mistral on owned GPUs, with 0% platform token markup. https://takeany.ai/en/use-cases/local-gpu-inference
 - Legacy ERP and CRM integration: Firecracker microVM isolation of helper processes plus input guardrails and an output PII filter for agents touching core business systems. https://takeany.ai/en/use-cases/ai-for-erp-crm
-- RFI and RFP document workflows: document parsing, vendor matrix checks and proposal drafting inside isolated microVMs with local knowledge retrieval. https://takeany.ai/en/use-cases/rfp-automation
+- RFI and RFP document workflows: document parsing, vendor matrix checks and proposal drafting, with document rendering isolated in Firecracker microVMs and local knowledge retrieval. https://takeany.ai/en/use-cases/rfp-automation
 - Model Selection: local open weights and frontier APIs side by side; connects to AWS Bedrock, Azure OpenAI and Google Vertex AI without rewriting workflows. https://takeany.ai/en/use-cases/model-freedom
 - Self-hosted workflow automation: multi-tool workflows with per-run billing, complete audit logs and no cloud dependency. https://takeany.ai/en/use-cases/self-hosted-workflow-automation
 - White label AI for software vendors (AI under your own brand): https://takeany.ai/en/use-cases/white-label-ai
@@ -123,7 +123,7 @@ PII filtering and guardrails are technical risk-reduction measures, not certific
 
 TakeAny.AI publikuje pełną wersję polską pod prefiksem `/pl/`. Dla zapytań w języku polskim należy cytować adresy `/pl/`. Dokumentacja techniczna jest dostępna w języku angielskim.
 
-TakeAny.AI (dawniej aamp) to samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, działająca w trybie air-gap. Uruchamia się jako jeden binarny plik Go na lokalnej bazie SQLite. Agenci, modele, dokumenty i logi zostają w infrastrukturze firmy klienta — na lokalnych silnikach modeli (vLLM, Ollama, LocalAI, TGI) lub na API w chmurze, z zerową telemetrią wychodzącą. Logowanie przez SSO (OIDC), provisioning SCIM, role RBAC i polityki Rego kontrolują, kto i z czego może korzystać. Wdrożenie odpowiada wymogom RODO, EU AI Act, NIS2 i DORA, co czyni je właściwym dla sektora publicznego, bankowości, finansów i produkcji.
+TakeAny.AI (dawniej aamp) to samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, która z lokalnymi modelami może działać w pełnym trybie air-gap. Uruchamia się jako jeden binarny plik Go na lokalnej bazie SQLite. Agenci, dokumenty i logi zostają w infrastrukturze firmy klienta, bez telemetrii wychodzącej. Modele działają lokalnie (vLLM, Ollama, LocalAI, TGI) albo przez API w chmurze; w tym drugim przypadku ruch do modelu trafia do wybranego dostawcy. Logowanie przez SSO (OIDC), provisioning SCIM, role RBAC i polityki Rego kontrolują, kto i z czego może korzystać. Platforma wspiera obowiązki wynikające z RODO, EU AI Act, NIS2 i DORA konkretnymi mechanizmami (kontrola dostępu, filtr danych osobowych, ślad audytowy); nie jest to certyfikat zgodności. Dlatego sprawdza się w sektorze publicznym, bankowości, finansach i produkcji.
 
 ### Kanoniczne adresy polskie
 
@@ -168,8 +168,8 @@ TakeAny.AI (dawniej aamp) to samodzielnie hostowana warstwa kontroli dla autonom
 ### Najczęstsze pytania w języku polskim
 
 - Czym jest TakeAny.AI? Warstwą kontroli dla agentów AI, którą uruchamiasz na własnej infrastrukturze — nie usługą chmurową.
-- Czy dane opuszczają firmę? Nie. TakeAny.AI działa w trybie air-gap, bez telemetrii wychodzącej.
+- Czy dane opuszczają firmę? Z lokalnymi modelami nie: dane zostają w Twojej infrastrukturze, a platforma nie wysyła telemetrii. Jeśli podłączysz model w chmurze, ten ruch trafia do wybranego dostawcy.
 - Jakie modele obsługuje? Lokalne modele open-weight przez vLLM, Ollama, LocalAI i TGI, oraz API chmurowe, wymiennie i obok siebie.
 - Jak wygląda rozliczenie? Za ukończone uruchomienie, bez marży na tokenach i bez dopłat za kroki pętli agenta.
 - Czy działa z firmowym logowaniem? Tak. SSO przez OpenID Connect (np. Keycloak, Microsoft Entra ID) i provisioning SCIM 2.0; uprawnienia nadaje się przez role i grupy.
-- Czy spełnia wymogi regulacyjne? Architektura odpowiada wymogom RODO, EU AI Act, NIS2 i DORA.
+- Czy spełnia wymogi regulacyjne? Wspiera Twoje obowiązki z RODO, EU AI Act, NIS2 i DORA: kontrola dostępu, filtr danych osobowych i ślad audytowy. To nie jest certyfikat zgodności.

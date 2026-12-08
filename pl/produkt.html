@@ -158,12 +158,12 @@ summary::-webkit-details-marker{display:none}
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux (KVM required)",
       "url": "https://takeany.ai/en/",
-      "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, z instalacją offline i modelami lokalnymi: izolacja Firecracker microVM, role i zakresy dostępu z SSO (OIDC) i mapowaniem grup, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
+      "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, z instalacją offline i modelami lokalnymi: izolacja procesów pomocniczych w microVM Firecracker, role i zakresy dostępu z SSO (OIDC) i mapowaniem grup, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
       "featureList": [
         "Instalacja offline z podpisanego pakietu i praca na modelach lokalnych",
         "Obsługa modeli lokalnych (vLLM, Ollama, LocalAI, TGI)",
         "Rozdzielenie agenta i warstwy wejściowej",
-        "Granica izolacji Firecracker microVM",
+        "Izolacja procesów pomocniczych w microVM Firecracker (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG)",
         "Wbudowane i własne role nadawane na konkretny zasób lub cały system",
         "SSO (OpenID Connect) z mapowaniem grup i ról aplikacyjnych z Entra ID / AD na grupy TakeAny.AI",
         "Dodatkowe polityki OPA/Rego i ograniczenia czytelników wiedzy",
@@ -177,10 +177,10 @@ summary::-webkit-details-marker{display:none}
         "Harmonogram cron dla przepływów pracy"
       ],
       "author": {
-        "@id": "https://takeany.ai/en/#organization"
+        "@id": "https://takeany.ai/#organization"
       },
       "publisher": {
-        "@id": "https://takeany.ai/en/#organization"
+        "@id": "https://takeany.ai/#organization"
       }
     },
     {

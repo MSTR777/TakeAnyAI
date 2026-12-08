@@ -3,6 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://takeany.ai/pl/</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/"/>
@@ -11,6 +12,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/"/>
@@ -19,6 +21,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/produkt</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/produkt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/product"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/product"/>
@@ -27,6 +30,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/product</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/produkt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/product"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/product"/>
@@ -35,6 +39,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/czym-sie-rozniemy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/czym-sie-rozniemy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/how-we-differ"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/how-we-differ"/>
@@ -43,6 +48,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/how-we-differ</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/czym-sie-rozniemy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/how-we-differ"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/how-we-differ"/>
@@ -51,6 +57,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases"/>
@@ -59,6 +66,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases"/>
@@ -67,6 +75,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/build-ai-agents"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/build-ai-agents"/>
@@ -75,6 +84,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/build-ai-agents</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/build-ai-agents"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/build-ai-agents"/>
@@ -83,6 +93,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/rag-dla-firmy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant"/>
@@ -91,6 +102,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/self-hosted-rag-assistant</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant"/>
@@ -99,6 +111,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/chatbot-z-baza-wiedzy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/chatbot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/chatbot-widget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/chatbot-widget"/>
@@ -107,6 +120,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/chatbot-widget</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/chatbot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/chatbot-widget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/chatbot-widget"/>
@@ -115,6 +129,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
@@ -123,6 +138,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/voicebot</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
@@ -131,6 +147,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
@@ -139,6 +156,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/local-gpu-inference</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
@@ -147,6 +165,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/ai-dla-erp-i-crm</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/ai-dla-erp-i-crm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/ai-for-erp-crm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/ai-for-erp-crm"/>
@@ -155,6 +174,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/ai-for-erp-crm</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/ai-dla-erp-i-crm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/ai-for-erp-crm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/ai-for-erp-crm"/>
@@ -163,6 +183,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/automatyzacja-przetargow-i-rfp</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-przetargow-i-rfp"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/rfp-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/rfp-automation"/>
@@ -171,6 +192,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/rfp-automation</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-przetargow-i-rfp"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/rfp-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/rfp-automation"/>
@@ -179,6 +201,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/model-freedom"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/model-freedom"/>
@@ -187,6 +210,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/model-freedom</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/model-freedom"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/model-freedom"/>
@@ -195,6 +219,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation"/>
@@ -203,6 +228,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/self-hosted-workflow-automation</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation"/>
@@ -211,6 +237,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/cennik</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/cennik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/pricing"/>
@@ -219,6 +246,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/pricing</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/cennik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/pricing"/>
@@ -227,6 +255,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/docs</loc>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/docs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/docs"/>
     <changefreq>weekly</changefreq>
@@ -234,6 +263,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zacznij</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zacznij"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/get-started"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/get-started"/>
@@ -242,6 +272,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/get-started</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zacznij"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/get-started"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/get-started"/>
@@ -250,6 +281,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/blog</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog"/>
@@ -258,6 +290,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/blog</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog"/>
@@ -266,6 +299,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/blog/ochrona-przed-prompt-injection</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/ochrona-przed-prompt-injection"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/guardrails-prompt-injection"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/guardrails-prompt-injection"/>
@@ -274,6 +308,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/blog/guardrails-prompt-injection</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/ochrona-przed-prompt-injection"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/guardrails-prompt-injection"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/guardrails-prompt-injection"/>
@@ -282,6 +317,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/blog/sandbox-dla-agentow-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/sandbox-dla-agentow-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents"/>
@@ -290,6 +326,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/sandbox-dla-agentow-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/why-sandboxes-matter-for-ai-agents"/>
@@ -298,6 +335,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/blog/koszt-llm-dla-firm</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/koszt-llm-dla-firm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/true-cost-of-llm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/true-cost-of-llm"/>
@@ -306,6 +344,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/blog/true-cost-of-llm</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/koszt-llm-dla-firm"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/true-cost-of-llm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/true-cost-of-llm"/>
@@ -314,6 +353,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/blog/suwerennosc-cyfrowa-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/suwerennosc-cyfrowa-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/digital-sovereignty-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/digital-sovereignty-ai"/>
@@ -322,6 +362,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/blog/digital-sovereignty-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/suwerennosc-cyfrowa-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/digital-sovereignty-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/digital-sovereignty-ai"/>
@@ -330,6 +371,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/alternatywa-dla-n8n</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-n8n"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-n8n"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-n8n"/>
@@ -338,6 +380,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/alternative-n8n</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-n8n"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-n8n"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-n8n"/>
@@ -346,6 +389,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/alternatywa-dla-dify</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-dify"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-dify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-dify"/>
@@ -354,6 +398,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/alternative-dify</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-dify"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-dify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-dify"/>
@@ -362,6 +407,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/alternatywa-dla-flowise-langflow</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-flowise-langflow"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-flowise-langflow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-flowise-langflow"/>
@@ -370,6 +416,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/alternative-flowise-langflow</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-flowise-langflow"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-flowise-langflow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-flowise-langflow"/>
@@ -378,6 +425,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/alternatywa-dla-lindy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-lindy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-lindy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-lindy"/>
@@ -386,6 +434,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/alternative-lindy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-lindy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-lindy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-lindy"/>
@@ -394,6 +443,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/dokumenty-prawne</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/dokumenty-prawne"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/legal"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/legal"/>
@@ -402,6 +452,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/legal</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/dokumenty-prawne"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/legal"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/legal"/>
@@ -410,6 +461,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/zastosowania/white-label-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/white-label-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/white-label-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/white-label-ai"/>
@@ -418,6 +470,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/use-cases/white-label-ai</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/white-label-ai"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/white-label-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/white-label-ai"/>
@@ -426,6 +479,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/pl/partnerzy</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/partnerzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/partners"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/partners"/>
@@ -434,6 +488,7 @@
   </url>
   <url>
     <loc>https://takeany.ai/en/partners</loc>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/partnerzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/partners"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/partners"/>

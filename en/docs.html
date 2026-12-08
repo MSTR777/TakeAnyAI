@@ -84,12 +84,12 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux (KVM required)",
       "url": "https://takeany.ai/en/",
-      "description": "Self-hosted control plane for autonomous LLM agents with Firecracker microVM isolation, scoped role-based access with OIDC single sign-on and directory group mapping, dual-boundary safety firewalls and 14 audit log domains.",
+      "description": "Self-hosted control plane for autonomous LLM agents with Firecracker microVM isolation of helper workloads, scoped role-based access with OIDC single sign-on and directory group mapping, dual-boundary safety firewalls and 14 audit log domains.",
       "featureList": [
         "Offline installation from a signed package",
         "Local model support (vLLM, Ollama, LocalAI, TGI)",
         "Agent and ingress separation",
-        "Firecracker microVM isolation boundary",
+        "Firecracker microVM isolation for helper workloads (browser automation, document rendering, RAG indexing)",
         "Built-in and custom roles scoped to individual resources",
         "OIDC single sign-on with Entra ID / AD group and App Role mapping",
         "Additional OPA (Rego) policies and knowledge reader restrictions",
@@ -98,10 +98,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         "Bring your own key (BYOK) architecture"
       ],
       "author": {
-        "@id": "https://takeany.ai/en/#organization"
+        "@id": "https://takeany.ai/#organization"
       },
       "publisher": {
-        "@id": "https://takeany.ai/en/#organization"
+        "@id": "https://takeany.ai/#organization"
       }
     },
     {
