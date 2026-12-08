@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/support.js"></script>
+<style id="seo-docs-css">.article h2.doc-h1{font-family:var(--font-sans);font-weight:500;letter-spacing:-0.035em;font-size:44px;line-height:1.04;margin:0 0 20px;padding-top:0;border-top:0}@media (max-width:860px){.article h2.doc-h1{font-size:34px}}</style>
 </head>
 <body>
 <x-dc>
@@ -363,7 +364,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
     <sc-if value="{{ architectureShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ architectureActive }}" id="architecture" data-screen-label="Article — Architecture overview">
       <div class="crumb"><span>Intro</span><span class="sep">/</span><span>Architecture overview</span></div>
-      <h1>Architecture overview</h1>
+      <h2 class="doc-h1">Architecture overview</h2>
       <p class="lede">The entire control plane is one process. There is no message broker, no container orchestrator, no external cache, no separate vector database. State lives in SQLite and the filesystem.</p>
 
       <h2 id="ar-shape">Deployment shape</h2>
@@ -437,7 +438,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
     <sc-if value="{{ platformElementsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ platformElementsActive }}" id="platform-elements" data-screen-label="Article — Platform elements">
       <div class="crumb"><span>Intro</span><span class="sep">/</span><span>Platform elements</span></div>
-      <h1>Platform elements</h1>
+      <h2 class="doc-h1">Platform elements</h2>
       <p class="lede">Every module in the TakeAny.AI console, in the order it appears in the navigation. Each entry says what the module is for, what it contains and who can reach it.</p>
 
       <figure class="doc-fig"><div class="shot"><img src="/assets/docs/mission-control-2.png" alt="TakeAny.AI Mission Control with token totals, top models and providers, and daily token consumption" loading="lazy"></div><figcaption><span class="fc-tag">Console</span><span>The navigation on the left groups every module described below. <strong>Search across TakeAny.AI</strong> (Ctrl/Cmd+K) jumps to any screen, resource, document name or setting field, and opens creation forms; it understands English and Polish and respects each user's grants. It is navigation search, not RAG. The overview covers the Mission Control summary of Agents, activity, usage and App schedules, including the Mission Control overview of Agents, activity, usage and App schedules.</span></figcaption></figure>
@@ -652,7 +653,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
     <sc-if value="{{ releaseLogShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ releaseLogActive }}" id="release-log" data-screen-label="Article — Release log">
       <div class="crumb"><span>Intro</span><span class="sep">/</span><span>Release log</span></div>
-      <h1>Release log</h1>
+      <h2 class="doc-h1">Release log</h2>
       <p class="lede">Changes in each TakeAny.AI release, newest first. Upgrade notes say what an operator has to do before installing.</p>
 
       <h2 id="rl-2026-12-2">v2026.12.2 · December 2026<span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#7426E8;margin-left:12px;vertical-align:middle">Latest</span></h2>
@@ -750,7 +751,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
     <sc-if value="{{ loginAuthShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ loginAuthActive }}" id="login-auth" data-screen-label="Article — Login &amp; authentication">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Login &amp; authentication</span></div>
-      <h1>Login &amp; authentication</h1>
+      <h2 class="doc-h1">Login &amp; authentication</h2>
       <p class="lede">The host GUI is the administration console. Access to it is the first boundary in the platform, and it is enforced entirely by host code.</p>
 
       <h2 id="la-console">Reaching the console</h2>
@@ -780,7 +781,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
     <sc-if value="{{ accessLevelsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ accessLevelsActive }}" id="access-levels" data-screen-label="Article — Access &amp; identity">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Access &amp; identity</span></div>
-      <h1>Access &amp; identity</h1>
+      <h2 class="doc-h1">Access &amp; identity</h2>
       <p class="lede">Access in TakeAny.AI is a set of role assignments. Each one gives a user, a group or an Ingress a role on a scope. Grants add together; additional policies can only narrow what they allow. Identities and group memberships can come from your directory through OIDC single sign-on and SCIM provisioning.</p>
 
       <h2 id="ac-model">Roles, scopes and assignments</h2>
@@ -962,7 +963,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ integrationsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ integrationsActive }}" id="integrations" data-screen-label="Article — Integrations">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Integrations</span></div>
-      <h1>Integrations</h1>
+      <h2 class="doc-h1">Integrations</h2>
       <p class="lede">An integration connects TakeAny.AI to an external service: web search, page reading, the tools of a remote MCP server, classification, a remote machine or a PostgreSQL database. The host holds the credentials and makes the call. Agents and Scripts get a typed tool, and every call is authorized for the person or Ingress it runs for.</p>
 
       <h2 id="in-kinds">Available integrations</h2>
@@ -1034,7 +1035,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ deploymentShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ deploymentActive }}" id="deployment" data-screen-label="Article — Deployment">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Deployment</span></div>
-      <h1>Deployment</h1>
+      <h2 class="doc-h1">Deployment</h2>
       <p class="lede">A single Go binary, a SQLite database and local file state. Backup is a file plus two directories; migration is copying them.</p>
 
       <h2 id="dp-requires">Requirements</h2>
@@ -1089,7 +1090,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ securityComplianceShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ securityComplianceActive }}" id="security-compliance" data-screen-label="Article — Security &amp; compliance">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Security &amp; compliance</span></div>
-      <h1>Security &amp; compliance</h1>
+      <h2 class="doc-h1">Security &amp; compliance</h2>
       <p class="lede">Five independent boundaries, each enforced by host code and each independently logged. Compliance evidence is a by-product of running the system.</p>
 
       <h2 id="sc-secrets">Secrets</h2>
@@ -1141,7 +1142,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ addModelShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ addModelActive }}" id="add-model" data-screen-label="Article — Basic Setup: Models, Providers, Agent">
       <div class="crumb"><span>Setup</span><span class="sep">/</span><span>03.1 Basic Setup</span></div>
-      <h1>Basic Setup: Models, Providers, Agent</h1>
+      <h2 class="doc-h1">Basic Setup: Models, Providers, Agent</h2>
       <p class="lede">Before an agent can answer, the host needs a <strong>provider</strong> (an endpoint plus a credential), a <strong>main model</strong> that agents inherit, and the <strong>integrations</strong> the agent may call. This walks the whole path once, using OpenRouter as the provider, then creates the first agent on top of it.</p>
 
       <div class="callout">
@@ -1223,7 +1224,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ chatWidgetShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ chatWidgetActive }}" id="chat-widget" data-screen-label="Article — Configure chat widget ingress">
       <div class="crumb"><span>Setup</span><span class="sep">/</span><span>03.2 Ingress</span></div>
-      <h1>Configure chat widget ingress</h1>
+      <h2 class="doc-h1">Configure chat widget ingress</h2>
       <p class="lede">How to set up a chat widget as the interface — the <strong>ingress</strong> — for your agent. Thirteen steps: configure the connection to the widget server, save the widget's look and copy, then test it on a page and check the theme and size options.</p>
 
       <div class="callout">
@@ -1276,7 +1277,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ chatDataShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ chatDataActive }}" id="chat-data" data-screen-label="Article — Agent Chat with Your Data">
       <div class="crumb"><span>Solutions</span><span class="sep">/</span><span>04.1 Chat with your data</span></div>
-      <h1>Agent Chat with Your Data</h1>
+      <h2 class="doc-h1">Agent Chat with Your Data</h2>
       <p class="lede">Upload a spreadsheet, build an Association Recommender on it, attach both to an Agent and ask questions about the data in Chat. Five steps, from an empty catalogue to the first answer.</p>
 
       <div class="callout">
@@ -1354,7 +1355,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ ragStepByStepShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ ragStepByStepActive }}" id="rag-step-by-step" data-screen-label="Article — RAG step by step">
       <div class="crumb"><span>Solutions</span><span class="sep">/</span><span>04.2 RAG step by step</span></div>
-      <h1>Launch a RAG knowledge base</h1>
+      <h2 class="doc-h1">Launch a RAG knowledge base</h2>
       <p class="lede">The full click-by-click path from an empty <strong>Knowledge</strong> tab to an indexed base an agent can cite. Five stages, twenty-six clicks — create the base, add the two helpers indexing depends on, attach them, upload documents, then index and monitor.</p>
 
       <h2 id="rs-before">Before you start</h2>
@@ -1435,7 +1436,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
     
     <sc-if value="{{ guardrailsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ guardrailsActive }}" id="guardrails" data-screen-label="Article — Configure and test guardrails">
       <div class="crumb"><span>Setup</span><span class="sep">/</span><span>03.3 Guardrails</span></div>
-      <h1>Configure and test guardrails</h1>
+      <h2 class="doc-h1">Configure and test guardrails</h2>
       <p class="lede">Create a guardrail, attach it to an Agent's chat surface and prove that it blocks. Then add an outbound PII filter and check that personal data is anonymised. Every verdict lands in the logs, where you can compare the raw classifier output with the exact content it judged.</p>
 
       <div class="callout">
@@ -1520,7 +1521,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ mcpServerShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ mcpServerActive }}" id="mcp-server" data-screen-label="Article — Connect an MCP server">
       <div class="crumb"><span>Setup</span><span class="sep">/</span><span>03.4 MCP server</span></div>
-      <h1>Connect an MCP server</h1>
+      <h2 class="doc-h1">Connect an MCP server</h2>
       <p class="lede">Connect a remote MCP server as an integration, approve the tools Agents may call, choose which calls wait for a person, and attach it to an Agent. Credentials stay on the host, and every call is authorized, checked and logged there.</p>
 
       <div class="callout">
@@ -1613,7 +1614,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ assistantAppShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ assistantAppActive }}" id="assistant-app" data-screen-label="Article — Build an App with the Assistant">
       <div class="crumb"><span>Solutions</span><span class="sep">/</span><span>04.3 Build an App with the Assistant</span></div>
-      <h1>Build an App with the Assistant</h1>
+      <h2 class="doc-h1">Build an App with the Assistant</h2>
       <p class="lede">Describe what you need in one message. The Assistant writes and tests a Python script, wraps it in a process App and adds it as a widget to a dashboard, asking for approval before each change is published. This example builds a calculator that sums two numbers.</p>
       <div class="callout warn"><div class="ct">Recorded before Workflows</div><p>Apps, processes and dashboards have been removed from the console and replaced by <strong>Workflows</strong>. The script steps below still apply; the process, dashboard and Apps steps show screens that no longer exist. See <a href="#" onClick="{{ goPlatformElements }}">Platform elements</a>.</p></div>
 
@@ -1669,7 +1670,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ tipCostShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ tipCostActive }}" id="tip-cost" data-screen-label="Article — Monitor the cost of every interaction">
       <div class="crumb"><span>Tips</span><span class="sep">/</span><span>05.1 Monitor the cost of every interaction</span></div>
-      <h1>Instantly monitor the cost of every interaction</h1>
+      <h2 class="doc-h1">Instantly monitor the cost of every interaction</h2>
       <p class="lede">Every Agent reply in Chat and in the Assistant shows what it cost, without opening Budget or Logs.</p>
       <div class="proc">
         <div class="pstep"><div class="pb"><div class="where">chat · assistant</div><h4>Read the line under the reply</h4><p>Under each reply: <strong>(B)</strong> the time it was generated, <strong>(C)</strong> the tokens used, input and output (for example <code>13419 in / 569 out</code>), and <strong>(A)</strong> the cost of that reply. Click the time or the token count for details.</p><div class="shot" style="margin-top:14px"><span class="spr" style="aspect-ratio:940/681"><img src="/assets/docs/sheets/tips-1.webp" alt="The line under an Agent reply with time, tokens in and out, and cost" loading="lazy" style="top:-0.0000%"></span></div></div></div>
@@ -1679,7 +1680,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
     <sc-if value="{{ tipAgentShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ tipAgentActive }}" id="tip-agent" data-screen-label="Article — Type a question to a selected @agent">
       <div class="crumb"><span>Tips</span><span class="sep">/</span><span>05.2 Type a question to a selected @agent</span></div>
-      <h1>Type a question to a selected @agent</h1>
+      <h2 class="doc-h1">Type a question to a selected @agent</h2>
       <p class="lede">In the Assistant, type <code>@</code> to point a question at a particular Agent or other system resource.</p>
       <div class="proc">
         <div class="pstep"><div class="pb"><div class="where">assistant</div><h4>Type @ and pick the resource</h4><p>While typing the question, add <code>@</code>. A list opens; select <strong>System resources</strong> and pick the Agent. The reference is inserted into the message, so the Assistant works on exactly that resource.</p><div class="shot" style="margin-top:14px"><span class="spr" style="aspect-ratio:940/681"><img src="/assets/docs/sheets/tips-1.webp" alt="Typing @ in the Assistant opens the list of system resources" loading="lazy" style="top:-100.0000%"></span></div></div></div>
@@ -1689,7 +1690,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
 <sc-if value="{{ glossaryShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ glossaryActive }}" id="glossary" data-screen-label="Article — Glossary">
       <div class="crumb"><span>Reference</span><span class="sep">/</span><span>Glossary</span></div>
-      <h1>Glossary</h1>
+      <h2 class="doc-h1">Glossary</h2>
       <p class="lede">Terms used in the TakeAny.AI console and in these docs, in alphabetical order.</p>
 
       <h2 id="gl-a-c">A – C</h2>
