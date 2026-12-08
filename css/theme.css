@@ -399,3 +399,39 @@ body.ta-scrolled .ta-bar,body.mm-open .ta-bar{transform:none}
   #dc-root [data-who-col] > svg{grid-column:1;width:44px!important;height:44px!important}
   #dc-root [data-who-col] > h3{grid-column:2;margin:0!important}
 }
+
+/* compact cards on narrow screens: fixed gap above the card link, spare height goes below (same rule as homepage "Why us") */
+@media (max-width:900px){
+  #dc-root .ucc-card .ucc-more{margin-top:20px!important}
+  #dc-root .uc-more{margin-top:16px!important}
+}
+
+/* Comparison tables on narrow screens (style guide, same as /czym-sie-rozniemy):
+   always a table, first column frozen, the other columns swipe sideways. Never stacked cards. */
+@media (max-width:900px){
+  #dc-root .cmp-wrap{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
+  #dc-root .cmp-wrap .cmp{min-width:680px}
+  #dc-root .cmp th.param,#dc-root .cmp td.param,#dc-root .cmp tr:not(.grp)>:first-child:not([colspan]){position:sticky;left:0;z-index:2;width:140px;min-width:140px;max-width:140px;background:#fff;box-shadow:1px 0 0 var(--line)}
+  #dc-root .cmp thead th.param,#dc-root .cmp thead tr>:first-child{z-index:3;background:var(--paper-2)}
+  #dc-root .cmp tbody tr:hover td.param{background:var(--paper-2)}
+  #dc-root .cmp th.col-takeany,#dc-root .cmp th.other,#dc-root .cmp td.col-takeany,#dc-root .cmp td.other{min-width:132px}
+  /* pricing "what's included" table */
+  #dc-root .pr-table{min-width:680px}
+  #dc-root .pr-table tbody th,#dc-root .pr-table thead th:first-child{position:sticky;left:0;z-index:2;width:140px;min-width:140px;background:#fff;box-shadow:1px 0 0 var(--line)}
+  /* div-based comparisons on use-case pages (.cmp > .cmp-row: label, then options) */
+  #dc-root div.cmp{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+  #dc-root div.cmp>.cmp-row{grid-template-columns:140px 260px 260px!important;gap:0!important;width:max-content;min-width:100%;padding:0!important;align-items:stretch!important}
+  #dc-root div.cmp>.cmp-row>*{padding:18px 16px;min-width:0}
+  #dc-root div.cmp>.cmp-row>:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line);padding-left:0}
+  #dc-root div.cmp>.cmp-head{display:grid!important}
+  #dc-root div.cmp>.cmp-head>*{padding-top:12px;padding-bottom:12px}
+  #dc-root div.cmp .cmp-row .k,#dc-root div.cmp .cmp-row .a,#dc-root div.cmp .cmp-row .e{font-size:15px}
+  #dc-root div.cmp .cmp-row>div::before{content:none!important;display:none!important}
+}
+/* blog article tables */
+@media (max-width:720px){
+  .blog .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .blog .tbl-wrap table{min-width:560px}
+  .blog .tbl-wrap th:first-child,.blog .tbl-wrap td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #EDEBE4;min-width:120px}
+  .blog .tbl-wrap thead th:first-child{background:#F7F6F1}
+}
