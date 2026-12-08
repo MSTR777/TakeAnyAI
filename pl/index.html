@@ -601,6 +601,18 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   .pf-win[data-pf="build"] img{--pf-x:-62%}
   .pf-win[data-pf="operate"] img{--pf-x:-22%}
 }
+.pf-cards{list-style:none;margin:0;padding:0;width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pf-cards-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pf-cards li{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:1px solid #ECE7F2;border-radius:14px;background:#fff;text-align:left}
+.pf-cards b{font-size:16.5px;font-weight:500;letter-spacing:-0.015em;color:var(--ink)}
+.pf-cards b::before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--lit);vertical-align:2px}
+.pf-cards span{font-size:14px;line-height:1.5;color:var(--muted)}
+.pf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;max-width:1080px}
+.pf-row + .pf-row{margin-top:-12px}
+.pf-lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--lit-deep)}
+.pf-row .pf-chips{margin:0}
+@media (max-width:900px){.pf-cards,.pf-cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.pf-cards,.pf-cards-4{grid-template-columns:1fr;gap:8px}.pf-cards li{padding:14px 16px}.pf-row{justify-content:flex-start}.pf-row + .pf-row{margin-top:-6px}}
 /* benefits vs Gartner */
 .bn-mod{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,2fr);gap:20px;margin-top:38px;align-items:start}
 .bn-tabs{display:flex;flex-direction:column;gap:8px}
@@ -869,23 +881,25 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
     <div class="pf-panel" id="pf-panel" role="tabpanel">
       <sc-if value="{{ pfIs0 }}" hint-placeholder-val="{{ true }}">
       <div class="pf-copy">
-        <p>Agenci, workflow i bazy wiedzy powstają w jednym miejscu. Do każdego zadania wybierasz model: lokalny albo przez API.</p>
-        <ul class="pf-chips"><li>Agenci</li><li>Workflow</li><li>Bazy wiedzy (RAG)</li><li>Skrypty Python</li></ul>
+        <p>Agenta zbudujesz na trzy sposoby i podłączysz go do systemów, których już używasz.</p>
       </div>
+      <ul class="pf-cards"><li><b>Asystent konfiguracji</b><span>Opisujesz na czacie, czego potrzebujesz. Asystent buduje agenta, a Ty zatwierdzasz każdy krok.</span></li><li><b>Workflow</b><span>Proste i złożone przepływy pracy, uruchamiane ręcznie albo z harmonogramu.</span></li><li><b>Skrypty</b><span>Python z wersjami, historią uruchomień i typowanym wynikiem.</span></li></ul>
+      <div class="pf-row"><span class="pf-lbl">Integracje</span><ul class="pf-chips"><li>MCP</li><li>SSH</li><li>PostgreSQL</li><li>IMAP</li><li>Brave Search</li><li>Jina Reader</li></ul></div>
       <figure class="pf-win" data-pf="build"><img src="/assets/platform/platform-build.png" alt="Konsola TakeAny.AI: schemat agenta z modelem, narzędziami i źródłami danych" loading="lazy" width="1278" height="1153"></figure>
       </sc-if>
       <sc-if value="{{ pfIs1 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-copy">
-        <p>Ten sam agent pracuje w czacie wewnętrznym, na stronie i przez API. Każde uruchomienie zostawia zapis zużycia tokenów.</p>
-        <ul class="pf-chips"><li>Czat wewnętrzny</li><li>WebWidget</li><li>API zgodne z OpenAI</li><li>Rejestr tokenów</li></ul>
+        <p>Ten sam agent pracuje w wielu kanałach. Każde uruchomienie zostawia zapis zużycia tokenów.</p>
       </div>
+      <div class="pf-row"><span class="pf-lbl">Kanały</span><ul class="pf-chips"><li>Chatbot</li><li>Voicebot</li><li>WebWidget</li><li>Czat wewnętrzny</li><li>API zgodne z OpenAI</li></ul></div>
+      <div class="pf-row"><span class="pf-lbl">Zasoby</span><ul class="pf-chips"><li>RAG</li><li>Dowolny model</li><li>Przydział agentów do użytkowników</li><li>Rejestr tokenów</li></ul></div>
       <figure class="pf-win" data-pf="operate"><img src="/assets/platform/platform-operate.png" alt="Mission Control w TakeAny.AI: zużycie tokenów i modele w jednym widoku" loading="lazy" width="1292" height="1021"></figure>
       </sc-if>
       <sc-if value="{{ pfIs2 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-copy">
-        <p>Zasady stosuje platforma, nie prompt. Guardrails sprawdzają wejście, filtr danych osobowych wyjście, a każda zmiana dostępu trafia do logu.</p>
-        <ul class="pf-chips"><li>Role Admin, Operator, User</li><li>Guardrails</li><li>Filtr PII</li><li>Ślad audytowy</li></ul>
+        <p>Zasady stosuje platforma, nie prompt agenta.</p>
       </div>
+      <ul class="pf-cards pf-cards-4"><li><b>Role i uprawnienia</b><span>Role wbudowane i własne, z wersjami. Dostęp nadajesz per agent i per baza wiedzy.</span></li><li><b>Ślad audytowy</b><span>Każda zmiana dostępu i konfiguracji jest zapisana: kto, co, komu.</span></li><li><b>Zarządzanie guardrails</b><span>Reguły wielokrotnego użytku, podpinane do agenta osobno dla każdego kanału. Gdy kontrola nie może zdecydować, blokuje.</span></li><li><b>Ewaluacja agentów</b><span>Każda decyzja zabezpieczeń ma zapis: werdykt, powód i ocenę ryzyka.</span></li></ul>
       <figure class="pf-win"><img src="/assets/platform/platform-govern.png" alt="Ustawienia bezpieczeństwa agenta w TakeAny.AI: guardrails per kanał i filtr PII" loading="lazy" width="1400" height="1011"></figure>
       </sc-if>
     </div>
