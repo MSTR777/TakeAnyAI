@@ -613,6 +613,19 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
 .pf-row .pf-chips{margin:0}
 @media (max-width:900px){.pf-cards,.pf-cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.pf-cards,.pf-cards-4{grid-template-columns:1fr;gap:8px}.pf-cards li{padding:14px 16px}.pf-row{justify-content:flex-start}.pf-row + .pf-row{margin-top:-6px}}
+#platform .pf-tabs{margin:8px 0 0}
+#platform .pf-panel{align-items:flex-start}
+#platform .pf-win{max-width:none}
+#platform .pf-copy{text-align:left;max-width:720px}
+.pf-sub-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.pf-sub-tabs button{appearance:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pf-sub-tabs button:hover{color:var(--ink);border-color:var(--ink)}
+.pf-sub-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pf-sub-tabs button:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+.pf-ph{display:flex;align-items:center;justify-content:center;padding:24px;background:repeating-linear-gradient(135deg,var(--paper-2) 0 10px,#fff 10px 20px)}
+.pf-ph span{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:center}
+#platform .pf-row{justify-content:flex-start}
+#platform .pf-chips{justify-content:flex-start}
 /* benefits vs Gartner */
 .bn-mod{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,2fr);gap:20px;margin-top:38px;align-items:start}
 .bn-tabs{display:flex;flex-direction:column;gap:8px}
@@ -868,10 +881,9 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
 </section>
 <section class="section" id="platform" data-screen-label="03 Platform">
   <div class="container">
-    <header class="pf-head">
+    <header class="section-head">
       <span class="section-num">Platforma</span>
       <h2>Buduj, uruchamiaj i nadzoruj agentów <strong>w jednej konsoli</strong></h2>
-      <p class="pf-sub">Trzy funkcje platformy w jednej instalacji na Twojej infrastrukturze.</p>
     </header>
     <div class="pf-tabs" role="tablist" aria-label="Funkcje platformy">
       <button type="button" role="tab" id="pf-tab-0" aria-controls="pf-panel" aria-selected="{{ pfAria0 }}" aria-pressed="{{ pfAria0 }}" onClick="{{ pfPick0 }}">Buduj</button>
@@ -880,11 +892,23 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
     </div>
     <div class="pf-panel" id="pf-panel" role="tabpanel">
       <sc-if value="{{ pfIs0 }}" hint-placeholder-val="{{ true }}">
-      <div class="pf-copy">
-        <p>Agenta zbudujesz na trzy sposoby i podłączysz go do systemów, których już używasz.</p>
-      </div>
-      <ul class="pf-chips"><li>Asystent konfiguracji</li><li>Workflow</li><li>Skrypty</li><li>Integracje</li></ul>
-      <figure class="pf-win" data-pf="build"><img src="/assets/platform/platform-build.png" alt="Konsola TakeAny.AI: schemat agenta z modelem, narzędziami i źródłami danych" loading="lazy" width="1278" height="1153"></figure>
+      <div class="pf-sub-tabs" role="tablist" aria-label="Sposoby budowania"><button type="button" role="tab" aria-selected="{{ pbAria0 }}" aria-pressed="{{ pbAria0 }}" onClick="{{ pbPick0 }}">Asystent konfiguracji</button><button type="button" role="tab" aria-selected="{{ pbAria1 }}" aria-pressed="{{ pbAria1 }}" onClick="{{ pbPick1 }}">Workflow</button><button type="button" role="tab" aria-selected="{{ pbAria2 }}" aria-pressed="{{ pbAria2 }}" onClick="{{ pbPick2 }}">Skrypty</button><button type="button" role="tab" aria-selected="{{ pbAria3 }}" aria-pressed="{{ pbAria3 }}" onClick="{{ pbPick3 }}">Integracje</button></div>
+      <sc-if value="{{ pbIs0 }}" hint-placeholder-val="{{ true }}">
+      <div class="pf-copy"><p>Asystent konfiguracji to inteligentny sposób budowania: wpisujesz polecenia na czacie, a aplikacja buduje się sama, krok po kroku z Twoją akceptacją.</p></div>
+      <figure class="pf-win pf-ph"><span>Zrzut ekranu: Asystent konfiguracji</span></figure>
+      </sc-if>
+      <sc-if value="{{ pbIs1 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-copy"><p>Łączysz kroki w proste lub złożone przepływy pracy i uruchamiasz je ręcznie albo z harmonogramu.</p></div>
+      <figure class="pf-win pf-ph"><span>Zrzut ekranu: Workflow</span></figure>
+      </sc-if>
+      <sc-if value="{{ pbIs2 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-copy"><p>Piszesz skrypty w Pythonie, z wersjami, historią uruchomień i typowanym wynikiem.</p></div>
+      <figure class="pf-win"><img src="/assets/platform/platform-scripts.png" alt="Edytor skryptów Python w konsoli TakeAny.AI" loading="lazy" width="1278" height="1151"></figure>
+      </sc-if>
+      <sc-if value="{{ pbIs3 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-copy"><p>Podłączasz serwery MCP, SSH, IMAP, PostgreSQL i inne integracje, każdą z określonym zakresem dostępu.</p></div>
+      <figure class="pf-win pf-ph"><span>Zrzut ekranu: Integracje</span></figure>
+      </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs1 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-copy">
@@ -1355,7 +1379,8 @@ class Component extends DCLogic {
     const atc = n => n === ai ? '#8B3DFF' : '#D3CCDD';
     const acc = n => n === ci ? '#1A1A1A' : '#9A9A9A';
     return {
-      ...(() => { const pf = this.state.pf || 0, bn = this.state.bn || 0, o = {};
+      ...(() => { const pf = this.state.pf || 0, bn = this.state.bn || 0, pb = this.state.pb || 0, o = {};
+        [0,1,2,3].forEach(k => { o['pbIs'+k] = pb === k; o['pbAria'+k] = pb === k ? 'true' : 'false'; o['pbPick'+k] = () => this.setState({ pb: k }); });
         [0,1,2].forEach(k => { o['pfIs'+k] = pf === k; o['pfAria'+k] = pf === k ? 'true' : 'false'; o['pfPick'+k] = () => this.setState({ pf: k });
           o['bnIs'+k] = bn === k; o['bnAria'+k] = bn === k ? 'true' : 'false'; o['bnPick'+k] = () => this.setState({ bn: k }); });
         return o; })(),
