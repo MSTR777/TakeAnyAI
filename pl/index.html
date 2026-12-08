@@ -1645,5 +1645,27 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script id="pf-swipe-js">(function(){
+var x0=null,y0=null;
+function sel(row){return row?row.querySelector('[aria-selected="true"]'):null;}
+function go(d){
+  var sec=document.getElementById('platform'); if(!sec) return;
+  var sub=sec.querySelector('.pf-sub-tabs'), main=sec.querySelector('.pf-tabs');
+  var cur=sel(sub), btns=sub?[].slice.call(sub.querySelectorAll('button[role="tab"]')):[];
+  var i=btns.indexOf(cur), t=btns[i+d];
+  if(t){t.click(); try{t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}catch(e){} return;}
+  var mb=main?[].slice.call(main.querySelectorAll('button[role="tab"]')):[], mi=mb.indexOf(sel(main)), m=mb[mi+d];
+  if(!m) return; m.click();
+  if(d<0) setTimeout(function(){var s=sec.querySelector('.pf-sub-tabs'); var b=s?s.querySelectorAll('button[role="tab"]'):[]; if(b.length) b[b.length-1].click();},60);
+}
+document.addEventListener('touchstart',function(e){
+  if(!e.target.closest||!e.target.closest('#platform .pf-split')||e.touches.length!==1){x0=null;return;}
+  x0=e.touches[0].clientX; y0=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(x0===null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1);
+},{passive:true});
+})();</script>
 </body>
 </html>
