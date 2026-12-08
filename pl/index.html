@@ -7,6 +7,19 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/">
+<style id="seo-home-css">
+.ta-h1 .h1-kicker{display:block;margin:0 0 12px;font-size:13px;font-weight:500;letter-spacing:.02em;line-height:1.4;opacity:.7}
+#faq-home .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-home details{border-bottom:1px solid var(--line)}
+#faq-home summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-home summary::-webkit-details-marker{display:none}
+#faq-home summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-home .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-home .pl::before,#faq-home .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-home .pl::after{transform:rotate(90deg)}
+#faq-home details[open] .pl::after{transform:rotate(0)}
+#faq-home details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -297,6 +310,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "@id": "https://takeany.ai/#software",
       "name": "TakeAny.AI",
       "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Platforma zarządzania agentami AI (AI agent management platform)",
       "operatingSystem": "Linux (KVM required)",
       "url": "https://takeany.ai/en/",
       "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, która z lokalnymi modelami może działać w pełnym trybie air-gap: izolacja procesów pomocniczych w microVM Firecracker, trzyrolowy RBAC z uprawnieniami per agent, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
@@ -334,6 +348,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "@type": "FAQPage",
       "@id": "https://takeany.ai/pl/#faq-sovereignty",
       "mainEntity": [
+        { "@type": "Question", "name": "Czym jest platforma do zarządzania agentami AI?", "acceptedAnswer": { "@type": "Answer", "text": "Platforma do zarządzania agentami AI to jedno miejsce, w którym firma buduje, uruchamia i nadzoruje agentów AI oraz kontroluje ich dostęp, bezpieczeństwo, koszty i zgodność. TakeAny.AI łączy budowę agentów (workflow, skrypty, integracje), ich uruchamianie na dowolnym modelu, lokalnym lub przez API, oraz nadzór: role i uprawnienia, guardrails, ślad audytowy, ewaluację agentów, budżety i limity wydatków. Działa na Twojej infrastrukturze, także na własnym serwerze on-premise." } },
         {
           "@type": "Question",
           "name": "Czym jest TakeAny.AI?",
@@ -352,7 +367,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "Jak TakeAny.AI obniża i stabilizuje koszty wdrażania agentów AI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI rozlicza ukończone uruchomienia (Execution-Based Billing), a nie każdy krok czy iterację pętli agenta (Step Tax). Na tokenach LLM nie ma marży: używasz własnych kluczy API (BYOK) albo modeli lokalnych. Konta przeglądających są bezpłatne i bez limitu na każdym planie. Dzięki temu koszt jest przewidywalny i pod kontrolą." }
+          "acceptedAnswer": { "@type": "Answer", "text": "TakeAny.AI rozlicza ukończone uruchomienia (Execution-Based Billing), a nie każdy krok czy iterację pętli agenta (Step Tax). Na tokenach LLM nie ma marży: używasz własnych kluczy API (BYOK) albo modeli lokalnych. Konta przeglądających są bezpłatne i bez limitu na każdym planie. Miesięczne budżety z prognozą i limity wydatków pilnują kosztów, a zużycie tokenów jest zapisywane przy każdym uruchomieniu. Dzięki temu koszt jest przewidywalny i pod kontrolą." }
         },
         {
           "@type": "Question",
@@ -843,12 +858,12 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <button type="button" class="nav-toggle ta-toggle" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
     </div>
     <div class="ta-mast-copy">
-      <h1 class="ta-h1" style="margin-top:0"><span>Wdrażaj Pomysły <span style="display:inline-grid;vertical-align:bottom"><sc-for list="{{ rotAi }}" as="r" hint-placeholder-count="3"><span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ r.wd }};opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span></sc-for></span></span> <span style="display:grid;font-weight:800">
+      <h1 class="ta-h1" style="margin-top:0"><span class="h1-kicker">Platforma do budowy i zarządzania agentami AI</span><span>Wdrażaj Pomysły <span style="display:inline-grid;vertical-align:bottom"><sc-for list="{{ rotAi }}" as="r" hint-placeholder-count="3"><span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ r.wd }};opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span></sc-for></span></span> <span style="display:grid;font-weight:800">
         <sc-for list="{{ rot }}" as="r" hint-placeholder-count="3">
           <span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span>
         </sc-for>
       </span></h1>
-      <p class="ta-lede"><strong>TakeAny.AI</strong> to samodzielnie hostowana platforma orkiestracji agentów AI w trybie air-gap - dla agentów LLM, RAG i procesów automatyzacji.</p>
+      <p class="ta-lede">Platforma do <strong>budowy, uruchamiania i nadzoru agentów AI</strong>, <strong>LLM</strong>, <strong>RAG</strong> i automatyzacji procesów. Działa z <strong>dowolnymi modelami, także lokalnymi</strong> lub przez API, na <strong>własnym serwerze</strong> lub w <strong>chmurze prywatnej</strong>. Z modelami lokalnymi działa w pełni air-gap.</p>
       <div class="ta-ctas" style="align-items:center;gap:12px 28px">
         <a class="btn btn-lg ta-btn-light" href="/pl/zacznij">Rozpocznij <span class="arrow">→</span></a>
       </div>
@@ -860,7 +875,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="width:auto;max-width:200px;white-space:normal">WDROŻENIA LLM I AGENTÓW</span>
-      <h2>Jak chcesz <strong>wykorzystać AI?</strong></h2>
+      <h2>Jak chcesz <strong>wykorzystać AI w firmie?</strong></h2>
       <p class="sub" style="max-width:78ch">Planujesz wdrożenie AI, LLM lub ChatGPT w firmie? Z nami zrobisz to bezpiecznie.</p>
     </header>
     <div style="background:var(--paper);border:1px solid #ECE7F2;border-radius:16px;overflow:hidden">
@@ -890,10 +905,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <span style="font-family:var(--font-mono);font-size:20px;color:var(--lit)">→</span>
       </a>
     </div>
-    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym jest TakeAny.AI?</b> TakeAny.AI to platforma do budowania, uruchamiania i nadzoru agentów AI, którą instalujesz na własnej infrastrukturze (on-premise). Działa jako jeden plik binarny Go z lokalną bazą SQLite. Z lokalnymi modelami open-weight może pracować w pełnym trybie air-gap. Rozliczenie jest za ukończone uruchomienie, bez opłat za kroki pętli agenta (Step Tax).</p>
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Czym TakeAny.AI różni się od n8n?</b> n8n to platforma automatyzacji przepływów pracy. TakeAny.AI jest zbudowany wokół agentów AI: daje jedną konsolę z rolami i uprawnieniami, guardrails na wejściu i wyjściu, bazą wiedzy (RAG), workflow i rozliczaniem tokenów, a całość działa na Twojej infrastrukturze. Rozliczenie jest za ukończone uruchomienie, nie za kroki pętli agenta.</p>
-    </div>
+    
   </div>
 </section>
 
@@ -994,16 +1006,14 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
           </details>
         </div></div>
     </div>
-    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">W jakich momentach organizacje powinny zastąpić narzędzia no-code (Make, Zapier, n8n) lub Dify.ai platformą TakeAny.AI?</b> Przejście na TakeAny.AI ma sens w czterech sytuacjach. 1. Koszt: gdy opłaty za operacje przy długich pętlach agentów rosną zbyt szybko (TakeAny.AI rozlicza ukończone uruchomienia, bez marży na tokenach BYOK). 2. Regulacje: gdy RODO, EU AI Act, NIS2 lub DORA i polityka bezpieczeństwa wykluczają chmurę, a ślad audytowy ma zostać lokalnie. 3. Bezpieczeństwo wykonania: gdy agent przetwarza pliki od dostawców lub działa w przeglądarce; automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG działają w izolowanych microVM Firecracker. 4. Prostota utrzymania: gdy firma potrzebuje lekkiego środowiska on-premise bez klastrów Docker/Postgres (jeden plik binarny Go).</p>
-    </div>
+    
   </div>
 </section>
 <section class="section" id="platform" data-screen-label="03 Platform">
   <div class="container">
     <header class="section-head">
-      <span class="section-num">Platforma</span>
-      <h2>Buduj, uruchamiaj i nadzoruj agentów <strong>w jednej konsoli</strong></h2>
+      <span class="section-num">Platforma agentów AI</span>
+      <h2>Buduj, uruchamiaj i nadzoruj agentów AI <strong>w jednej konsoli</strong></h2>
     </header>
     <div class="pf-tabs" role="tablist" aria-label="Funkcje platformy">
       <button type="button" role="tab" id="pf-tab-0" aria-controls="pf-panel" aria-selected="{{ pfAria0 }}" aria-pressed="{{ pfAria0 }}" onClick="{{ pfPick0 }}">Buduj</button>
@@ -1014,31 +1024,31 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <sc-if value="{{ pfIs0 }}" hint-placeholder-val="{{ true }}">
       <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Sposoby budowania"><button type="button" role="tab" aria-selected="{{ pbAria0 }}" aria-pressed="{{ pbAria0 }}" onClick="{{ pbPick0 }}">Asystent konfiguracji</button><button type="button" role="tab" aria-selected="{{ pbAria1 }}" aria-pressed="{{ pbAria1 }}" onClick="{{ pbPick1 }}">Workflow</button><button type="button" role="tab" aria-selected="{{ pbAria2 }}" aria-pressed="{{ pbAria2 }}" onClick="{{ pbPick2 }}">Skrypty</button><button type="button" role="tab" aria-selected="{{ pbAria3 }}" aria-pressed="{{ pbAria3 }}" onClick="{{ pbPick3 }}">Integracje</button></div><button type="button" class="pf-sub-next" aria-label="Pokaż kolejne" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ pbIs0 }}" hint-placeholder-val="{{ true }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Asystent konfiguracji</h3><p>Asystent konfiguracji to inteligentny sposób budowania: wpisujesz polecenia na czacie, a aplikacja buduje się sama, krok po kroku z Twoją akceptacją.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-assistant.png" alt="Konsola TakeAny.AI: Asystent konfiguracji" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Asystent konfiguracji</h3><p>Inteligentny sposób budowania: wpisujesz polecenia na czacie, a aplikacja buduje się sama, krok po kroku z Twoją akceptacją.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-assistant.png" alt="Konsola TakeAny.AI: Asystent konfiguracji" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ pbIs1 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Workflow</h3><p>Łączysz kroki w proste lub złożone przepływy pracy i uruchamiasz je ręcznie albo z harmonogramu.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-workflow.png" alt="Konsola TakeAny.AI: Workflow" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Workflow agentów AI</h3><p>Łączysz kroki w proste lub złożone przepływy pracy i uruchamiasz je ręcznie albo z harmonogramu.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-workflow.png" alt="Konsola TakeAny.AI: Workflow" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ pbIs2 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Skrypty</h3><p>Piszesz skrypty w Pythonie, z wersjami, historią uruchomień i typowanym wynikiem.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-scripts.png" alt="Konsola TakeAny.AI: Skrypty" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Skrypty Python</h3><p>Piszesz skrypty w Pythonie, z wersjami, historią uruchomień i typowanym wynikiem.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-scripts.png" alt="Konsola TakeAny.AI: Skrypty" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ pbIs3 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Integracje</h3><p>Podłączasz serwery MCP, SSH, IMAP, PostgreSQL i inne integracje, każdą z określonym zakresem dostępu.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-integrations.png" alt="Konsola TakeAny.AI: Integracje" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Integracje przez MCP, SSH i IMAP</h3><p>Podłączasz serwery MCP, SSH, IMAP, PostgreSQL i inne integracje, każdą z określonym zakresem dostępu.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-build-integrations.png" alt="Konsola TakeAny.AI: Integracje" loading="lazy"></figure></div>
       </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs1 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Kanały i zasoby"><button type="button" role="tab" aria-selected="{{ puAria0 }}" aria-pressed="{{ puAria0 }}" onClick="{{ puPick0 }}">Chatbot</button><button type="button" role="tab" aria-selected="{{ puAria1 }}" aria-pressed="{{ puAria1 }}" onClick="{{ puPick1 }}">Voicebot</button><button type="button" role="tab" aria-selected="{{ puAria2 }}" aria-pressed="{{ puAria2 }}" onClick="{{ puPick2 }}">RAG</button><button type="button" role="tab" aria-selected="{{ puAria3 }}" aria-pressed="{{ puAria3 }}" onClick="{{ puPick3 }}">Dowolny model</button><button type="button" role="tab" aria-selected="{{ puAria4 }}" aria-pressed="{{ puAria4 }}" onClick="{{ puPick4 }}">Przydział agentów do użytkowników</button></div><button type="button" class="pf-sub-next" aria-label="Pokaż kolejne" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ puIs0 }}" hint-placeholder-val="{{ true }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Chatbot</h3><p>Ten sam agent pracuje w wielu kanałach. Jako chatbot rozmawia z klientami na Twojej stronie lub w aplikacji i odpowiada na podstawie Twojej wiedzy.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-chatbot.png" alt="Konsola TakeAny.AI: Chatbot" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Chatbot z bazą wiedzy</h3><p>Ten sam agent pracuje w wielu kanałach. Jako chatbot rozmawia z klientami na Twojej stronie lub w aplikacji i odpowiada na podstawie Twojej wiedzy.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-chatbot.png" alt="Konsola TakeAny.AI: Chatbot" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ puIs1 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Voicebot</h3><p>Ten sam agent odbiera rozmowy głosowe i odpowiada mową, z tą samą wiedzą i zasadami co na czacie.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-voicebot.png" alt="Konsola TakeAny.AI: Voicebot" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Voicebot z bazą wiedzy</h3><p>Ten sam agent odbiera rozmowy głosowe i odpowiada mową, z tą samą wiedzą i zasadami co na czacie.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-voicebot.png" alt="Konsola TakeAny.AI: Voicebot" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ puIs2 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>RAG</h3><p>Agent odpowiada na podstawie Twoich dokumentów, a do każdej bazy wiedzy dostęp nadajesz osobno.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-rag.png" alt="Konsola TakeAny.AI: RAG" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>RAG na własnych dokumentach</h3><p>Agent odpowiada na podstawie Twoich dokumentów, a do każdej bazy wiedzy dostęp nadajesz osobno.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-rag.png" alt="Konsola TakeAny.AI: RAG" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ puIs3 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Dowolny model</h3><p>Podłączasz dowolny model zgodny z API OpenAI, w chmurze lub lokalnie. Każde uruchomienie zostawia zapis zużycia tokenów.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-models.png" alt="Konsola TakeAny.AI: Dowolny model" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Dowolny model LLM, lokalny lub przez API</h3><p>Podłączasz dowolny model zgodny z API OpenAI, w chmurze lub lokalnie. Każde uruchomienie zostawia zapis zużycia tokenów.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-models.png" alt="Konsola TakeAny.AI: Dowolny model" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ puIs4 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-split"><div class="pf-split-copy"><h3>Przydział agentów do użytkowników</h3><p>Decydujesz, którzy użytkownicy i zespoły mogą korzystać z danego agenta.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-run-access.png" alt="Konsola TakeAny.AI: Przydział agentów do użytkowników" loading="lazy"></figure></div>
@@ -1047,7 +1057,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <sc-if value="{{ pfIs2 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-sub-wrap"><div class="pf-sub-tabs" role="tablist" aria-label="Obszary nadzoru"><button type="button" role="tab" aria-selected="{{ pnAria0 }}" aria-pressed="{{ pnAria0 }}" onClick="{{ pnPick0 }}">Role i uprawnienia</button><button type="button" role="tab" aria-selected="{{ pnAria1 }}" aria-pressed="{{ pnAria1 }}" onClick="{{ pnPick1 }}">Ślad audytowy</button><button type="button" role="tab" aria-selected="{{ pnAria2 }}" aria-pressed="{{ pnAria2 }}" onClick="{{ pnPick2 }}">Zarządzanie guardrails</button><button type="button" role="tab" aria-selected="{{ pnAria3 }}" aria-pressed="{{ pnAria3 }}" onClick="{{ pnPick3 }}">Ewaluacja agentów</button></div><button type="button" class="pf-sub-next" aria-label="Pokaż kolejne" onClick="{{ pfSubNext }}"><span aria-hidden="true">→</span></button></div>
       <sc-if value="{{ pnIs0 }}" hint-placeholder-val="{{ true }}">
-      <div class="pf-split"><div class="pf-split-copy"><h3>Role i uprawnienia</h3><p>Role wbudowane i własne, z wersjami. Dostęp nadajesz per agent i per baza wiedzy.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-gov-roles.png" alt="Konsola TakeAny.AI: Role i uprawnienia" loading="lazy"></figure></div>
+      <div class="pf-split"><div class="pf-split-copy"><h3>Role i uprawnienia (RBAC)</h3><p>Role wbudowane i własne, z wersjami. Dostęp nadajesz per agent i per baza wiedzy.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-gov-roles.png" alt="Konsola TakeAny.AI: Role i uprawnienia" loading="lazy"></figure></div>
       </sc-if>
       <sc-if value="{{ pnIs1 }}" hint-placeholder-val="{{ false }}">
       <div class="pf-split"><div class="pf-split-copy"><h3>Ślad audytowy</h3><p>Każda zmiana dostępu i konfiguracji jest zapisana: kto, co, komu.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-gov-audit.png" alt="Konsola TakeAny.AI: Ślad audytowy" loading="lazy"></figure></div>
@@ -1067,7 +1077,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
   <div class="container">
     <header class="section-head">
       <span class="section-num">Dlaczego my</span>
-      <h2>Jak spełniamy <strong>wymagania analityków</strong></h2>
+      <h2>Jak spełniamy <strong>wymagania analityków</strong> wobec platform zarządzania agentami AI</h2>
     </header>
     <p class="lede gx-lede">TakeAny.AI spełnia wyśrubowane wymagania globalnych analityków, którzy definiują wymagania wobec platform do zarządzania agentami AI (AMP).</p>
     <div class="ucc">
@@ -1084,7 +1094,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <div data-who-top="" style="display:grid;gap:40px 64px;align-items:start">
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0">
           <span class="section-num" style="width:auto;max-width:100%;white-space:normal;border-top:0;padding-top:0">Dla kogo</span>
-          <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:400;letter-spacing:-0.035em;line-height:1.08;color:var(--ink);text-wrap:balance">Branże, które <strong style="font-weight:700">instalują naszą platformę u siebie</strong></h2>
+          <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:400;letter-spacing:-0.035em;line-height:1.08;color:var(--ink);text-wrap:balance">Branże, które <strong style="font-weight:700">instalują platformę agentów AI u siebie</strong></h2>
           <p style="margin:0;max-width:56ch;font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty"><span data-path-to-node="5,1,2,7,0">Doceniają nas organizację, które wyrosły z prostych narzędzi SaaS i wymagają b<span style="letter-spacing: -0.204px;">ezpiecznej platformy orkiestracji AI, z </span>suwerennością danych oraz przewidywalnością budżetów.&nbsp;</span>&nbsp;</p>
         </div>
         <div style="position:relative;width:100%;aspect-ratio:16 / 10;min-width:0">
@@ -1157,15 +1167,13 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
         <a href="https://takeany.ai/pl/partnerzy" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px" style-hover="text-decoration-thickness:2px">Zostań partnerem <span aria-hidden="true" style="display:inline-block;text-decoration:none;color:var(--lit)">→</span></a>
       </div>
     </div>
-    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Dla jakich firm i zastosowań TakeAny.AI jest najlepszym wyborem?</b> TakeAny.AI jest zaprojektowany dla firm z sektora Upper Mid-Market i Scale-up (50–1000 pracowników), dostawców oprogramowania B2B (ISV/Software Houses) oraz sektorów silnie regulowanych (medycyna, finanse, prawo, produkcja). Sprawdza się tam, gdzie tradycyjne narzędzia no-code (Make, Zapier) są zbyt drogie z powodu opłat za kroki (step tax), a rozwiązania chmurowe SaaS zostają odrzucone z uwagi na RODO, EU AI Act, NIS2, DORA lub brak trybu Air-Gap.</p>
-    </div>
+    
   </div>
 </section>
 
 
 
-<section class="cta-strip plum" data-screen-label="10 CTA">
+<section class="section" id="faq-home" data-screen-label="09 FAQ"> <div class="container"> <header class="section-head"> <span class="section-num">FAQ</span> <h2>Najczęstsze pytania o <strong>platformę agentów AI</strong></h2> </header> <div class="faq-list"><details><summary><h3>Czym jest platforma do zarządzania agentami AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Platforma do zarządzania agentami AI to jedno miejsce, w którym firma buduje, uruchamia i nadzoruje agentów AI oraz kontroluje ich dostęp, bezpieczeństwo, koszty i zgodność. TakeAny.AI łączy budowę agentów (workflow, skrypty, integracje), ich uruchamianie na dowolnym modelu, lokalnym lub przez API, oraz nadzór: role i uprawnienia, guardrails, ślad audytowy, ewaluację agentów, budżety i limity wydatków. Działa na Twojej infrastrukturze, także na własnym serwerze on-premise.</p></details><details><summary><h3>Czym jest TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI to platforma do budowania, uruchamiania i nadzoru agentów AI, którą instalujesz na własnej infrastrukturze (on-premise). Działa jako jeden plik binarny Go z lokalną bazą SQLite. Z lokalnymi modelami open-weight może pracować w pełnym trybie air-gap. Rozliczenie jest za ukończone uruchomienie, bez opłat za kroki pętli agenta (Step Tax).</p></details><details><summary><h3>Czym TakeAny.AI różni się od n8n?</h3><span class="pl" aria-hidden="true"></span></summary><p>n8n to platforma automatyzacji przepływów pracy. TakeAny.AI jest zbudowany wokół agentów AI: daje jedną konsolę z rolami i uprawnieniami, guardrails na wejściu i wyjściu, bazą wiedzy (RAG), workflow i rozliczaniem tokenów, a całość działa na Twojej infrastrukturze. Rozliczenie jest za ukończone uruchomienie, nie za kroki pętli agenta.</p></details><details><summary><h3>Jak TakeAny.AI realizuje wymogi suwerenności danych (Data Sovereignty) w UE?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI działa na Twojej infrastrukturze i nie wysyła telemetrii. Z lokalnymi modelami dane zostają w Twoim perymetrze; jeśli podłączysz model w chmurze, ten ruch trafia do wybranego dostawcy. Klucze dostawców są w magazynie sekretów po stronie hosta i nie trafiają do agenta. Platforma wspiera obowiązki z RODO, EU AI Act, NIS2 i DORA konkretnymi mechanizmami: kontrolą dostępu, filtrem danych osobowych i śladem audytowym. Nie jest to certyfikat zgodności.</p></details><details><summary><h3>Jak TakeAny.AI obniża i stabilizuje koszty wdrażania agentów AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI rozlicza ukończone uruchomienia (Execution-Based Billing), a nie każdy krok czy iterację pętli agenta (Step Tax). Na tokenach LLM nie ma marży: używasz własnych kluczy API (BYOK) albo modeli lokalnych. Konta przeglądających są bezpłatne i bez limitu na każdym planie. Miesięczne budżety z prognozą i limity wydatków pilnują kosztów, a zużycie tokenów jest zapisywane przy każdym uruchomieniu. Dzięki temu koszt jest przewidywalny i pod kontrolą.</p></details><details><summary><h3>Czym jest architektura Model Agnostic w TakeAny.AI i jak działa z Ollama?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI nie narzuca modeli i nie bierze marży na tokenach. Lokalne modele open-weight (vLLM, Ollama, LocalAI, TGI) i API chmurowe z własnymi kluczami działają obok siebie, a model wybierasz dla każdego agenta. Ollama serwuje wagi modelu, a TakeAny.AI dodaje konsolę, role i uprawnienia, guardrails, bazę wiedzy i ślad audytowy. Z samymi modelami lokalnymi całość może działać w trybie air-gap.</p></details><details><summary><h3>Dla jakich firm i zastosowań TakeAny.AI jest najlepszym wyborem?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI jest zaprojektowany dla firm z sektora Upper Mid-Market i Scale-up (50–1000 pracowników), dostawców oprogramowania B2B (ISV/Software Houses) oraz sektorów silnie regulowanych (medycyna, finanse, prawo, produkcja). Sprawdza się tam, gdzie tradycyjne narzędzia no-code (Make, Zapier) są zbyt drogie z powodu opłat za kroki (step tax), a rozwiązania chmurowe SaaS zostają odrzucone z uwagi na RODO, EU AI Act, NIS2, DORA lub brak trybu Air-Gap.</p></details><details><summary><h3>W jakich momentach organizacje powinny zastąpić narzędzia no-code (Make, Zapier, n8n) lub Dify.ai platformą TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Przejście na TakeAny.AI ma sens w czterech sytuacjach. 1. Koszt: gdy opłaty za operacje przy długich pętlach agentów rosną zbyt szybko (TakeAny.AI rozlicza ukończone uruchomienia, bez marży na tokenach BYOK). 2. Regulacje: gdy RODO, EU AI Act, NIS2 lub DORA i polityka bezpieczeństwa wykluczają chmurę, a ślad audytowy ma zostać lokalnie. 3. Bezpieczeństwo wykonania: gdy agent przetwarza pliki od dostawców lub działa w przeglądarce; automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG działają w izolowanych microVM Firecracker. 4. Prostota utrzymania: gdy firma potrzebuje lekkiego środowiska on-premise bez klastrów Docker/Postgres (jeden plik binarny Go).</p></details></div> </div> </section> <section class="cta-strip plum" data-screen-label="10 CTA">
   <div class="container cta-grid">
     <div>
       <h2>Wypróbuj platformę w <strong>sandboxie</strong></h2>
