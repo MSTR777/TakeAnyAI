@@ -279,7 +279,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   var mq = window.matchMedia('(max-width:760px)');
   var pl = (document.documentElement.lang || '').indexOf('pl') === 0;
   var L = pl ? ['Rozwiń', 'Zwiń'] : ['Show more', 'Show less'];
-  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
+  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.gs-hero,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
   var MEDIA = 'img,figure,svg,video,iframe,h1,h2,h3,h4,button,input,select,textarea,a.btn';
   function len(e){ return (e.textContent || '').replace(/\s+/g, ' ').trim().length; }
   function addBtn(target, after){
