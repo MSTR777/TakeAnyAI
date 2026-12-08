@@ -910,19 +910,37 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs1 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-copy">
-        <p>Ten sam agent pracuje w wielu kanałach. Każde uruchomienie zostawia zapis zużycia tokenów.</p>
-      </div>
-      <div class="pf-row"><span class="pf-lbl">Kanały</span><ul class="pf-chips"><li>Chatbot</li><li>Voicebot</li><li>WebWidget</li><li>Czat wewnętrzny</li><li>API zgodne z OpenAI</li></ul></div>
-      <div class="pf-row"><span class="pf-lbl">Zasoby</span><ul class="pf-chips"><li>RAG</li><li>Dowolny model</li><li>Przydział agentów do użytkowników</li><li>Rejestr tokenów</li></ul></div>
-      <figure class="pf-win" data-pf="operate"><img src="/assets/platform/platform-operate.png" alt="Mission Control w TakeAny.AI: zużycie tokenów i modele w jednym widoku" loading="lazy" width="1292" height="1021"></figure>
+      <div class="pf-sub-tabs" role="tablist" aria-label="Kanały i zasoby"><button type="button" role="tab" aria-selected="{{ puAria0 }}" aria-pressed="{{ puAria0 }}" onClick="{{ puPick0 }}">Chatbot</button><button type="button" role="tab" aria-selected="{{ puAria1 }}" aria-pressed="{{ puAria1 }}" onClick="{{ puPick1 }}">Voicebot</button><button type="button" role="tab" aria-selected="{{ puAria2 }}" aria-pressed="{{ puAria2 }}" onClick="{{ puPick2 }}">RAG</button><button type="button" role="tab" aria-selected="{{ puAria3 }}" aria-pressed="{{ puAria3 }}" onClick="{{ puPick3 }}">Dowolny model</button><button type="button" role="tab" aria-selected="{{ puAria4 }}" aria-pressed="{{ puAria4 }}" onClick="{{ puPick4 }}">Przydział agentów do użytkowników</button></div>
+      <sc-if value="{{ puIs0 }}" hint-placeholder-val="{{ true }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Chatbot</h3><p>Ten sam agent pracuje w wielu kanałach. Jako chatbot rozmawia z klientami na Twojej stronie lub w aplikacji i odpowiada na podstawie Twojej wiedzy.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Chatbot</span></figure></div>
+      </sc-if>
+      <sc-if value="{{ puIs1 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Voicebot</h3><p>Ten sam agent odbiera rozmowy głosowe i odpowiada mową, z tą samą wiedzą i zasadami co na czacie.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Voicebot</span></figure></div>
+      </sc-if>
+      <sc-if value="{{ puIs2 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>RAG</h3><p>Agent odpowiada na podstawie Twoich dokumentów, a do każdej bazy wiedzy dostęp nadajesz osobno.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: RAG</span></figure></div>
+      </sc-if>
+      <sc-if value="{{ puIs3 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Dowolny model</h3><p>Podłączasz dowolny model zgodny z API OpenAI, w chmurze lub lokalnie. Każde uruchomienie zostawia zapis zużycia tokenów.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-operate.png" alt="Mission Control w TakeAny.AI: zużycie tokenów i modele w jednym widoku" loading="lazy"></figure></div>
+      </sc-if>
+      <sc-if value="{{ puIs4 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Przydział agentów do użytkowników</h3><p>Decydujesz, którzy użytkownicy i zespoły mogą korzystać z danego agenta.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Przydział agentów do użytkowników</span></figure></div>
+      </sc-if>
       </sc-if>
       <sc-if value="{{ pfIs2 }}" hint-placeholder-val="{{ false }}">
-      <div class="pf-copy">
-        <p>Zasady stosuje platforma, nie prompt agenta.</p>
-      </div>
-      <ul class="pf-cards pf-cards-4"><li><b>Role i uprawnienia</b><span>Role wbudowane i własne, z wersjami. Dostęp nadajesz per agent i per baza wiedzy.</span></li><li><b>Ślad audytowy</b><span>Każda zmiana dostępu i konfiguracji jest zapisana: kto, co, komu.</span></li><li><b>Zarządzanie guardrails</b><span>Reguły wielokrotnego użytku, podpinane do agenta osobno dla każdego kanału. Gdy kontrola nie może zdecydować, blokuje.</span></li><li><b>Ewaluacja agentów</b><span>Każda decyzja zabezpieczeń ma zapis: werdykt, powód i ocenę ryzyka.</span></li></ul>
-      <figure class="pf-win"><img src="/assets/platform/platform-govern.png" alt="Ustawienia bezpieczeństwa agenta w TakeAny.AI: guardrails per kanał i filtr PII" loading="lazy" width="1400" height="1011"></figure>
+      <div class="pf-sub-tabs" role="tablist" aria-label="Obszary nadzoru"><button type="button" role="tab" aria-selected="{{ pnAria0 }}" aria-pressed="{{ pnAria0 }}" onClick="{{ pnPick0 }}">Role i uprawnienia</button><button type="button" role="tab" aria-selected="{{ pnAria1 }}" aria-pressed="{{ pnAria1 }}" onClick="{{ pnPick1 }}">Ślad audytowy</button><button type="button" role="tab" aria-selected="{{ pnAria2 }}" aria-pressed="{{ pnAria2 }}" onClick="{{ pnPick2 }}">Zarządzanie guardrails</button><button type="button" role="tab" aria-selected="{{ pnAria3 }}" aria-pressed="{{ pnAria3 }}" onClick="{{ pnPick3 }}">Ewaluacja agentów</button></div>
+      <sc-if value="{{ pnIs0 }}" hint-placeholder-val="{{ true }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Role i uprawnienia</h3><p>Role wbudowane i własne, z wersjami. Dostęp nadajesz per agent i per baza wiedzy.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Role i uprawnienia</span></figure></div>
+      </sc-if>
+      <sc-if value="{{ pnIs1 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Ślad audytowy</h3><p>Każda zmiana dostępu i konfiguracji jest zapisana: kto, co, komu.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Ślad audytowy</span></figure></div>
+      </sc-if>
+      <sc-if value="{{ pnIs2 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Zarządzanie guardrails</h3><p>Zasady stosuje platforma, nie prompt agenta. Reguły podpinasz do agenta osobno dla każdego kanału, a gdy kontrola nie może zdecydować, blokuje.</p></div><figure class="pf-shot"><img src="/assets/platform/platform-govern.png" alt="Ustawienia bezpieczeństwa agenta w TakeAny.AI: guardrails per kanał i filtr PII" loading="lazy"></figure></div>
+      </sc-if>
+      <sc-if value="{{ pnIs3 }}" hint-placeholder-val="{{ false }}">
+      <div class="pf-split"><div class="pf-split-copy"><h3>Ewaluacja agentów</h3><p>Każda decyzja zabezpieczeń ma zapis: werdykt, powód i ocenę ryzyka.</p></div><figure class="pf-shot pf-ph"><span>Zrzut ekranu: Ewaluacja agentów</span></figure></div>
+      </sc-if>
       </sc-if>
     </div>
   </div>
@@ -1378,8 +1396,10 @@ class Component extends DCLogic {
     const atc = n => n === ai ? '#8B3DFF' : '#D3CCDD';
     const acc = n => n === ci ? '#1A1A1A' : '#9A9A9A';
     return {
-      ...(() => { const pf = this.state.pf || 0, bn = this.state.bn || 0, pb = this.state.pb || 0, o = {};
+      ...(() => { const pf = this.state.pf || 0, bn = this.state.bn || 0, pb = this.state.pb || 0, pu = this.state.pu || 0, pn = this.state.pn || 0, o = {};
         [0,1,2,3].forEach(k => { o['pbIs'+k] = pb === k; o['pbAria'+k] = pb === k ? 'true' : 'false'; o['pbPick'+k] = () => this.setState({ pb: k }); });
+        [0,1,2,3,4].forEach(k => { o['puIs'+k] = pu === k; o['puAria'+k] = pu === k ? 'true' : 'false'; o['puPick'+k] = () => this.setState({ pu: k }); });
+        [0,1,2,3].forEach(k => { o['pnIs'+k] = pn === k; o['pnAria'+k] = pn === k ? 'true' : 'false'; o['pnPick'+k] = () => this.setState({ pn: k }); });
         [0,1,2].forEach(k => { o['pfIs'+k] = pf === k; o['pfAria'+k] = pf === k ? 'true' : 'false'; o['pfPick'+k] = () => this.setState({ pf: k });
           o['bnIs'+k] = bn === k; o['bnAria'+k] = bn === k ? 'true' : 'false'; o['bnPick'+k] = () => this.setState({ bn: k }); });
         return o; })(),
