@@ -294,6 +294,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   #dc-root #plans .pr-grid::-webkit-scrollbar{display:none}
   #dc-root #plans .pr-grid > *{flex:0 0 84%;scroll-snap-align:start;min-height:0!important}
   #dc-root #plans .pr-grid span[style*="background:var(--lit)"]{white-space:nowrap}
+  #dc-root #plans .pr-grid .btn{white-space:normal;width:100%;justify-content:center;text-align:center;line-height:1.3;height:auto;min-height:48px}
 }
 </style>
 </helmet>
@@ -565,8 +566,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </thead>
         <tbody>
           <tr><td class="param">Deployment model</td><td class="col-takeany" data-col="TakeAny.AI">Single Go Binary + SQLite</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">Pure SaaS Cloud</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">Docker / Cloud</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">Node.js / Docker</td></tr>
-          <tr><td class="param">Sovereignty and Air-Gap</td><td class="col-takeany" data-col="TakeAny.AI">100% Native (Zero Telemetry)</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">None (data in the cloud)</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">Partial (needs configuration)</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">Partial</td></tr>
-          <tr><td class="param">Code execution isolation</td><td class="col-takeany" data-col="TakeAny.AI">Firecracker MicroVM (Hardware)</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">None (shared environment)</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">None (standard container)</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">None (container / Node)</td></tr>
+          <tr><td class="param">Sovereignty and Air-Gap</td><td class="col-takeany" data-col="TakeAny.AI">Data on your infrastructure, air-gap with local models</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">None (data in the cloud)</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">Partial (needs configuration)</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">Partial</td></tr>
+          <tr><td class="param">Code execution isolation</td><td class="col-takeany" data-col="TakeAny.AI">Helper processes in Firecracker microVMs</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">None (shared environment)</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">None (standard container)</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">None (container / Node)</td></tr>
           <tr><td class="param">LLM security</td><td class="col-takeany" data-col="TakeAny.AI">Dual Safety Firewalls (Prompt &amp; PII)</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">Basic</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">Basic / none</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">None (needs external services)</td></tr>
           <tr><td class="param">Billing model</td><td class="col-takeany" data-col="TakeAny.AI">0% Step Tax + BYOK</td><td class="other" data-col="Cloud SaaS (e.g. Lindy, Make)">Credit packs / Step Tax</td><td class="other" data-col="OS Frameworks (e.g. Dify, Flowise)">Message or query count</td><td class="other" data-col="Scripts / Workflow (e.g. n8n)">Per workflow execution</td></tr>
         </tbody>

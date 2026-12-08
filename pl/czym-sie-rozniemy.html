@@ -1403,10 +1403,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </thead>
         <tbody>
           <tr><th scope="row" class="param"><span class="mx-dim">Rola w architekturze</span></th><td class="col-takeany" data-label="TakeAny.AI">Orkiestracja, wykonanie i kontrola agentów</td><td class="other" data-label="Ollama">Uruchamianie i serwowanie wag LLM (inferencja)</td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Wykonywanie kodu / sandbox</span></th><td class="col-takeany" data-label="TakeAny.AI">Natywny Firecracker microVM (izolacja sprzętowa)</td><td class="other" data-label="Ollama">Brak (Ollama nie wykonuje kodu)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Wykonywanie kodu / sandbox</span></th><td class="col-takeany" data-label="TakeAny.AI">Procesy pomocnicze w Firecracker microVM (agenci po stronie hosta)</td><td class="other" data-label="Ollama">Brak (Ollama nie wykonuje kodu)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Bezpieczeństwo LLM</span></th><td class="col-takeany" data-label="TakeAny.AI">Dwukierunkowe zapory (prompt i PII)</td><td class="other" data-label="Ollama">Brak (zależy wyłącznie od wybranego modelu)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Narzędzia i kontrola dostępu (RBAC)</span></th><td class="col-takeany" data-label="TakeAny.AI">35 granularnych uprawnień do narzędzi i baz danych</td><td class="other" data-label="Ollama">Brak (surowy endpoint /api/generate)</td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Audytowalność</span></th><td class="col-takeany" data-label="TakeAny.AI">14 domen logów audytowych w lokalnej bazie SQLite (gotowe pod EU AI Act)</td><td class="other" data-label="Ollama">Podstawowe logi HTTP / kontenera Docker</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Audytowalność</span></th><td class="col-takeany" data-label="TakeAny.AI">14 domen logów audytowych w lokalnej bazie SQLite (wspierają obowiązki z EU AI Act)</td><td class="other" data-label="Ollama">Podstawowe logi HTTP / kontenera Docker</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Model wdrożenia</span></th><td class="col-takeany" data-label="TakeAny.AI">Pojedynczy plik binarny Go, lokalny SQLite (gotowy na air-gap)</td><td class="other" data-label="Ollama">Binarka CLI / Docker</td></tr>
         </tbody>
       </table>

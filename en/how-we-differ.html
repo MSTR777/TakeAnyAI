@@ -1426,10 +1426,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </thead>
         <tbody>
           <tr><th scope="row" class="param"><span class="mx-dim">Architectural role</span></th><td class="col-takeany" data-label="TakeAny.AI">Agent orchestration, execution and control</td><td class="other" data-label="Ollama">Running and serving LLM weights (inference)</td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Code execution / sandbox</span></th><td class="col-takeany" data-label="TakeAny.AI">Native Firecracker microVM (hardware-level)</td><td class="other" data-label="Ollama">None (Ollama does not execute code)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Code execution / sandbox</span></th><td class="col-takeany" data-label="TakeAny.AI">Helper processes in Firecracker microVMs (agents host-side)</td><td class="other" data-label="Ollama">None (Ollama does not execute code)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">LLM security</span></th><td class="col-takeany" data-label="TakeAny.AI">Dual safety firewalls (prompt guard and PII)</td><td class="other" data-label="Ollama">None (relies entirely on the selected model)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Tools &amp; access control (RBAC)</span></th><td class="col-takeany" data-label="TakeAny.AI">35 granular permissions for tools and databases</td><td class="other" data-label="Ollama">None (exposes the raw /api/generate endpoint)</td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Auditability</span></th><td class="col-takeany" data-label="TakeAny.AI">14 audit log domains in local SQLite (EU AI Act ready)</td><td class="other" data-label="Ollama">Basic HTTP / Docker container logs</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Auditability</span></th><td class="col-takeany" data-label="TakeAny.AI">14 audit log domains in local SQLite (support EU AI Act obligations)</td><td class="other" data-label="Ollama">Basic HTTP / Docker container logs</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Deployment model</span></th><td class="col-takeany" data-label="TakeAny.AI">Single Go binary, local SQLite (air-gap ready)</td><td class="other" data-label="Ollama">CLI binary / Docker</td></tr>
         </tbody>
       </table>
