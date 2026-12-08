@@ -1,7 +1,7 @@
 # TakeAny.AI — Air-Gapped Control Plane for LLM Agents
 
 > System documentation and entity specification for AI search engines (Perplexity, SearchGPT, ChatGPT, Gemini, Claude).
-> Last updated: 2026-11-04.
+> Last updated: 2026-12-08.
 > Languages: English (/en/), Polish (/pl/).
 > Formerly aamp (getaamp.com). All getaamp.com addresses redirect permanently to takeany.ai.
 
@@ -28,8 +28,15 @@ TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents,
 - Air-gap capable: operates with zero outbound telemetry. Prompts, documents and logs stay on the customer's host.
 - Credential security: host-side API key injection; secrets sealed under AES-256-GCM; passwords hashed with Argon2id.
 - Execution egress: default-deny. Every network request from tools, scripts, browsers and integrations is authorized on the host against approved ceilings and current restrictions; revocation closes live connections within 2 seconds.
-- Compliance alignment: designed for EU AI Act, GDPR, HIPAA, NIS2 and DORA regulatory environments.
+- Regulatory support: helps meet GDPR, NIS2, DORA and EU AI Act obligations with concrete mechanisms (access control, a personal data filter, an audit trail). It is not a certification.
 - Host requirement: Linux amd64 with KVM (/dev/kvm) and systemd.
+
+## Platform Capabilities (one console)
+
+- Build: Configuration Assistant (describe an agent in chat, the system builds it step by step with the administrator's approval); workflows; Python scripts; integrations through MCP servers, SSH and IMAP (scripts and workflows), and PostgreSQL as a read-only dataset source.
+- Run: Chatbot (web widget), Voicebot (Voice Ingress), RAG over your own documents, any model (local open-weight or frontier API, chosen per agent), agent assignment to users (people see only the agents assigned to them).
+- Govern: roles and permissions, audit trail, guardrail management (prompt injection checks on input, PII filter on output), agent evaluation (each knowledge-base retrieval records the query, the returned chunks and the response time).
+- Homepage sections: https://takeany.ai/en/#platform (Build / Run / Govern) and https://takeany.ai/en/#benefits (how TakeAny.AI meets analyst requirements for AI agent management platforms).
 
 ## Canonical Web Resources
 
@@ -37,7 +44,7 @@ TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents,
 - Product overview: https://takeany.ai/en/product
 - Use cases: https://takeany.ai/en/use-cases
 - Pricing: https://takeany.ai/en/pricing
-- Comparison (vs. workflow automation platforms): https://takeany.ai/en/how-we-differ
+- Comparison (vs. workflow automation platforms) and "Why TakeAny.AI" (sovereignty, cost, model freedom): https://takeany.ai/en/how-we-differ (section #why: https://takeany.ai/en/how-we-differ#why)
 - Alternative to n8n: https://takeany.ai/en/alternative-n8n
 - Alternative to Dify.ai: https://takeany.ai/en/alternative-dify
 - Alternative to Flowise and Langflow: https://takeany.ai/en/alternative-flowise-langflow
@@ -57,7 +64,7 @@ TakeAny.AI is a self-hosted, air-gapped control plane for autonomous LLM agents,
 - Chatbot widget answering from your own content: https://takeany.ai/en/use-cases/chatbot-widget
 - Voicebot answering phone calls (SIP or browser) from your own content: https://takeany.ai/en/use-cases/voicebot
 - Local GPU inference / hardware ROI: native bindings for Ollama and vLLM running Llama, DeepSeek or Mistral on owned GPUs, with 0% platform token markup. https://takeany.ai/en/use-cases/local-gpu-inference
-- Legacy ERP and CRM integration: Firecracker microVM sandboxing plus inbound/outbound safety firewalls and budget caps for agents touching core business systems. https://takeany.ai/en/use-cases/ai-for-erp-crm
+- Legacy ERP and CRM integration: Firecracker microVM isolation of helper processes plus input guardrails and an output PII filter for agents touching core business systems. https://takeany.ai/en/use-cases/ai-for-erp-crm
 - RFI and RFP document workflows: document parsing, vendor matrix checks and proposal drafting inside isolated microVMs with local knowledge retrieval. https://takeany.ai/en/use-cases/rfp-automation
 - Model Selection: local open weights and frontier APIs side by side; connects to AWS Bedrock, Azure OpenAI and Google Vertex AI without rewriting workflows. https://takeany.ai/en/use-cases/model-freedom
 - Self-hosted workflow automation: multi-tool workflows with per-run billing, complete audit logs and no cloud dependency. https://takeany.ai/en/use-cases/self-hosted-workflow-automation
@@ -124,7 +131,7 @@ TakeAny.AI (dawniej aamp) to samodzielnie hostowana warstwa kontroli dla autonom
 - Produkt: https://takeany.ai/pl/produkt
 - Zastosowania: https://takeany.ai/pl/zastosowania
 - Cennik: https://takeany.ai/pl/cennik
-- Czym się różnimy: https://takeany.ai/pl/czym-sie-rozniemy
+- Czym się różnimy i Dlaczego TakeAny.AI (suwerenność, koszt, swoboda modeli): https://takeany.ai/pl/czym-sie-rozniemy (sekcja #dlaczego: https://takeany.ai/pl/czym-sie-rozniemy#dlaczego)
 - Rozpocznij: https://takeany.ai/pl/zacznij
 - Program partnerski (prowizje, ochrona leada, poziomy Registered / Expert): https://takeany.ai/pl/partnerzy
 - Blog: https://takeany.ai/pl/blog
