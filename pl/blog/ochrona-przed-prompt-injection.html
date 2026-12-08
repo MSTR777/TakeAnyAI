@@ -63,8 +63,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
 <title>Ochrona przed prompt injection: jak działają guardrails LLM | TakeAny.AI</title>
-<meta name="description" content="Jak guardrails wejściowe i wyjściowe filtry PII zatrzymują prompt injection, jailbreaki i wycieki danych w agentach LLM, z lokalną walidacją w ok. 35 ms.">
-<meta name="keywords" content="prompt injection, guardrails LLM, niebezpośredni prompt injection, Llama Prompt Guard 2, filtr PII, ochrona przed jailbreakiem, bezpieczeństwo LLM, TakeAny.AI">
+<meta name="description" content="Jak guardrails wejściowe i wyjściowe filtry PII zatrzymują prompt injection, jailbreaki i wycieki danych w agentach LLM, z lokalną walidacją na Twoim hoście.">
+<meta name="keywords" content="prompt injection, guardrails LLM, niebezpośredni prompt injection, Wolf Defender, filtr PII, ochrona przed jailbreakiem, bezpieczeństwo LLM, TakeAny.AI">
 <meta name="author" content="TakeAny.AI">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://takeany.ai/pl/blog/ochrona-przed-prompt-injection">
@@ -122,11 +122,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "mentions": [
         {
           "@type": "SoftwareApplication",
-          "name": "Llama Prompt Guard 2",
-          "creator": {
-            "@type": "Organization",
-            "name": "Meta"
-          }
+          "name": "Wolf Defender Small v2"
         }
       ],
       "author": {
@@ -140,7 +136,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         "url": "https://takeany.ai/en/"
       },
       "articleSection": "Bezpieczeństwo LLM",
-      "keywords": "prompt injection, guardrails LLM, Llama Prompt Guard 2, filtr PII, ochrona przed jailbreakiem, bezpieczeństwo LLM"
+      "keywords": "prompt injection, guardrails LLM, Wolf Defender, filtr PII, ochrona przed jailbreakiem, bezpieczeństwo LLM"
     },
     {
       "@type": "FAQPage",
@@ -152,7 +148,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "name": "Jak chronić model LLM przed prompt injection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sprawdzać każde wejście, zanim zobaczy je model, i każdą odpowiedź, zanim zobaczy ją użytkownik. W TakeAny.AI guardrail wejściowy łączy dopasowanie słownikowe i regex z mikromodelem Llama Prompt Guard 2 działającym lokalnie w ok. 35 ms oraz opcjonalnymi regułami ocenianymi przez model; treści pobierane przez agenta są skanowane w ten sam sposób. Wyjściowy filtr PII maskuje następnie dane osobowe w odpowiedzi."
+            "text": "Sprawdzać każde wejście, zanim zobaczy je model, i każdą odpowiedź, zanim zobaczy ją użytkownik. W TakeAny.AI guardrail wejściowy łączy dopasowanie słownikowe i regex z klasyfikatorem prompt injection Wolf Defender Small v2 działającym lokalnie na CPU oraz opcjonalnymi regułami ocenianymi przez model; treści pobierane przez agenta są skanowane w ten sam sposób. Wyjściowy filtr PII maskuje następnie dane osobowe w odpowiedzi."
           }
         },
         {
@@ -168,7 +164,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "name": "Czym jest guardrail wejściowy?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Guardrail wejściowy ocenia prompty użytkownika i dane z integracji, zanim dotrą do agenta. Łączy dopasowanie słownikowe i regex, lokalny mikromodel Llama Prompt Guard 2 działający na CPU w ok. 35 ms oraz opcjonalne reguły oceniane przez model dla własnych polityk bezpieczeństwa."
+            "text": "Guardrail wejściowy ocenia prompty użytkownika i dane z integracji, zanim dotrą do agenta. Łączy dopasowanie słownikowe i regex, lokalny klasyfikator prompt injection Wolf Defender Small v2 działający na CPU oraz opcjonalne reguły oceniane przez model dla własnych polityk bezpieczeństwa."
           }
         },
         {
@@ -394,7 +390,7 @@ article h2 + p,article h3 + p{margin-top:0}
     <ul>
       <li><strong>LLM nie odróżnia polecenia od tekstu</strong> — dla modelu wszystko jest ciągiem tokenów.</li>
       <li><strong>Prompt injection to największe zagrożenie w GenAI,</strong> zarówno bezpośredni (jailbreaking), jak i niebezpośredni (ukryty w pobieranych dokumentach, stronach i e-mailach).</li>
-      <li><strong>Guardrails wejściowe</strong> sprawdzają prompty i dane z integracji, zanim dotrą do agenta: dopasowanie słownikowe i regex, potem Llama Prompt Guard 2 lokalnie w ok. 35 ms.</li>
+      <li><strong>Guardrails wejściowe</strong> sprawdzają prompty i dane z integracji, zanim dotrą do agenta: dopasowanie słownikowe i regex, potem klasyfikator Wolf Defender Small v2 lokalnie na CPU.</li>
       <li><strong>Reguły oceniane przez model</strong> obsługują własne polityki — mowa nienawiści, prośby o hasła, doxxing, ujawnianie narzędzi — z Twoim własnym tekstem polityki i komunikatem odmowy.</li>
       <li><strong>wyjściowe filtry PII</strong> maskują dane osobowe lokalnie, zanim odpowiedź dotrze do widgetu, interfejsu czatu lub klienta API.</li>
       <li><strong>Polityki są kontekstowe:</strong> łagodniejsze reguły dla wewnętrznych czatów pracowniczych, surowsze dla publicznych widgetów na stronie.</li>
@@ -424,7 +420,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <figure>
     <div class="fig-frame">
-      <svg font-family="Geist, sans-serif" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: wejście od użytkownika i integracji przechodzi przez guardrail wejściowy ze słownikiem, regexem i Llama Prompt Guard 2 oraz sędzią generycznym, potem trafia do agenta AI, którego odpowiedź przechodzi przez wyjściowy filtr PII, zanim wróci do użytkownika">
+      <svg font-family="Geist, sans-serif" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: wejście od użytkownika i integracji przechodzi przez guardrail wejściowy ze słownikiem, regexem i Wolf Defender Small v2 oraz sędzią generycznym, potem trafia do agenta AI, którego odpowiedź przechodzi przez wyjściowy filtr PII, zanim wróci do użytkownika">
         <rect width="760" height="470" fill="#FFFFFF"/>
         <text x="40" y="44" font-size="19" font-weight="500" fill="#0A0A0A" letter-spacing="-0.5">Dwa kierunki, jeden potok</text>
         <text x="40" y="68" font-size="12" letter-spacing="0.04em" fill="#6B6B6B">WALIDACJA WEJŚCIA · WYKONANIE AGENTA · ANONIMIZACJA WYJŚCIA</text>
@@ -439,7 +435,7 @@ article h2 + p,article h3 + p{margin-top:0}
         <text x="288" y="196" text-anchor="middle" font-size="13" fill="#1A1A1A">Guardrail wejściowy</text>
         <path d="M388 191 H424" stroke="#8B3DFF" stroke-width="1.6"/>
         <rect x="424" y="160" width="256" height="30" rx="5" fill="#F7F3FC" stroke="#8B3DFF" stroke-width="1.4"/>
-        <text x="552" y="180" text-anchor="middle" font-size="11" fill="#7426E8">Słownik / regex · Llama Prompt Guard 2 (~35 ms)</text>
+        <text x="552" y="180" text-anchor="middle" font-size="11" fill="#7426E8">Słownik / regex · Wolf Defender Small v2</text>
         <rect x="424" y="196" width="256" height="30" rx="5" fill="#FFFFFF" stroke="#E7E2EE" stroke-width="1.4"/>
         <text x="552" y="216" text-anchor="middle" font-size="11" fill="#6B6B6B">Sędzia generyczny · własny tekst polityki</text>
 
@@ -484,7 +480,7 @@ article h2 + p,article h3 + p{margin-top:0}
       <strong>Szybka walidacja hybrydowa (lokalnie, na urządzeniu):</strong>
       <ul>
         <li><strong>Dopasowanie słownikowe i regex:</strong> Natychmiast wychwytuje podejrzane wzorce, tekst zakodowany (np. Base64), tokeny kontrolne i próby obejścia.</li>
-        <li><strong>Mikromodel Llama Prompt Guard 2 (od Meta):</strong> Działa lokalnie na CPU. Analizuje kontekst pod kątem prób jailbreaku w zaledwie <strong>~35 ms</strong> — bez wysyłania jakichkolwiek danych przez internet.</li>
+        <li><strong>Klasyfikator Wolf Defender Small v2:</strong> Działa lokalnie na CPU, w procesie pomocniczym na Twoim hoście. Analizuje kontekst pod kątem prób prompt injection i jailbreaku — bez wysyłania jakichkolwiek danych przez internet.</li>
       </ul>
     </li>
     <li><strong>Sędzia oparty na LLM (zaawansowana ocena kontekstowa):</strong> Do złożonych, własnych polityk bezpieczeństwa (np. wykrywania mowy nienawiści, prośb o hasła, doxxingu czy ujawniania narzędzi) możesz użyć reguł wspieranych dedykowanym modelem oceniającym (<em>Generic Judge</em>), gdzie definiujesz precyzyjne polityki bezpieczeństwa (<em>Prompt / tekst polityki</em>) oraz własny komunikat odmowy (<em>Refusal Message</em>).</li>
@@ -521,7 +517,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <h2 id="summary">Podsumowanie</h2>
 
-  <p>Bezpieczeństwo w systemach LLM nie jest opcją — jest warunkiem wstępnym bezpiecznego skalowania rozwiązań AI w środowiskach firmowych. Połączenie szybkiej analizy lokalnej (Llama Prompt Guard 2), elastycznych reguł ocenianych modelem i automatycznej anonimizacji wyjścia (filtr PII) pozwala budować agentów AI nie tylko inteligentnych, ale przede wszystkim <strong>bezpiecznych</strong>.</p>
+  <p>Bezpieczeństwo w systemach LLM nie jest opcją — jest warunkiem wstępnym bezpiecznego skalowania rozwiązań AI w środowiskach firmowych. Połączenie szybkiej analizy lokalnej (Wolf Defender Small v2), elastycznych reguł ocenianych modelem i automatycznej anonimizacji wyjścia (filtr PII) pozwala budować agentów AI nie tylko inteligentnych, ale przede wszystkim <strong>bezpiecznych</strong>.</p>
 
   <p>Gotowy przetestować guardrails we własnej aplikacji? Skonfiguruj pierwszy filtr w zakładce <strong>Guardrails</strong> już dziś.</p>
 
@@ -529,7 +525,7 @@ article h2 + p,article h3 + p{margin-top:0}
     <h3>Najczęstsze pytania</h3>
     <details>
       <summary>Jak chronić model LLM przed prompt injection?</summary>
-      <p>Sprawdzać każde wejście, zanim zobaczy je model, i każdą odpowiedź, zanim zobaczy ją użytkownik. W TakeAny.AI guardrail wejściowy łączy dopasowanie słownikowe i regex z mikromodelem Llama Prompt Guard 2 działającym lokalnie w ok. 35 ms oraz opcjonalnymi regułami ocenianymi przez model; treści pobierane przez agenta są skanowane w ten sam sposób. Wyjściowy filtr PII maskuje następnie dane osobowe w odpowiedzi.</p>
+      <p>Sprawdzać każde wejście, zanim zobaczy je model, i każdą odpowiedź, zanim zobaczy ją użytkownik. W TakeAny.AI guardrail wejściowy łączy dopasowanie słownikowe i regex z klasyfikatorem prompt injection Wolf Defender Small v2 działającym lokalnie na CPU oraz opcjonalnymi regułami ocenianymi przez model; treści pobierane przez agenta są skanowane w ten sam sposób. Wyjściowy filtr PII maskuje następnie dane osobowe w odpowiedzi.</p>
     </details>
     <details>
       <summary>Czym jest prompt injection?</summary>
@@ -537,7 +533,7 @@ article h2 + p,article h3 + p{margin-top:0}
     </details>
     <details>
       <summary>Czym jest guardrail wejściowy?</summary>
-      <p>Ocenia prompty użytkownika i dane z integracji, zanim dotrą do agenta: łączy dopasowanie słownikowe i regex, lokalny mikromodel Llama Prompt Guard 2 działający na CPU w ok. 35 ms oraz opcjonalne reguły oceniane przez model dla własnych polityk bezpieczeństwa.</p>
+      <p>Ocenia prompty użytkownika i dane z integracji, zanim dotrą do agenta: łączy dopasowanie słownikowe i regex, lokalny klasyfikator prompt injection Wolf Defender Small v2 działający na CPU oraz opcjonalne reguły oceniane przez model dla własnych polityk bezpieczeństwa.</p>
     </details>
     <details>
       <summary>Co robi wyjściowy filtr PII?</summary>

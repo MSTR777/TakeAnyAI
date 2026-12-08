@@ -63,8 +63,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
 <title>Prompt Injection Protection: How LLM Guardrails Stop Attacks | TakeAny.AI</title>
-<meta name="description" content="How inbound guardrails and outbound PII filters stop prompt injection, jailbreaks and data leaks in LLM agents, with local validation in about 35 ms.">
-<meta name="keywords" content="prompt injection, LLM guardrails, indirect prompt injection, Llama Prompt Guard 2, PII filter, jailbreak protection, LLM security, TakeAny.AI">
+<meta name="description" content="How inbound guardrails and outbound PII filters stop prompt injection, jailbreaks and data leaks in LLM agents, with local validation on your own host.">
+<meta name="keywords" content="prompt injection, LLM guardrails, indirect prompt injection, Wolf Defender, PII filter, jailbreak protection, LLM security, TakeAny.AI">
 <meta name="author" content="TakeAny.AI">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
@@ -106,11 +106,11 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "isPartOf": { "@type": "Blog", "name": "TakeAny.AI Blog", "url": "https://takeany.ai/en/blog" },
       "timeRequired": "PT8M",
       "about": [{ "@type": "Thing", "name": "Prompt injection" }, { "@type": "Thing", "name": "LLM guardrails" }],
-      "mentions": [{ "@type": "SoftwareApplication", "name": "Llama Prompt Guard 2", "creator": { "@type": "Organization", "name": "Meta" } }],
+      "mentions": [{ "@type": "SoftwareApplication", "name": "Wolf Defender Small v2" }],
       "author": { "@type": "Organization", "name": "TakeAny.AI", "url": "https://takeany.ai/en/" },
       "publisher": { "@type": "Organization", "name": "TakeAny.AI", "url": "https://takeany.ai/en/" },
       "articleSection": "LLM security",
-      "keywords": "prompt injection, LLM guardrails, Llama Prompt Guard 2, PII filter, jailbreak protection"
+      "keywords": "prompt injection, LLM guardrails, Wolf Defender, PII filter, jailbreak protection"
     },
     {
       "@type": "FAQPage",
@@ -119,7 +119,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "How do you protect an LLM from prompt injection?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Check every input before the model sees it and every response before the user sees it. In TakeAny.AI, an inbound guardrail combines dictionary and regex matching with the Llama Prompt Guard 2 micro-model running locally in about 35 ms, plus optional LLM-backed judging rules; content fetched by the agent is scanned the same way. An outbound PII filter then masks personal data in the response." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Check every input before the model sees it and every response before the user sees it. In TakeAny.AI, an inbound guardrail combines dictionary and regex matching with the Wolf Defender Small v2 prompt-injection classifier running locally on CPU, plus optional LLM-backed judging rules; content fetched by the agent is scanned the same way. An outbound PII filter then masks personal data in the response." }
         },
         {
           "@type": "Question",
@@ -129,7 +129,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         {
           "@type": "Question",
           "name": "What is an Inbound Guardrail?",
-          "acceptedAnswer": { "@type": "Answer", "text": "An Inbound Guardrail evaluates user prompts and input data coming from integrations before they reach the core AI Agent. It combines dictionary and regex matching, a local Llama Prompt Guard 2 micro-model running on CPU in about 35 ms, and optional LLM-backed judging rules for custom security policies." }
+          "acceptedAnswer": { "@type": "Answer", "text": "An Inbound Guardrail evaluates user prompts and input data coming from integrations before they reach the core AI Agent. It combines dictionary and regex matching, the Wolf Defender Small v2 prompt-injection classifier running locally on CPU, and optional LLM-backed judging rules for custom security policies." }
         },
         {
           "@type": "Question",
@@ -316,7 +316,7 @@ article h2 + p,article h3 + p{margin-top:0}
     <ul>
       <li><strong>An LLM cannot distinguish commands from text</strong> — to the model, everything is a sequence of tokens.</li>
       <li><strong>Prompt injection is the biggest GenAI threat,</strong> both direct (jailbreaking) and indirect (hidden in fetched documents, sites and emails).</li>
-      <li><strong>Inbound Guardrails</strong> validate prompts and integration input before they reach the agent: dictionary and regex matching, then Llama Prompt Guard 2 locally in ~35 ms.</li>
+      <li><strong>Inbound Guardrails</strong> validate prompts and integration input before they reach the agent: dictionary and regex matching, then the Wolf Defender Small v2 classifier locally on CPU.</li>
       <li><strong>LLM-backed judging rules</strong> cover custom policies — hate speech, password requests, doxxing, tool exposure — with your own policy text and refusal message.</li>
       <li><strong>Outbound PII Filters</strong> mask personal data on-device before the response reaches the widget, chat UI or API caller.</li>
       <li><strong>Policies are contextual:</strong> looser rules for internal employee chats, stricter rules for public website widgets.</li>
@@ -346,7 +346,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <figure>
     <div class="fig-frame">
-      <svg font-family="Geist, sans-serif" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: user and integration input passes an inbound guardrail with dictionary, regex and Llama Prompt Guard 2 plus a generic judge, then reaches the AI agent, whose response passes an outbound PII filter before returning to the user">
+      <svg font-family="Geist, sans-serif" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: user and integration input passes an inbound guardrail with dictionary, regex and Wolf Defender Small v2 plus a generic judge, then reaches the AI agent, whose response passes an outbound PII filter before returning to the user">
         <rect width="760" height="470" fill="#FFFFFF"/>
         <text x="40" y="44" font-size="19" font-weight="500" fill="#0A0A0A" letter-spacing="-0.5">Two directions, one pipeline</text>
         <text x="40" y="68" font-size="12" letter-spacing="0.04em" fill="#6B6B6B">INBOUND VALIDATION · AGENT EXECUTION · OUTBOUND ANONYMIZATION</text>
@@ -361,7 +361,7 @@ article h2 + p,article h3 + p{margin-top:0}
         <text x="288" y="196" text-anchor="middle" font-size="13" fill="#1A1A1A">Inbound Guardrail</text>
         <path d="M388 191 H424" stroke="#8B3DFF" stroke-width="1.6"/>
         <rect x="424" y="160" width="256" height="30" rx="5" fill="#F7F3FC" stroke="#8B3DFF" stroke-width="1.4"/>
-        <text x="552" y="180" text-anchor="middle" font-size="11" fill="#7426E8">Dictionary / Regex · Llama Prompt Guard 2 (~35 ms)</text>
+        <text x="552" y="180" text-anchor="middle" font-size="11" fill="#7426E8">Dictionary / Regex · Wolf Defender Small v2</text>
         <rect x="424" y="196" width="256" height="30" rx="5" fill="#FFFFFF" stroke="#E7E2EE" stroke-width="1.4"/>
         <text x="552" y="216" text-anchor="middle" font-size="11" fill="#6B6B6B">Generic Judge · custom policy text</text>
 
@@ -406,7 +406,7 @@ article h2 + p,article h3 + p{margin-top:0}
       <strong>Fast Hybrid Validation (Local &amp; On-Device):</strong>
       <ul>
         <li><strong>Dictionary Matching and Regex:</strong> Instantly catches suspicious patterns, encoded text (e.g., Base64), control tokens, and bypass attempts.</li>
-        <li><strong>Llama Prompt Guard 2 micro-model (by Meta):</strong> Runs locally on the CPU. It analyzes context for jailbreak attempts in just <strong>~35 ms</strong>—without sending any data over the internet!</li>
+        <li><strong>Wolf Defender Small v2 classifier:</strong> Runs locally on the CPU, in a sidecar on your host. It analyzes context for prompt-injection and jailbreak attempts—without sending any data over the internet!</li>
       </ul>
     </li>
     <li><strong>LLM-Backed Judge (Advanced Contextual Evaluation):</strong> For complex custom security policies (e.g., detecting hate speech, password requests, doxxing, or tool exposure), you can use rules backed by a dedicated judging model (<em>Generic Judge</em>), where you define precise safety policies (<em>Prompt / Policy Text</em>) and custom refusal messaging (<em>Refusal Message</em>).</li>
@@ -443,7 +443,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <h2 id="summary">Summary</h2>
 
-  <p>Security in LLM systems is not optional—it is a baseline prerequisite for safely scaling AI solutions in enterprise environments. Combining rapid local analysis (Llama Prompt Guard 2), flexible model-backed judging rules, and automated output anonymization (PII Filter) enables you to build AI agents that are not only intelligent, but above all <strong>secure</strong>.</p>
+  <p>Security in LLM systems is not optional—it is a baseline prerequisite for safely scaling AI solutions in enterprise environments. Combining rapid local analysis (Wolf Defender Small v2), flexible model-backed judging rules, and automated output anonymization (PII Filter) enables you to build AI agents that are not only intelligent, but above all <strong>secure</strong>.</p>
 
   <p>Ready to test Guardrails in your own application? Set up your first filter under the <strong>Guardrails</strong> tab today!</p>
 
@@ -451,7 +451,7 @@ article h2 + p,article h3 + p{margin-top:0}
     <h3>Frequently asked questions</h3>
     <details>
       <summary>How do you protect an LLM from prompt injection?</summary>
-      <p>Check every input before the model sees it and every response before the user sees it. In TakeAny.AI, an inbound guardrail combines dictionary and regex matching with the Llama Prompt Guard 2 micro-model running locally in about 35 ms, plus optional LLM-backed judging rules; content fetched by the agent is scanned the same way. An outbound PII filter then masks personal data in the response.</p>
+      <p>Check every input before the model sees it and every response before the user sees it. In TakeAny.AI, an inbound guardrail combines dictionary and regex matching with the Wolf Defender Small v2 prompt-injection classifier running locally on CPU, plus optional LLM-backed judging rules; content fetched by the agent is scanned the same way. An outbound PII filter then masks personal data in the response.</p>
     </details>
     <details>
       <summary>What is prompt injection?</summary>
@@ -459,7 +459,7 @@ article h2 + p,article h3 + p{margin-top:0}
     </details>
     <details>
       <summary>What is an Inbound Guardrail?</summary>
-      <p>It evaluates user prompts and integration input before they reach the core AI Agent, combining dictionary and regex matching, a local Llama Prompt Guard 2 micro-model running on CPU in about 35 ms, and optional LLM-backed judging rules for custom security policies.</p>
+      <p>It evaluates user prompts and integration input before they reach the core AI Agent, combining dictionary and regex matching, the Wolf Defender Small v2 prompt-injection classifier running locally on CPU, and optional LLM-backed judging rules for custom security policies.</p>
     </details>
     <details>
       <summary>What does the Outbound PII Filter do?</summary>
