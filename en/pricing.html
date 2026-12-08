@@ -279,6 +279,23 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   .ws-specs > div + div{border-top:1px solid var(--line)}
 }
 </style>
+<style>/* pricing: short lede + read more, plan tiles as a swipe row on phones */
+.pr-more{margin-top:14px}
+.pr-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--lit);text-decoration-thickness:2px;text-underline-offset:5px}
+.pr-more summary::-webkit-details-marker{display:none}
+.pr-more[open] summary{display:none}
+.page-head .pr-more .lede{margin-top:0}
+@media (max-width:720px){
+  #dc-root .page-head[data-screen-label="01 Pricing head"]{padding-bottom:20px!important}
+  #dc-root .page-head .pr-lede{margin-top:14px!important;font-size:17px!important}
+  #dc-root .page-head .pr-more .lede{font-size:16px!important}
+  #dc-root #plans{padding-top:8px!important}
+  #dc-root #plans .pr-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--m-gutter,24px));padding:4px var(--m-gutter,24px) 12px;scroll-padding-left:var(--m-gutter,24px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #dc-root #plans .pr-grid::-webkit-scrollbar{display:none}
+  #dc-root #plans .pr-grid > *{flex:0 0 84%;scroll-snap-align:start;min-height:0!important}
+  #dc-root #plans .pr-grid span[style*="background:var(--lit)"]{white-space:nowrap}
+}
+</style>
 </helmet>
 
 <div class="nav-wrap ta-nav" data-screen-label="Nav">
@@ -317,7 +334,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <span class="eyebrow"><span class="dot"></span>Pricing</span>
     <h1 style="max-width:26ch">You pick the cheapest model, <strong>we add no markup</strong></h1>
-    <p class="lede" style="max-width:74ch">While other platforms make you pay for expensive subscriptions, token markups or complex agent loops, our platform gives you full freedom. It lets you use the most economical open and local models, guarantees strict compliance with GDPR and the EU AI Act, and gives you instant, complete visibility into the cost and performance of your AI solutions.</p>
+    <p class="lede pr-lede" style="max-width:74ch">No token markup and no surcharge for agent steps or loops.</p>
+    <details class="pr-more"><summary>Read more <span aria-hidden="true">↓</span></summary><p class="lede" style="max-width:74ch">While other platforms make you pay for expensive subscriptions, token markups or complex agent loops, our platform gives you full freedom. You use open and local models or your own API keys. The platform supports your GDPR and EU AI Act obligations with personal-data filtering, access control and an audit trail, and gives you full visibility into the cost and performance of your AI solutions.</p></details>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px">
       <div style="display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper)">
         <button type="button" onClick="{{ setMonthly }}" style="{{ monthlyBtnStyle }}">Monthly</button>
