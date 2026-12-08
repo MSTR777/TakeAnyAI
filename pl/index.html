@@ -667,28 +667,103 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
 }
 </style>
 
+
+<style>/* use-cases card styles, shared with homepage benefits */
+/* Wariant C (test): zakładki grup + karty przesuwane w bok na telefonie */
+.ucc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 28px;padding:6px;border:1px solid #E7E2EE;border-radius:18px;background:#FAF8FC}
+.ucc-tabs::-webkit-scrollbar{display:none}
+.ucc-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border:0;border-radius:13px;background:transparent;font:inherit;font-size:16.5px;color:#6B6B6B;cursor:pointer;transition:background .12s ease,color .12s ease}
+.ucc-tab:hover{color:#0A0A0A}
+.ucc-tab[aria-selected="true"]{background:#fff;color:#0A0A0A;box-shadow:inset 0 0 0 1px #E7E2EE}
+.ucc-tab:focus-visible{outline:2px solid #0A0A0A;outline-offset:1px}
+.ucc-n{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;opacity:.7}
+.ucc-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ucc-all{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;padding:2px 2px 8px}
+.ucc-all::-webkit-scrollbar{display:none}
+.ucc-all .ucc-card{flex:0 0 calc((100% - 40px)/3.15);scroll-snap-align:start}
+.ucc-card{display:flex;flex-direction:column;border:1px solid #ECE7F2;border-radius:16px;background:#fff;overflow:hidden;transition:transform .16s ease,border-color .12s ease}
+.ucc-card:hover{transform:translateY(-2px);border-color:#8B3DFF}
+.ucc-vis{aspect-ratio:4/3;padding:20px 24px;background:#FAF8FC;border-bottom:1px solid #ECE7F2;display:flex;align-items:center;justify-content:center}
+.ucc-vis .ill{width:auto;height:100%;max-width:100%}
+.ucc-ic{width:96px;height:96px;border-radius:24px;background:#EEE6F8;display:grid;place-items:center;flex:none}
+.ucc-ic svg{width:48px;height:48px;fill:none;stroke:#3B1747;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.ucc-ic svg .a{stroke:#8B3DFF}
+.ucc-vis-img{padding:16px}
+.ucc-vis-img img{display:block;width:100%;height:100%;object-fit:contain}
+.ucc-vis-vb{padding:18px}
+.vbm{width:100%;max-width:340px;background:#fff;border:1px solid #ECE7F2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 24px 48px -36px rgba(59,23,71,.45)}
+.vbm-top{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
+.vbm-top span:nth-child(2){flex:1}.vbm-t{color:#0A0A0A}
+.vbm-live{width:7px;height:7px;border-radius:50%;background:#8B3DFF;box-shadow:0 0 0 4px rgba(139,61,255,.18)}
+.vbm-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:34px}
+.vbm-wave i{display:block;width:4px;height:calc(var(--h) * 1%);border-radius:2px;background:#DCCCF0}
+.vbm-wave i:nth-child(4n+2){background:#8B3DFF}
+.vbm-b{margin:0;max-width:88%;padding:7px 11px;border-radius:12px;font-size:13px;line-height:1.4}
+.vbm-in{align-self:flex-start;background:#FAF8FC;border:1px solid #ECE7F2;color:#1F1F1F;border-bottom-left-radius:4px}
+.vbm-out{align-self:flex-end;background:#EEE6F8;color:#3B1747;border-bottom-right-radius:4px}
+.ucc-bd{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.ucc-tag{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7426E8}
+.ucc-t{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.ucc-t a{color:#0A0A0A;text-decoration:none}
+.ucc-bd p{margin:0;font-size:15.5px;line-height:1.55;color:#6B6B6B;text-wrap:pretty}
+.ucc-more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border:1px solid #0A0A0A;border-radius:999px;background:#fff;color:#0A0A0A;font-size:15px;font-weight:500;text-decoration:none;transition:background .12s ease,color .12s ease}
+.ucc-more:hover{background:#0A0A0A;color:#fff}
+.ucc-more:focus-visible{outline:2px solid #0A0A0A;outline-offset:1px}
+.ucc-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.ucc-arrow{width:48px;height:48px;border-radius:50%;border:1px solid #E7E2EE;background:#fff;color:#0A0A0A;font:inherit;font-size:20px;line-height:1;cursor:pointer;transition:border-color .12s ease,background .12s ease}
+.ucc-arrow:hover{border-color:#0A0A0A}
+.ucc-arrow:active{background:#F2EEF7}
+.ucc-arrow:focus-visible{outline:2px solid #0A0A0A;outline-offset:1px}
+.ucc-foot{margin-top:28px}
+.ucc-lede{max-width:68ch;margin:32px 0 0}
+.ucc-all{overscroll-behavior-x:none}
+.ucc-arrow:disabled{opacity:.35;cursor:default}
+.ucc-arrow:disabled:hover{border-color:#E7E2EE}
+.ucc-card{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+@media (max-width:760px){
+.ucc-card.is-cur{border-color:#8B3DFF;box-shadow:0 0 0 1px #8B3DFF,0 28px 56px -36px rgba(59,23,71,.45)}
+}
+@media (max-width:1000px){.ucc-t{font-size:23px}}
+@media (max-width:760px){
+.ucc-tabs{display:flex;overflow-x:auto}
+.ucc-tab{flex:none;min-height:48px}
+.ucc-t{font-size:22px}
+
+.ucc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:2px 24px 8px;scroll-padding:0 24px;scrollbar-width:none}
+.ucc-track::-webkit-scrollbar{display:none}
+.ucc-card{flex:0 0 86%;scroll-snap-align:start}
+.ucc-all .ucc-card{flex-basis:86%}
+.ucc-card:hover{transform:none}
+.ucc-nav{display:flex}
+}
+@media (prefers-reduced-motion:reduce){.ucc-card,.ucc-tab{transition:none}}
+</style>
+<script>
+/* Use cases carousel: highlight the current card on phones, disable arrows at the ends */
+(function(){
+  function upd(t){
+    var cards=t.querySelectorAll('.ucc-card'); if(!cards.length) return;
+    var x=t.getBoundingClientRect().left+(parseFloat(getComputedStyle(t).paddingLeft)||0), best=null, bd=1e9;
+    for(var i=0;i<cards.length;i++){var d=Math.abs(cards[i].getBoundingClientRect().left-x); if(d<bd){bd=d;best=cards[i];}}
+    for(var k=0;k<cards.length;k++) cards[k].classList.toggle('is-cur', cards[k]===best);
+    var nav=t.parentNode&&t.parentNode.querySelector('.ucc-nav'); if(!nav) return;
+    var b=nav.querySelectorAll('.ucc-arrow'), max=t.scrollWidth-t.clientWidth;
+    if(b[0]) b[0].disabled=t.scrollLeft<4;
+    if(b[1]) b[1].disabled=t.scrollLeft>max-4;
+  }
+  function all(){document.querySelectorAll('#benefits .ucc-track').forEach(upd);}
+  document.addEventListener('scroll',function(e){var t=e.target; if(t&&t.classList&&t.classList.contains('ucc-track')) upd(t);},true);
+  window.addEventListener('resize',all,{passive:true});
+  window.addEventListener('load',all);
+  var n=0,iv=setInterval(function(){all(); if(++n>20) clearInterval(iv);},300);
+})();
+</script>
 <style>
-/* Benefits: 9 analyst requirements carousel */
+/* Benefits: 9 analyst requirements, same card as /pl/zastosowania */
 .gx-lede{max-width:72ch;margin:-8px 0 32px}
-.gx-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;padding:2px 2px 8px;overscroll-behavior-x:none}
-.gx-track::-webkit-scrollbar{display:none}
-.gx-card{flex:0 0 calc((100% - 40px)/3.15);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:28px 26px 26px;border:1px solid #ECE7F2;border-radius:16px;background:#fff;transition:transform .16s ease,border-color .16s ease}
-.gx-card:hover{transform:translateY(-2px);border-color:#8B3DFF}
-.gx-ic{width:64px;height:64px;border-radius:18px;background:#EEE6F8;display:grid;place-items:center;margin-bottom:8px}
-.gx-ic svg{width:32px;height:32px;fill:none;stroke:#3B1747;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.gx-ic svg .a{stroke:#8B3DFF}
-.gx-t{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
-.gx-v{margin:0;font-size:17px;line-height:1.45;color:#0A0A0A;text-wrap:pretty}
-.gx-f{margin:auto 0 0;padding-top:14px;border-top:1px solid #F0ECF5;font-size:13.5px;line-height:1.55;color:#8A8A8A;text-wrap:pretty}
-.gx-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
-.gx-arrow{width:48px;height:48px;border-radius:50%;border:1px solid #E7E2EE;background:#fff;color:#0A0A0A;font:inherit;font-size:20px;line-height:1;cursor:pointer;transition:border-color .12s ease,background .12s ease}
-.gx-arrow:hover{border-color:#0A0A0A}
-.gx-arrow:active{background:#F2EEF7}
-.gx-arrow:focus-visible{outline:2px solid #0A0A0A;outline-offset:1px}
+#benefits .ucc-bd p.gx-f{margin-top:auto;padding-top:14px;border-top:1px solid #F0ECF5;font-size:13.5px;line-height:1.55;color:#9A9A9A}
 #benefits .bn-note{margin-top:20px}
-@media (max-width:1000px){.gx-card{flex-basis:calc((100% - 20px)/2.1)}}
-@media (max-width:760px){.gx-track{gap:14px;margin:0 -24px;padding:2px 24px 8px;scroll-padding:0 24px}.gx-card{flex-basis:86%;padding:24px 22px 22px}.gx-card:hover{transform:none}.gx-t{font-size:21px}.gx-lede{margin:-4px 0 24px}}
-@media (prefers-reduced-motion:reduce){.gx-card{transition:none}}
+@media (max-width:760px){.gx-lede{margin:-4px 0 24px}}
 </style>
 
 </helmet>
@@ -977,9 +1052,9 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <h2>Jak spełniamy <strong>wymagania analityków</strong></h2>
     </header>
     <p class="lede gx-lede">Globalni analitycy rynku definiują wymagania wobec platform do zarządzania agentami AI (AMP, Agent Management Platform). TakeAny.AI odpowiada na te wyśrubowane wymagania, z naciskiem na suwerenność, elastyczność i sprawność.</p>
-    <div class="gx">
-      <div class="gx-track" role="region" aria-label="Wymagania analityków"><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path class="a" d="M13 16.5h7M16.5 13v7"/></svg></div><h3 class="gx-t">Zunifikowany rejestr</h3><p class="gx-v">Wiesz, które agenty działają, kto z nich korzysta i ile to kosztuje.</p><p class="gx-f">Konsola z widokiem wszystkich agentów · przydział agentów do osób · rejestr tokenów · ślad audytowy</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l1.5-4h13L20 8"/><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path class="a" d="M9.5 13.5l2 2 3.5-3.5"/></svg></div><h3 class="gx-t">Katalog agentów</h3><p class="gx-v">Ludzie dostają tylko agenty, które zatwierdziłeś.</p><p class="gx-f">Przydział agentów do użytkowników · nieprzypisane agenty są niewidoczne · nowe agenty dodaje tylko administrator</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/><path class="a" d="M3 20h18"/></svg></div><h3 class="gx-t">Koszty i ich śledzenie</h3><p class="gx-v">Koszt AI jest przewidywalny i przypisany do wykonanej pracy.</p><p class="gx-f">Rozliczenie za ukończone uruchomienie · 0% marży na tokenach · własne klucze API · rejestr tokenów</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/><path class="a" d="M8.5 11l1.8 1.8 3.2-3.3"/></svg></div><h3 class="gx-t">Ewaluacja agentów</h3><p class="gx-v">Sprawdzasz, czy agent działa tak, jak powinien, zanim trafi do ludzi.</p><p class="gx-f">Ewaluacja agentów · zapis każdej decyzji zabezpieczeń: werdykt, powód, ocena ryzyka · ślad audytowy</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path class="a" d="M9 12l2 2 4-4"/></svg></div><h3 class="gx-t">Zarządzanie guardrails</h3><p class="gx-v">Twoje zasady obowiązują w każdej rozmowie, nie tylko w prompcie.</p><p class="gx-f">Kontrola wejścia i wykrywanie prób obejścia reguł · filtr danych osobowych na wyjściu · kontrola treści z narzędzi · blokada, gdy kontrola nie może zdecydować · zasady osobno dla każdego kanału</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path class="a" d="M12 14v2.5"/></svg></div><h3 class="gx-t">Weryfikacja zabezpieczeń</h3><p class="gx-v">Odpowiedź dla działu bezpieczeństwa jest w jednym miejscu.</p><p class="gx-f">Role wbudowane i własne · uprawnienia per agent i per baza wiedzy · audyt zmian dostępu · klucze w magazynie sekretów · instalacja na własnej infrastrukturze</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path class="a" d="M12 8v4l2.5 1.5"/></svg></div><h3 class="gx-t">Cykl życia agenta</h3><p class="gx-v">Od pierwszej wersji do wyłączenia agent jest pod kontrolą.</p><p class="gx-f">Jeden agent w wielu kanałach · zmiany tylko przez administratora · odcięcie sesji po zmianie dostępu · logi</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path class="a" d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg></div><h3 class="gx-t">Zarządzanie integracjami</h3><p class="gx-v">Agent sięga tylko po dane i modele, na które pozwolisz.</p><p class="gx-f">Dowolny model, lokalny lub przez API z własnymi kluczami · serwery MCP, SSH, IMAP, PostgreSQL · klucze niewidoczne dla agenta · dostęp do baz wiedzy do odczytu lub zapisu</p></article><article class="gx-card"><div class="gx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7"/><path class="a" d="M8.5 15.5l2 2 4-4"/></svg></div><h3 class="gx-t">Nadzór nad zgodnością</h3><p class="gx-v">Na audyt przychodzisz z zapisem zdarzeń, nie z deklaracją.</p><p class="gx-f">Instalacja na własnej infrastrukturze · praca bez dostępu do sieci z modelami lokalnymi · kontrola dostępu z audytem · ślad audytowy</p></article></div>
-      <div class="gx-nav"><button type="button" class="gx-arrow" aria-label="Poprzednie wymaganie" onClick="{{ gxPrev }}">←</button><button type="button" class="gx-arrow" aria-label="Następne wymaganie" onClick="{{ gxNext }}">→</button></div>
+    <div class="ucc">
+      <div class="ucc-track ucc-all" role="region" aria-label="Wymagania analityków"><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path class="a" d="M13 16.5h7M16.5 13v7"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Zunifikowany rejestr</h3><p>Wiesz, które agenty działają, kto z nich korzysta i ile to kosztuje.</p><p class="gx-f">Konsola z widokiem wszystkich agentów · przydział agentów do osób · rejestr tokenów · ślad audytowy</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l1.5-4h13L20 8"/><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path class="a" d="M9.5 13.5l2 2 3.5-3.5"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Katalog agentów</h3><p>Ludzie dostają tylko agenty, które zatwierdziłeś.</p><p class="gx-f">Przydział agentów do użytkowników · nieprzypisane agenty są niewidoczne · nowe agenty dodaje tylko administrator</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/><path class="a" d="M3 20h18"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Koszty i ich śledzenie</h3><p>Koszt AI jest przewidywalny i przypisany do wykonanej pracy.</p><p class="gx-f">Rozliczenie za ukończone uruchomienie · 0% marży na tokenach · własne klucze API · rejestr tokenów</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/><path class="a" d="M8.5 11l1.8 1.8 3.2-3.3"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Ewaluacja agentów</h3><p>Sprawdzasz, czy agent działa tak, jak powinien, zanim trafi do ludzi.</p><p class="gx-f">Ewaluacja agentów · zapis każdej decyzji zabezpieczeń: werdykt, powód, ocena ryzyka · ślad audytowy</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path class="a" d="M9 12l2 2 4-4"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Zarządzanie guardrails</h3><p>Twoje zasady obowiązują w każdej rozmowie, nie tylko w prompcie.</p><p class="gx-f">Kontrola wejścia i wykrywanie prób obejścia reguł · filtr danych osobowych na wyjściu · kontrola treści z narzędzi · blokada, gdy kontrola nie może zdecydować · zasady osobno dla każdego kanału</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path class="a" d="M12 14v2.5"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Weryfikacja zabezpieczeń</h3><p>Odpowiedź dla działu bezpieczeństwa jest w jednym miejscu.</p><p class="gx-f">Role wbudowane i własne · uprawnienia per agent i per baza wiedzy · audyt zmian dostępu · klucze w magazynie sekretów · instalacja na własnej infrastrukturze</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path class="a" d="M12 8v4l2.5 1.5"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Cykl życia agenta</h3><p>Od pierwszej wersji do wyłączenia agent jest pod kontrolą.</p><p class="gx-f">Jeden agent w wielu kanałach · zmiany tylko przez administratora · odcięcie sesji po zmianie dostępu · logi</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path class="a" d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Zarządzanie integracjami</h3><p>Agent sięga tylko po dane i modele, na które pozwolisz.</p><p class="gx-f">Dowolny model, lokalny lub przez API z własnymi kluczami · serwery MCP, SSH, IMAP, PostgreSQL · klucze niewidoczne dla agenta · dostęp do baz wiedzy do odczytu lub zapisu</p></div></article><article class="ucc-card"><div class="ucc-vis ucc-vis-ic"><div class="ucc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7"/><path class="a" d="M8.5 15.5l2 2 4-4"/></svg></div></div><div class="ucc-bd"><h3 class="ucc-t">Nadzór nad zgodnością</h3><p>Na audyt przychodzisz z zapisem zdarzeń, nie z deklaracją.</p><p class="gx-f">Instalacja na własnej infrastrukturze · praca bez dostępu do sieci z modelami lokalnymi · kontrola dostępu z audytem · ślad audytowy</p></div></article></div>
+      <div class="ucc-nav"><button type="button" class="ucc-arrow" aria-label="Poprzednie wymaganie" onClick="{{ gxPrev }}">←</button><button type="button" class="ucc-arrow" aria-label="Następne wymaganie" onClick="{{ gxNext }}">→</button></div>
     </div>
     <p class="bn-note">Zestawienie przygotowało TakeAny.AI. <a href="/pl/czym-sie-rozniemy#dlaczego">Dlaczego TakeAny.AI →</a></p>
   </div>
@@ -1392,7 +1467,7 @@ class Component extends DCLogic {
         [0,1,2,3].forEach(k => { o['pnIs'+k] = pn === k; o['pnAria'+k] = pn === k ? 'true' : 'false'; o['pnPick'+k] = () => this.setState({ pn: k }); });
         [0,1,2].forEach(k => { o['pfIs'+k] = pf === k; o['pfAria'+k] = pf === k ? 'true' : 'false'; o['pfPick'+k] = () => this.setState({ pf: k });
           o['bnIs'+k] = bn === k; o['bnAria'+k] = bn === k ? 'true' : 'false'; o['bnPick'+k] = () => this.setState({ bn: k }); });
-        const gx = d => { const t = document.querySelector('#benefits .gx-track'); const c = t && t.querySelector('.gx-card'); if (!c) return; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollBy({ left: d * (c.getBoundingClientRect().width + (window.matchMedia('(max-width:760px)').matches ? 14 : 20)), behavior: reduce ? 'auto' : 'smooth' }); };
+        const gx = d => { const t = document.querySelector('#benefits .ucc-track'); const c = t && t.querySelector('.ucc-card'); if (!c) return; const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollBy({ left: d * (c.getBoundingClientRect().width + (window.matchMedia('(max-width:760px)').matches ? 14 : 20)), behavior: reduce ? 'auto' : 'smooth' }); };
         o.gxPrev = () => gx(-1); o.gxNext = () => gx(1);
         return o; })(),
       sovIs0: mb || sov === 0, sovIs1: mb || sov === 1, sovIs2: mb || sov === 2, sovIs3: mb || sov === 3,
