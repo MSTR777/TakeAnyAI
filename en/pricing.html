@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/pricing">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/cennik">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/pricing">
+<style id="seo-pricing-faq-css">
+#faq .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq details{border-bottom:1px solid var(--line)}
+#faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq .pl{flex:none;width:22px;height:22px;position:relative}
+#faq .pl::before,#faq .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq .pl::after{transform:rotate(90deg)}
+#faq details[open] .pl::after{transform:rotate(0)}
+#faq details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -74,6 +86,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta property="og:url" content="https://takeany.ai/en/pricing">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TakeAny.AI — a platform to build, run and govern AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TakeAny.AI Pricing — Per-Execution Billing, 0% Token Markup">
+<meta name="twitter:description" content="Billed per completed workflow run, not per step. 0% token markup — bring your own API keys or run local models. All security and governance features on every tier.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,56 +104,141 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who on the technical side uses TakeAny.AI, and what do they get?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Developers, data and DevOps engineers, and Tech Ops teams. They value: a very light virtual machine and a single binary; a fully configurable platform with advanced capabilities; developer-written logic instead of closed templates; strict local data-processing requirements kept intact." }
+          "name": "What exactly do I receive when I buy a plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The software distribution bundle and an initial digital access token file, takeany.license. It is stored in your host machine’s local configuration directory at /home/ai/.config/takeany/secrets/takeany.license. There is no separate online activation flow to clear — the install reads the key from disk."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is TakeAny.AI usable for non-technical users?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Project managers, business operations, business teams, marketing and sales. They value: low-code to no-code work with core visual modules; simple connectors instead of running custom code; data-sovereignty requirements met — self-hosted, on-premise, air-gapped; deployment without queuing for the engineering team." }
+          "name": "Does TakeAny.AI need internet access to validate its license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — one outbound HTTPS connection to the dedicated licensing server lic.agentharness.download. It is the only required external connection, and no working data, prompts or documents pass over it. Fully air-gapped deployments are handled through a separate offline licensing procedure; talk to us before signing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the license renew automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The system validates and renews the local technical token in the background, retrying up to twice daily prior to expiration. No administrative intervention is needed and there is no service disruption. Commercial billing terms are separated from the technical token, so billing and host access never block one another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does an active license give me beyond running the platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Authorized access to the official distribution endpoints: software updates, platform dependencies, runtime binaries and microVM host components."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I check license status and force a renewal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Mission Control, under Settings › License. It shows your license ID, current token validity dates, issuer information and connection status. The “Renew token now” button triggers an immediate manual token refresh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the licensing server is unreachable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The technical token carries its own validity window and is renewed ahead of expiry, twice daily. A short network or server outage does not stop your instance — the system retries in the background. Connection status is visible live in Settings › License."
+          }
         },
         {
           "@type": "Question",
           "name": "How does TakeAny.AI count executions?",
-          "acceptedAnswer": { "@type": "Answer", "text": "An execution is one complete trigger-to-finish workflow run. Unlike platforms that charge for every individual module step, LLM call or sub-loop, TakeAny.AI does not penalize dynamic AI reasoning loops. An agent that takes 1 step or 50 dynamic reasoning iterations during a run counts as 1 single execution." }
-        },
-        {
-          "@type": "Question",
-          "name": "What is On-Premise (On-Prem)?",
-          "acceptedAnswer": { "@type": "Answer", "text": "On-premise means software runs on hardware physically located inside your company's data center or private server room, rather than on a vendor's public cloud. It stays connected to your internal network and usually the public internet, so it can still send outbound HTTPS requests, call third-party APIs, send telemetry to software vendors, or download updates." }
-        },
-        {
-          "@type": "Question",
-          "name": "What is Air-Gapped?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Air-gapped refers to a system with a physical or strict logical separation from any unsecured network, most notably the public internet. There is zero internet access, and everything the software needs must be pre-loaded onto the local environment, so 0 bytes leave the network." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An execution is one complete trigger-to-finish workflow run. Unlike platforms that charge for every individual module step, LLM call or sub-loop, TakeAny.AI does not penalise dynamic AI reasoning loops. An agent that takes 1 step or 50 dynamic reasoning iterations during a run counts as 1 single execution."
+          }
         },
         {
           "@type": "Question",
           "name": "Are there any markup fees on LLM tokens?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. TakeAny.AI charges 0% token markup. You supply your own LLM API keys (OpenAI, Anthropic, Google) or connect to self-hosted open-weights models such as Ollama and vLLM directly. You pay the raw provider cost with zero platform surcharge." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TakeAny.AI charges 0% token markup. You supply your own LLM API keys (OpenAI, Anthropic, Google) or connect to self-hosted open-weights models such as Ollama and vLLM directly. You pay the raw provider cost with zero platform surcharge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is On-Premise (On-Prem)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On-premise means software runs on hardware physically located inside your companyu2019s data center or private server room, rather than on a vendoru2019s public cloud. It is connected to your internal network and usually the public internet, so it can still send outbound HTTPS requests, call third-party APIs, send telemetry to software vendors, or download updates. Example: running an AI workflow orchestrator on your local server, but having it send customer prompts over the internet to a third-party LLM API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Air-Gapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Air-gapped refers to a system with a physical or strict logical separation from any unsecured network, most notably the public internet. There is zero internet access: no inbound connections, no outbound requests, no DNS lookups, no external dependencies. 0 bytes leave the network, everything the software needs must be pre-loaded onto the local environment. Example: running TakeAny.AI against a local LLM such as Ollama or vLLM on local GPUs, with a local SQLite database and no external API calls physically possible."
+          }
         },
         {
           "@type": "Question",
           "name": "How does B2B billing and invoicing work?",
-          "acceptedAnswer": { "@type": "Answer", "text": "All subscriptions and packages are invoiced in EUR at net prices, excluding VAT. VAT is applied according to your jurisdiction and reverse-charge status. We support standard corporate procurement procedures." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All subscriptions and packages are invoiced in EUR at net prices, excluding VAT. VAT is applied according to your jurisdiction and reverse-charge status. We support standard corporate procurement procedures."
+          }
         },
         {
           "@type": "Question",
           "name": "What is the discount for annual billing?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Annual billing saves 20% against the monthly rate: 103 EUR per month for Starter, invoiced once for the twelve-month term. Growth and Enterprise terms are set in the quote." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Annual billing saves 20% against the monthly rate: u20ac103 / month for Starter, invoiced once for the twelve-month term. Growth and Enterprise terms are set in the quote."
+          }
         },
         {
           "@type": "Question",
-          "name": "How does the monthly support package work in practice?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Monthly Support and Optimization gives your engineering team direct, asynchronous or scheduled live video consultation with TakeAny.AI core engineers. Time is used flexibly for architectural reviews, custom tool debugging, log analysis or firewall tuning, and is scoped and quoted against your workflows." }
+          "name": "Who on the technical side uses TakeAny.AI, and what do they get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Developers, data and DevOps engineers, and Tech Ops teams. They value: a very light virtual machine and a single binary; a fully configurable platform with advanced capabilities; developer-written logic instead of closed templates; strict local data-processing requirements kept intact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is TakeAny.AI usable for non-technical users?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Project managers, business operations, business teams, marketing and sales. They value: low-code to no-code work with core visual modules; simple connectors instead of running custom code; data-sovereignty requirements met — self-hosted, on-premise, air-gapped; deployment without queuing for the engineering team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the support package work in practice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly Support & Optimization gives your engineering team direct, asynchronous or scheduled live video consultation with TakeAny.AI core engineers. Time is used flexibly for architectural reviews, custom tool debugging, log analysis or firewall tuning, and is scoped and quoted against your workflows."
+          }
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://takeany.ai/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://takeany.ai/en/pricing" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pricing",
+          "item": "https://takeany.ai/en/pricing"
+        }
       ]
     }
   ]
@@ -664,22 +769,23 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num">Procurement FAQ</span>
       <h2>The questions <strong>procurement asks</strong></h2>
     </header>
-    <div style="display:flex;flex-direction:column;border-top:1px solid var(--line);max-width:920px">
-      <sc-for list="{{ faqItems }}" as="item" hint-placeholder-count="9">
-        <div style="border-bottom:1px solid var(--line)">
-          <button type="button" onClick="{{ item.toggle }}" aria-expanded="{{ item.open }}" style="display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:22px 4px;background:none;border:0;cursor:pointer;text-align:left">
-            <h3 style="margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)">{{ item.q }}</h3>
-            <span style="flex:none;width:22px;height:22px;display:flex;align-items:center;justify-content:center;position:relative">
-              <span style="position:absolute;width:12px;height:1.5px;background:var(--ink)"></span>
-              <span style="position:absolute;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease;transform:{{ item.plusRot }}"></span>
-            </span>
-          </button>
-          <sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)">{{ item.a }}</p>
-          </sc-if>
-        </div>
-      </sc-for>
-    </div>
+    <div class="faq-list" data-seo-static-faq="">
+<details><summary><h3>What exactly do I receive when I buy a plan?</h3><span class="pl" aria-hidden="true"></span></summary><p>The software distribution bundle and an initial digital access token file, takeany.license. It is stored in your host machine’s local configuration directory at /home/ai/.config/takeany/secrets/takeany.license. There is no separate online activation flow to clear — the install reads the key from disk.</p></details>
+<details><summary><h3>Does TakeAny.AI need internet access to validate its license?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes — one outbound HTTPS connection to the dedicated licensing server lic.agentharness.download. It is the only required external connection, and no working data, prompts or documents pass over it. Fully air-gapped deployments are handled through a separate offline licensing procedure; talk to us before signing.</p></details>
+<details><summary><h3>Does the license renew automatically?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. The system validates and renews the local technical token in the background, retrying up to twice daily prior to expiration. No administrative intervention is needed and there is no service disruption. Commercial billing terms are separated from the technical token, so billing and host access never block one another.</p></details>
+<details><summary><h3>What does an active license give me beyond running the platform?</h3><span class="pl" aria-hidden="true"></span></summary><p>Authorized access to the official distribution endpoints: software updates, platform dependencies, runtime binaries and microVM host components.</p></details>
+<details><summary><h3>Where do I check license status and force a renewal?</h3><span class="pl" aria-hidden="true"></span></summary><p>In Mission Control, under Settings › License. It shows your license ID, current token validity dates, issuer information and connection status. The “Renew token now” button triggers an immediate manual token refresh.</p></details>
+<details><summary><h3>What happens if the licensing server is unreachable?</h3><span class="pl" aria-hidden="true"></span></summary><p>The technical token carries its own validity window and is renewed ahead of expiry, twice daily. A short network or server outage does not stop your instance — the system retries in the background. Connection status is visible live in Settings › License.</p></details>
+<details><summary><h3>How does TakeAny.AI count executions?</h3><span class="pl" aria-hidden="true"></span></summary><p>An execution is one complete trigger-to-finish workflow run. Unlike platforms that charge for every individual module step, LLM call or sub-loop, TakeAny.AI does not penalise dynamic AI reasoning loops. An agent that takes 1 step or 50 dynamic reasoning iterations during a run counts as 1 single execution.</p></details>
+<details><summary><h3>Are there any markup fees on LLM tokens?</h3><span class="pl" aria-hidden="true"></span></summary><p>No. TakeAny.AI charges 0% token markup. You supply your own LLM API keys (OpenAI, Anthropic, Google) or connect to self-hosted open-weights models such as Ollama and vLLM directly. You pay the raw provider cost with zero platform surcharge.</p></details>
+<details><summary><h3>What is On-Premise (On-Prem)?</h3><span class="pl" aria-hidden="true"></span></summary><p>On-premise means software runs on hardware physically located inside your companyu2019s data center or private server room, rather than on a vendoru2019s public cloud. It is connected to your internal network and usually the public internet, so it can still send outbound HTTPS requests, call third-party APIs, send telemetry to software vendors, or download updates. Example: running an AI workflow orchestrator on your local server, but having it send customer prompts over the internet to a third-party LLM API.</p></details>
+<details><summary><h3>What is Air-Gapped?</h3><span class="pl" aria-hidden="true"></span></summary><p>Air-gapped refers to a system with a physical or strict logical separation from any unsecured network, most notably the public internet. There is zero internet access: no inbound connections, no outbound requests, no DNS lookups, no external dependencies. 0 bytes leave the network, everything the software needs must be pre-loaded onto the local environment. Example: running TakeAny.AI against a local LLM such as Ollama or vLLM on local GPUs, with a local SQLite database and no external API calls physically possible.</p></details>
+<details><summary><h3>How does B2B billing and invoicing work?</h3><span class="pl" aria-hidden="true"></span></summary><p>All subscriptions and packages are invoiced in EUR at net prices, excluding VAT. VAT is applied according to your jurisdiction and reverse-charge status. We support standard corporate procurement procedures.</p></details>
+<details><summary><h3>What is the discount for annual billing?</h3><span class="pl" aria-hidden="true"></span></summary><p>Annual billing saves 20% against the monthly rate: u20ac103 / month for Starter, invoiced once for the twelve-month term. Growth and Enterprise terms are set in the quote.</p></details>
+<details><summary><h3>Who on the technical side uses TakeAny.AI, and what do they get?</h3><span class="pl" aria-hidden="true"></span></summary><p>Developers, data and DevOps engineers, and Tech Ops teams. They value: a very light virtual machine and a single binary; a fully configurable platform with advanced capabilities; developer-written logic instead of closed templates; strict local data-processing requirements kept intact.</p></details>
+<details><summary><h3>Is TakeAny.AI usable for non-technical users?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. Project managers, business operations, business teams, marketing and sales. They value: low-code to no-code work with core visual modules; simple connectors instead of running custom code; data-sovereignty requirements met — self-hosted, on-premise, air-gapped; deployment without queuing for the engineering team.</p></details>
+<details><summary><h3>How does the support package work in practice?</h3><span class="pl" aria-hidden="true"></span></summary><p>Monthly Support &amp; Optimization gives your engineering team direct, asynchronous or scheduled live video consultation with TakeAny.AI core engineers. Time is used flexibly for architectural reviews, custom tool debugging, log analysis or firewall tuning, and is scoped and quoted against your workflows.</p></details>
+</div>
   </div>
 </section>
 
