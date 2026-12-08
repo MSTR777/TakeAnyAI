@@ -883,7 +883,7 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <button type="button" class="nav-toggle ta-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
     <div class="ta-mast-copy">
-      <h1 class="ta-h1" style="margin-top:0"><span>Ship the AI ideas</span> <span style="display:grid;font-weight:800">
+      <h1 class="ta-h1" style="margin-top:0"><span>Ship the <span style="display:inline-grid;vertical-align:bottom"><sc-for list="{{ rotAi }}" as="r" hint-placeholder-count="3"><span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ r.wd }};opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span></sc-for></span> ideas</span> <span style="display:grid;font-weight:800">
         <sc-for list="{{ rot }}" as="r" hint-placeholder-count="3">
           <span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span>
         </sc-for>
@@ -1569,6 +1569,10 @@ class Component extends DCLogic {
       rot: (this.rotWords || ['of your business', 'of your boss', 'of your HR team']).map((w, k, a) => {
         const cur = this.state.rot || 0, prev = (cur + a.length - 1) % a.length;
         return { w, hid: k === cur ? 'false' : 'true', o: k === cur ? 1 : 0, tf: k === cur ? 'translateY(0)' : k === prev ? 'translateY(-0.3em)' : 'translateY(0.3em)' };
+      }),
+      rotAi: ['AI', 'LLM', 'GenAI'].map((w, k, a) => {
+        const cur = (this.state.rot || 0) % a.length, prev = (cur + a.length - 1) % a.length;
+        return { w, hid: k === cur ? 'false' : 'true', wd: k === cur ? 'auto' : '0', o: k === cur ? 1 : 0, tf: k === cur ? 'translateY(0)' : k === prev ? 'translateY(-0.3em)' : 'translateY(0.3em)' };
       }),
       activeModel: ms.name,
       modelArcD: 'M-28.28,28.28 A40,40 0 ' + big + ' 1 ' + ex + ',' + ey,
