@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -161,6 +173,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Local GPU inference",
           "item": "https://takeany.ai/en/use-cases/local-gpu-inference"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest inferencja na własnych GPU w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To uruchamianie modeli open-weight (np. Llama, DeepSeek, Mistral) na Twoich kartach przez lokalne runtime’y, takie jak vLLM, Ollama czy TGI, i udostępnianie ich agentom, czatom i API całej firmy z jednej konsoli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jakie runtime’y modeli są obsługiwane?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lokalne runtime’y zgodne z API OpenAI, m.in. vLLM, Ollama, LocalAI i TGI. Model podłączasz jako dostawcę w TakeAny.AI i przypisujesz go wybranym agentom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy kilka zespołów może korzystać z tych samych GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Role i uprawnienia per agent decydują, kto korzysta z którego agenta i modelu, a koszt i tokeny widzisz osobno dla każdego agenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy lokalne modele działają bez internetu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Z modelami lokalnymi platforma może działać w pełni air-gap, a dane zostają w Twoim perymetrze. Wyjątkiem jest licencja: bez połączenia z serwerem licencji potrzebna jest osobna procedura licencji offline."
+          }
         }
       ]
     }
@@ -484,7 +535,7 @@ summary::-webkit-details-marker{display:none}.exp-sum::marker{content:""}
             </summary>
             <div style="display:flex;flex-direction:column;gap:14px;padding-top:22px">
               <div style="display:flex;flex-direction:column;gap:5px"><span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)">Wyzwanie</span><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Bez systemu uprawnień (RBAC) i izolacji zadań udostępnienie karty GPU jednemu zespołowi grozi zablokowaniem całej pamięci VRAM lub brakiem kontroli nad tym, jakie dane i prompty trafiają do modeli.</p></div>
-              <div style="display:flex;flex-direction:column;gap:5px"><span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Odpowiedź TakeAny.AI</span><p style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)">RBAC przydziela priorytety, limity i uprawnienia działom, projektom i użytkownikom, a każde wykonanie agenta działa w osobnej mikromaszynie Firecracker MicroVM.</p></div>
+              <div style="display:flex;flex-direction:column;gap:5px"><span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Odpowiedź TakeAny.AI</span><p style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)">RBAC przydziela priorytety, limity i uprawnienia działom, projektom i użytkownikom, a procesy pomocnicze (przeglądarka, renderowanie dokumentów, indeksowanie RAG) działają w izolowanych microVM Firecracker.</p></div>
             </div>
           </details>
         </div>
@@ -559,7 +610,7 @@ summary::-webkit-details-marker{display:none}.exp-sum::marker{content:""}
       <div style="background:#fff;padding:30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>01 · Bezpieczeństwo</span>
         <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Uprawnienia per dział, izolacja per wykonanie</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">RBAC dzieli moc GPU między działy i projekty. Kod agentów działa w mikromaszynach KVM/Firecracker, a zapory wejścia i wyjścia blokują wyciek danych.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">RBAC dzieli moc GPU między działy i projekty. Procesy pomocnicze działają w izolowanych microVM Firecracker, a zapory wejścia i wyjścia blokują wyciek danych.</p>
         <span style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">RBAC · Firecracker · I/O firewalls</span>
       </div>
       <div style="background:#fff;padding:30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0">
@@ -578,6 +629,17 @@ summary::-webkit-details-marker{display:none}.exp-sum::marker{content:""}
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest inferencja na własnych GPU w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To uruchamianie modeli open-weight (np. Llama, DeepSeek, Mistral) na Twoich kartach przez lokalne runtime’y, takie jak vLLM, Ollama czy TGI, i udostępnianie ich agentom, czatom i API całej firmy z jednej konsoli.</p></details>
+<details><summary><h3>Jakie runtime’y modeli są obsługiwane?</h3><span class="pl" aria-hidden="true"></span></summary><p>Lokalne runtime’y zgodne z API OpenAI, m.in. vLLM, Ollama, LocalAI i TGI. Model podłączasz jako dostawcę w TakeAny.AI i przypisujesz go wybranym agentom.</p></details>
+<details><summary><h3>Czy kilka zespołów może korzystać z tych samych GPU?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Role i uprawnienia per agent decydują, kto korzysta z którego agenta i modelu, a koszt i tokeny widzisz osobno dla każdego agenta.</p></details>
+<details><summary><h3>Czy lokalne modele działają bez internetu?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Z modelami lokalnymi platforma może działać w pełni air-gap, a dane zostają w Twoim perymetrze. Wyjątkiem jest licencja: bez połączenia z serwerem licencji potrzebna jest osobna procedura licencji offline.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="04 CTA">
   <div class="container cta-grid">
     <div><h2>Przekształć swoje serwery GPU <strong>w gotową platformę AI już dziś</strong></h2></div>

@@ -34,6 +34,18 @@
 .vb-cap{font-size:13px;color:#6B6B6B}
 @media (max-width:560px){.vb-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.vb-msg{max-width:94%}}
 </style>
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -168,14 +180,71 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "url": "https://takeany.ai/en/use-cases/voicebot",
       "name": "A voicebot that answers the phone from your content",
       "description": "A self-hosted voicebot: calls from the browser or your PBX over SIP, local end-of-turn detection, and speech-to-text and text-to-speech providers chosen per ingress.",
-      "isPartOf": { "@type": "CollectionPage", "url": "https://takeany.ai/en/use-cases" }
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://takeany.ai/en/use-cases"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://takeany.ai/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://takeany.ai/en/use-cases" },
-        { "@type": "ListItem", "position": 3, "name": "Voicebot", "item": "https://takeany.ai/en/use-cases/voicebot" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Use cases",
+          "item": "https://takeany.ai/en/use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Voicebot",
+          "item": "https://takeany.ai/en/use-cases/voicebot"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/voicebot#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the TakeAny.AI knowledge-base voicebot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A voice entry point (Voice Ingress) to an agent that already answers in chat. The voicebot takes calls over SIP or in the browser, turns speech into text, answers from your knowledge base and reads the answer aloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I connect the voicebot to my phone system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two ways: a SIP trunk, where your PBX routes calls to a TakeAny.AI address, or a registered line, where TakeAny.AI signs in to the PBX like a regular phone. You can test the agent first in a browser test call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can callers interrupt the voicebot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When the caller starts speaking, the agent stops and listens. Interruption sensitivity has four levels, and end of turn is detected by a local process on your server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do voice answers pass the personal-data filter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A voice answer is spoken from its first sentence, so it skips the outbound personal-data filter. Keep the voicebot’s knowledge base free of personal data; inbound guardrails work as in chat."
+          }
+        }
       ]
     }
   ]
@@ -725,6 +794,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Frequently asked <strong>questions</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>What is the TakeAny.AI knowledge-base voicebot?</h3><span class="pl" aria-hidden="true"></span></summary><p>A voice entry point (Voice Ingress) to an agent that already answers in chat. The voicebot takes calls over SIP or in the browser, turns speech into text, answers from your knowledge base and reads the answer aloud.</p></details>
+<details><summary><h3>How do I connect the voicebot to my phone system?</h3><span class="pl" aria-hidden="true"></span></summary><p>Two ways: a SIP trunk, where your PBX routes calls to a TakeAny.AI address, or a registered line, where TakeAny.AI signs in to the PBX like a regular phone. You can test the agent first in a browser test call.</p></details>
+<details><summary><h3>Can callers interrupt the voicebot?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. When the caller starts speaking, the agent stops and listens. Interruption sensitivity has four levels, and end of turn is detected by a local process on your server.</p></details>
+<details><summary><h3>Do voice answers pass the personal-data filter?</h3><span class="pl" aria-hidden="true"></span></summary><p>No. A voice answer is spoken from its first sentence, so it skips the outbound personal-data filter. Keep the voicebot’s knowledge base free of personal data; inbound guardrails work as in chat.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="07 Close">
   <div class="container cta-grid">
     <div><h2>A voicebot that answers the phone <strong>and knows your company</strong></h2></div>

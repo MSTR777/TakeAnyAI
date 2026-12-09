@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/build-ai-agents">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/build-ai-agents">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -111,6 +123,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Building AI agents",
           "item": "https://takeany.ai/en/use-cases/build-ai-agents"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/build-ai-agents#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does building AI agents with TakeAny.AI involve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Building and running AI agents on your own infrastructure: each agent gets a model, knowledge bases, datasets, Python scripts and integrations, while you control access, guardrails, costs and logs from one console."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I build an agent without code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Configuration Assistant prepares the agent, integrations and permissions from a chat description, step by step and with your approval. Custom logic goes into a Python script that the agent calls as a tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can use the agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administrators approve agents and assign them to users in the agent catalogue; people see only the agents assigned to them. Roles and per-agent grants are enforced on the server, and changes are recorded in the audit log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do agents run and how are they isolated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agents run host-side with your installation. Helper workloads run in isolated Firecracker microVMs: browser automation, document rendering and RAG indexing. Guardrails check every agent input and output."
+          }
         }
       ]
     }
@@ -373,7 +424,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <div class="uc-rel">
       <a href="/en/use-cases/self-hosted-rag-assistant" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>02 · RAG assistant</span>
-        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where your data never leaves the perimeter.</h3>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where, with local models, your data stays inside the perimeter.</h3>
       </a>
       <a href="/en/use-cases/model-freedom" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>06 · Model Selection</span>
@@ -391,6 +442,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Frequently asked <strong>questions</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>What does building AI agents with TakeAny.AI involve?</h3><span class="pl" aria-hidden="true"></span></summary><p>Building and running AI agents on your own infrastructure: each agent gets a model, knowledge bases, datasets, Python scripts and integrations, while you control access, guardrails, costs and logs from one console.</p></details>
+<details><summary><h3>Can I build an agent without code?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. The Configuration Assistant prepares the agent, integrations and permissions from a chat description, step by step and with your approval. Custom logic goes into a Python script that the agent calls as a tool.</p></details>
+<details><summary><h3>Who can use the agents?</h3><span class="pl" aria-hidden="true"></span></summary><p>Administrators approve agents and assign them to users in the agent catalogue; people see only the agents assigned to them. Roles and per-agent grants are enforced on the server, and changes are recorded in the audit log.</p></details>
+<details><summary><h3>Where do agents run and how are they isolated?</h3><span class="pl" aria-hidden="true"></span></summary><p>Agents run host-side with your installation. Helper workloads run in isolated Firecracker microVMs: browser automation, document rendering and RAG indexing. Guardrails check every agent input and output.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="05 Close">
   <div class="container cta-grid">
     <div><h2>Run it <strong>where you can defend it</strong></h2></div>

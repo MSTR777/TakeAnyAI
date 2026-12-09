@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/build-ai-agents">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/build-ai-agents">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -147,6 +159,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Agent Builder i orkiestracja",
           "item": "https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/wdrozenie-agentow-ai#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest wdrożenie agentów AI w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To budowa i uruchamianie agentów AI na Twojej infrastrukturze: agent dostaje model, bazy wiedzy, zestawy danych, skrypty Python i integracje, a Ty kontrolujesz dostęp, guardrails, koszty i logi z jednej konsoli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak zbudować agenta bez programowania?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Asystent konfiguracji przygotowuje agenta, integracje i uprawnienia z opisu w czacie, krok po kroku i z Twoją akceptacją. Własną logikę dopisujesz jako skrypt Python, który agent wywołuje jak narzędzie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kto ma dostęp do agentów?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Administrator zatwierdza agentów i przypisuje ich użytkownikom w katalogu agentów; każdy widzi tylko przypisanych sobie agentów. Role i uprawnienia per agent egzekwuje serwer, a zmiany trafiają do logu audytowego."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie działają agenci i jak są izolowani?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agenci działają na hoście z Twoją instalacją. W izolowanych microVM Firecracker działają procesy pomocnicze: automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG. Wejście i wyjście agenta sprawdzają guardrails."
+          }
         }
       ]
     }
@@ -490,7 +541,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Dual safety firewalls</span>
-        <h3 style="margin:0;font-size:23px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Działaj w 100% zgodnie z RODO: automatyczna blokada ataków i ochrona przed wyciekiem danych</h3>
+        <h3 style="margin:0;font-size:23px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Wspieraj obowiązki z RODO: automatyczna blokada ataków i ograniczenie ryzyka wycieku danych</h3>
         <details class="uc-more"><summary>Szczegóły</summary><ul class="uc-bul">
           <li><strong>Ochrona wejścia (Inbound Guard):</strong> Wykrywa i blokuje próby przejęcia kontroli nad agentem (Prompt Injection).</li>
           <li><strong>Ochrona wyjścia (Outbound PII Filter):</strong> Wyłapuje dane osobowe, numery PESEL czy tajemnice handlowe i blokuje je zanim opuszczą firmę do modeli zewnętrznych.</li>
@@ -524,6 +575,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest wdrożenie agentów AI w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To budowa i uruchamianie agentów AI na Twojej infrastrukturze: agent dostaje model, bazy wiedzy, zestawy danych, skrypty Python i integracje, a Ty kontrolujesz dostęp, guardrails, koszty i logi z jednej konsoli.</p></details>
+<details><summary><h3>Jak zbudować agenta bez programowania?</h3><span class="pl" aria-hidden="true"></span></summary><p>Asystent konfiguracji przygotowuje agenta, integracje i uprawnienia z opisu w czacie, krok po kroku i z Twoją akceptacją. Własną logikę dopisujesz jako skrypt Python, który agent wywołuje jak narzędzie.</p></details>
+<details><summary><h3>Kto ma dostęp do agentów?</h3><span class="pl" aria-hidden="true"></span></summary><p>Administrator zatwierdza agentów i przypisuje ich użytkownikom w katalogu agentów; każdy widzi tylko przypisanych sobie agentów. Role i uprawnienia per agent egzekwuje serwer, a zmiany trafiają do logu audytowego.</p></details>
+<details><summary><h3>Gdzie działają agenci i jak są izolowani?</h3><span class="pl" aria-hidden="true"></span></summary><p>Agenci działają na hoście z Twoją instalacją. W izolowanych microVM Firecracker działają procesy pomocnicze: automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG. Wejście i wyjście agenta sprawdzają guardrails.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="03 CTA">
   <div class="container" style="margin-bottom:26px">
     <p style="margin:0;max-width:70ch;font-size:17px;line-height:1.6;color:var(--muted);text-wrap:pretty">Przetestuj platformę TakeAny.AI w swoim środowisku on-premise lub air-gap. Uruchom pierwszego bezpiecznego agenta połączonego z bazami danych, ontologią i własnymi skryptami Python — bez opłat za kroki i bez prowizji na tokenach.</p>

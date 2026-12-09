@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/rfp-automation">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-przetargow-i-rfp">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/rfp-automation">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -111,6 +123,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "RFI and RFP process",
           "item": "https://takeany.ai/en/use-cases/rfp-automation"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/rfp-automation#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is RFP automation in TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A bid agent that reads tender documents (RFI, RFP, security questionnaires), builds a requirements list and drafts answers from your company knowledge base: past bids, certificates, CVs and references. Your team reviews and approves the draft before it goes out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the answers come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the knowledge bases you choose, with the source shown for each answer. When the knowledge base has no answer, the agent is set to say so instead of guessing, and guardrails check content on the way in and out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do tender documents stay inside the company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a local model, yes: documents, the knowledge base and answers stay inside your perimeter. Document rendering and RAG indexing run in isolated Firecracker microVMs. If you choose a cloud model, that traffic goes to its provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who approves a bid answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A person. The agent prepares a sourced draft, and access to the agent and knowledge bases is set with roles and per-agent grants. Every access change and every run is recorded in the audit logs."
+          }
         }
       ]
     }
@@ -373,7 +424,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <div class="uc-rel">
       <a href="/en/use-cases/self-hosted-rag-assistant" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>02 · RAG assistant</span>
-        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where your data never leaves the perimeter.</h3>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where, with local models, your data stays inside the perimeter.</h3>
       </a>
       <a href="/en/use-cases/ai-for-erp-crm" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>04 · Legacy ERP and CRM</span>
@@ -391,6 +442,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Frequently asked <strong>questions</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>What is RFP automation in TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>A bid agent that reads tender documents (RFI, RFP, security questionnaires), builds a requirements list and drafts answers from your company knowledge base: past bids, certificates, CVs and references. Your team reviews and approves the draft before it goes out.</p></details>
+<details><summary><h3>Where do the answers come from?</h3><span class="pl" aria-hidden="true"></span></summary><p>From the knowledge bases you choose, with the source shown for each answer. When the knowledge base has no answer, the agent is set to say so instead of guessing, and guardrails check content on the way in and out.</p></details>
+<details><summary><h3>Do tender documents stay inside the company?</h3><span class="pl" aria-hidden="true"></span></summary><p>With a local model, yes: documents, the knowledge base and answers stay inside your perimeter. Document rendering and RAG indexing run in isolated Firecracker microVMs. If you choose a cloud model, that traffic goes to its provider.</p></details>
+<details><summary><h3>Who approves a bid answer?</h3><span class="pl" aria-hidden="true"></span></summary><p>A person. The agent prepares a sourced draft, and access to the agent and knowledge bases is set with roles and per-agent grants. Every access change and every run is recorded in the audit logs.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="05 Close">
   <div class="container cta-grid">
     <div><h2>Run it <strong>where you can defend it</strong></h2></div>
