@@ -19,6 +19,7 @@
 #faq-uc details[open] .pl::after{transform:rotate(0)}
 #faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
 </style>
+<style id="seo-fit-css">#fit-cmp ul li::marker{color:var(--lit)}#fit-cmp .uc-card,#rfp-more .uc-card{justify-content:flex-start}</style>
 </head>
 <body>
 <x-dc>
@@ -70,14 +71,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .page-head{border-bottom:0!important}
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
-<title>Automate RFI and RFP Responses — Governed Document Workflows | TakeAny.AI</title>
-<meta name="description" content="Parse tender documents, check vendor matrices and draft technical proposals inside isolated microVMs, with local knowledge retrieval so bid strategy never leaves your infrastructure.">
+<title>RFP Automation On-Premise: Automate RFP &amp; RFI Responses | TakeAny.AI</title>
+<meta name="description" content="RFP automation on your own infrastructure: an AI agent reads RFP and RFI documents, builds the requirements list and drafts answers from your RFP answer library, with sources and human approval.">
 <link rel="canonical" href="https://takeany.ai/en/use-cases/rfp-automation">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="Automate RFI and RFP Responses — Governed Document Workflows | TakeAny.AI">
-<meta property="og:description" content="Parse tender documents, check vendor matrices and draft technical proposals inside isolated microVMs, with local knowledge retrieval so bid strategy never leaves your infrastructure.">
+<meta property="og:title" content="RFP Automation On-Premise: Automate RFP &amp; RFI Responses | TakeAny.AI">
+<meta property="og:description" content="RFP automation on your own infrastructure: an AI agent reads RFP and RFI documents, builds the requirements list and drafts answers from your RFP answer library, with sources and human approval.">
 <meta property="og:url" content="https://takeany.ai/en/use-cases/rfp-automation">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
@@ -86,8 +87,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TakeAny.AI — a platform to build, run and govern AI agents">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Automate RFI and RFP Responses — Governed Document Workflows | TakeAny.AI">
-<meta name="twitter:description" content="Parse tender documents, check vendor matrices and draft technical proposals inside isolated microVMs, with local knowledge retrieval so bid strategy never leaves your infrastructure.">
+<meta name="twitter:title" content="RFP Automation On-Premise: Automate RFP &amp; RFI Responses | TakeAny.AI">
+<meta name="twitter:description" content="RFP automation on your own infrastructure: an AI agent reads RFP and RFI documents, builds the requirements list and drafts answers from your RFP answer library, with sources and human approval.">
 <meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
 <script type="application/ld+json">
 {
@@ -96,8 +97,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     {
       "@type": "WebPage",
       "url": "https://takeany.ai/en/use-cases/rfp-automation",
-      "name": "Automate deep technical RFI and RFP responses.",
-      "description": "Parse tender documents, check vendor matrices and draft technical proposals with document rendering isolated in Firecracker microVMs and local knowledge retrieval; with local models, bid strategy stays inside your infrastructure.",
+      "name": "RFP automation: answer RFPs and RFIs from your own library",
+      "description": "RFP automation on your own infrastructure: an AI agent reads RFP and RFI documents, builds the requirements list and drafts answers from your RFP answer library, with sources and human approval.",
       "isPartOf": {
         "@type": "CollectionPage",
         "url": "https://takeany.ai/en/use-cases"
@@ -161,6 +162,38 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "A person. The agent prepares a sourced draft, and access to the agent and knowledge bases is set with roles and per-agent grants. Every access change and every run is recorded in the audit logs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is RFP automation software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Software that reads RFP, RFI and security questionnaire documents, extracts the requirements and drafts answers from approved content, so bid teams review instead of writing from scratch. TakeAny.AI does this with an AI agent that runs on your own infrastructure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI answer technical RFIs and security questionnaires?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when the answers already exist in your documentation. The agent drafts each answer from your knowledge base with the source attached, and says when it finds nothing, so an engineer fills the gap instead of the model guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an RFP answer library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A curated set of approved answers, past bids, certificates, CVs and references. In TakeAny.AI it is a knowledge base the bid agent searches; roles decide who can edit it and which agents can read it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from cloud RFP tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud RFP tools keep your bid content on the vendor’s servers. TakeAny.AI runs on your infrastructure and works with any OpenAI-compatible model; with a local model, tender documents and your answer library stay inside the company."
           }
         }
       ]
@@ -337,18 +370,18 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <p class="uc-crumb"><a href="/en/use-cases">Use cases</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">RFI and RFP process</span></p>
     <span class="eyebrow"><span class="dot"></span>Complex document workflows</span>
-    <h1 style="max-width:26ch">Automate deep technical <strong>RFI and RFP responses</strong></h1>
-    <p class="lede" style="max-width:76ch">Isolated Firecracker microVM document rendering with precise local context extraction.</p>
-    <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Turn grinding procurement cycles into governed workflows. TakeAny.AI orchestrates document parsing, vendor matrix checks and technical proposal drafting inside secure microVM containers. Local knowledge retrieval plus multi-step reasoning means compliant packages come out faster, and your bid strategy stays private.</p>
+    <h1 style="max-width:26ch">RFP automation: <strong>answer RFPs and RFIs from your own library</strong></h1>
+    <p class="lede" style="max-width:76ch">Tender documents are rendered in isolated Firecracker microVMs, and every answer comes from your own knowledge base.</p>
+    <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Turn long procurement cycles into a governed workflow. The bid agent parses the tender, checks requirements and vendor matrices, and drafts the technical proposal from your past bids and evidence. Your team reviews each answer with its source, and with a local model your bid strategy stays in the company.</p>
     <div class="hero-cta" style="margin-top:30px">
       <a class="btn btn-primary btn-lg" href="/en/get-started">Get started <span class="arrow">→</span></a>
       <a class="cta-link" href="/en/product" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">See the platform</a>
     </div>
     <ul style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">
       <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Isolated document rendering</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Local knowledge retrieval</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Multi-step reasoning</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Bid strategy stays private</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>RFP answer library</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Sourced drafts</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Human approval</li>
     </ul>
   </div>
 </header>
@@ -362,7 +395,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <div class="uc-caps">
       <div class="uc-card" style="gap:12px">
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Untrusted documents, safely opened</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Tender packs arrive from outside. Rendering and parsing happen inside a microVM, so a malicious file has nowhere to go.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Tender packs arrive from outside. Document rendering happens inside a Firecracker microVM, so a malicious file stays contained away from your systems.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Answers drawn from your own library</h3>
@@ -388,14 +421,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">01</span>
           <div style="display:flex;flex-direction:column;gap:7px">
             <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Ingest the pack</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Requirements, annexes and vendor matrices are parsed inside the sandbox.</p>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Requirements, annexes and vendor matrices are rendered in a microVM and split into a requirements list.</p>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
           <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">02</span>
           <div style="display:flex;flex-direction:column;gap:7px">
             <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Match against your library</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Local retrieval pulls the evidence and prior answers that apply.</p>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Retrieval from your RFP answer library pulls the evidence and prior answers that apply.</p>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
@@ -415,6 +448,25 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="rfp-more" data-screen-label="In practice">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">In practice</span>
+      <h2>What automated RFP response <strong>looks like day to day</strong></h2>
+    </header>
+    <div class="uc-caps">
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Requirements</span><h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">A requirements list with sources</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The agent splits the tender into individual requirements and maps each to a draft answer and its source, so the bid manager sees coverage and gaps at a glance.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Answer library</span><h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Your RFP answer library, searchable</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Approved answers, past bids, certificates, CVs and references live in a knowledge base. Roles decide who edits it and which agents may read it.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>RFI &amp; security</span><h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Technical RFIs and security questionnaires</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Engineering and security questions are answered from your own documentation, with the source shown. When nothing matches, the agent says so instead of guessing.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="section" data-screen-label="04 Related">
   <div class="container">
     <header class="section-head">
@@ -450,6 +502,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <details><summary><h3>Where do the answers come from?</h3><span class="pl" aria-hidden="true"></span></summary><p>From the knowledge bases you choose, with the source shown for each answer. When the knowledge base has no answer, the agent is set to say so instead of guessing, and guardrails check content on the way in and out.</p></details>
 <details><summary><h3>Do tender documents stay inside the company?</h3><span class="pl" aria-hidden="true"></span></summary><p>With a local model, yes: documents, the knowledge base and answers stay inside your perimeter. Document rendering and RAG indexing run in isolated Firecracker microVMs. If you choose a cloud model, that traffic goes to its provider.</p></details>
 <details><summary><h3>Who approves a bid answer?</h3><span class="pl" aria-hidden="true"></span></summary><p>A person. The agent prepares a sourced draft, and access to the agent and knowledge bases is set with roles and per-agent grants. Every access change and every run is recorded in the audit logs.</p></details>
+<details><summary><h3>What is RFP automation software?</h3><span class="pl" aria-hidden="true"></span></summary><p>Software that reads RFP, RFI and security questionnaire documents, extracts the requirements and drafts answers from approved content, so bid teams review instead of writing from scratch. TakeAny.AI does this with an AI agent that runs on your own infrastructure.</p></details>
+<details><summary><h3>Can AI answer technical RFIs and security questionnaires?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes, when the answers already exist in your documentation. The agent drafts each answer from your knowledge base with the source attached, and says when it finds nothing, so an engineer fills the gap instead of the model guessing.</p></details>
+<details><summary><h3>What is an RFP answer library?</h3><span class="pl" aria-hidden="true"></span></summary><p>A curated set of approved answers, past bids, certificates, CVs and references. In TakeAny.AI it is a knowledge base the bid agent searches; roles decide who can edit it and which agents can read it.</p></details>
+<details><summary><h3>How is this different from cloud RFP tools?</h3><span class="pl" aria-hidden="true"></span></summary><p>Cloud RFP tools keep your bid content on the vendor’s servers. TakeAny.AI runs on your infrastructure and works with any OpenAI-compatible model; with a local model, tender documents and your answer library stay inside the company.</p></details>
     </div>
   </div>
 </section>

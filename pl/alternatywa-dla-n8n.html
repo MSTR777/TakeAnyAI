@@ -7,6 +7,19 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/alternative-n8n">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/alternatywa-dla-n8n">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/alternative-n8n">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+<style id="seo-fit-css">#fit-cmp ul li::marker{color:var(--lit)}#fit-cmp .uc-card,#rfp-more .uc-card{justify-content:flex-start}</style>
 </head>
 <body>
 <x-dc>
@@ -52,15 +65,15 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .page-head{border-bottom:0!important}
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
-<title>Alternatywa dla n8n — orkiestracja agentów AI bez podatku od kroków | TakeAny.AI</title>
-<meta name="description" content="Szukasz alternatywy dla n8n z pełną suwerennością danych? TakeAny.AI: izolacja microVM Firecracker, tryb air-gap i rozliczenie za ukończone uruchomienie, nie za każdy krok pętli agenta.">
+<title>Alternatywa dla n8n dla agentów AI on-premise | TakeAny.AI vs n8n</title>
+<meta name="description" content="Szukasz alternatywy dla n8n do agentów AI? Porównaj n8n z TakeAny.AI: platforma agentów na Twojej infrastrukturze z guardrails, filtrem PII, rolami na zasobach, logami audytowymi i air-gap z modelami lokalnymi.">
 <meta name="keywords" content="alternatywa dla n8n, zamiennik n8n, n8n self-hosted alternatywa, n8n dla firm, orkiestracja agentów AI, koszty n8n, TakeAny.AI">
 <link rel="canonical" href="https://takeany.ai/pl/alternatywa-dla-n8n">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="Alternatywa dla n8n — orkiestracja agentów AI bez podatku od kroków | TakeAny.AI">
-<meta property="og:description" content="Szukasz alternatywy dla n8n z pełną suwerennością danych? Poznaj TakeAny.AI: izolacja MicroVM Firecracker, 100% air-gap i rozliczenie za ukończone uruchomienie agenta.">
+<meta property="og:title" content="Alternatywa dla n8n dla agentów AI on-premise | TakeAny.AI vs n8n">
+<meta property="og:description" content="Szukasz alternatywy dla n8n do agentów AI? Porównaj n8n z TakeAny.AI: platforma agentów na Twojej infrastrukturze z guardrails, filtrem PII, rolami na zasobach, logami audytowymi i air-gap z modelami lokalnymi.">
 <meta property="og:url" content="https://takeany.ai/pl/alternatywa-dla-n8n">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
@@ -69,8 +82,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TakeAny.AI — platforma do budowy, uruchamiania i nadzoru agentów AI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alternatywa dla n8n — orkiestracja agentów AI bez podatku od kroków | TakeAny.AI">
-<meta name="twitter:description" content="Szukasz alternatywy dla n8n z pełną suwerennością danych? Poznaj TakeAny.AI: izolacja MicroVM Firecracker, 100% air-gap i rozliczenie za ukończone uruchomienie agenta.">
+<meta name="twitter:title" content="Alternatywa dla n8n dla agentów AI on-premise | TakeAny.AI vs n8n">
+<meta name="twitter:description" content="Szukasz alternatywy dla n8n do agentów AI? Porównaj n8n z TakeAny.AI: platforma agentów na Twojej infrastrukturze z guardrails, filtrem PII, rolami na zasobach, logami audytowymi i air-gap z modelami lokalnymi.">
 <meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
 <script type="application/ld+json">
 {
@@ -80,14 +93,68 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "@type": "WebPage",
       "url": "https://takeany.ai/en/alternative-n8n",
       "name": "TakeAny.AI as an alternative to n8n",
-      "description": "Szukasz alternatywy dla n8n z pełną suwerennością danych? Poznaj TakeAny.AI: izolacja procesów pomocniczych w microVM Firecracker, pełny air-gap z lokalnymi modelami i rozliczenie za ukończone uruchomienie agenta."
+      "description": "Szukasz alternatywy dla n8n do agentów AI? Porównaj n8n z TakeAny.AI: platforma agentów na Twojej infrastrukturze z guardrails, filtrem PII, rolami na zasobach, logami audytowymi i air-gap z modelami lokalnymi."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://takeany.ai/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Czym się różnimy", "item": "https://takeany.ai/en/how-we-differ" },
-        { "@type": "ListItem", "position": 3, "name": "Alternatywa dla n8n", "item": "https://takeany.ai/en/alternative-n8n" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Czym się różnimy",
+          "item": "https://takeany.ai/en/how-we-differ"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Alternatywa dla n8n",
+          "item": "https://takeany.ai/en/alternative-n8n"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/alternatywa-dla-n8n#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jaka jest najlepsza alternatywa dla n8n do agentów AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jeśli agenci AI są sercem procesu i pracują na danych wrażliwych, wybierz platformę zbudowaną dla agentów: TakeAny.AI dodaje guardrails, filtr PII, bazy wiedzy, role na zasobach i ślad audytowy, na Twojej infrastrukturze. Do klasycznych integracji SaaS n8n pozostaje dobrym wyborem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak wypadają koszty TakeAny.AI w porównaniu z n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oba rozwiązania liczą całe uruchomienia, a nie pojedyncze kroki: plany chmurowe n8n rozliczają wykonania przepływu, a TakeAny.AI ukończone uruchomienia agenta, z 0% narzutu na tokeny modeli. Budżety z prognozą i limitami wydatków utrzymują koszty agentów w ryzach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę używać n8n i TakeAny.AI razem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Wiele zespołów zostawia n8n do integracji i wywołuje agentów TakeAny.AI przez API w krokach, które wymagają rozumowania, baz wiedzy i guardrails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy TakeAny.AI działa w trybie air-gap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Z modelami lokalnymi, np. Ollama lub vLLM, TakeAny.AI działa bez dostępu do internetu, a dane zostają na Twojej infrastrukturze. Jeśli podłączysz model w chmurze, ten ruch trafia do jego dostawcy."
+          }
+        }
       ]
     }
   ]
@@ -271,16 +338,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <p class="uc-crumb"><a href="/pl/czym-sie-rozniemy">Czym się różnimy</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">01 · Alternatywa dla n8n</span></p>
     <span class="eyebrow"><span class="dot"></span>Alternatywa dla n8n</span>
-    <h1 style="max-width:26ch">Warstwa kontroli dla agentów, <strong>nie licznik kroków</strong></h1>
-    <p class="lede" style="max-width:76ch">n8n świetnie radzi sobie z klasycznymi integracjami API. TakeAny.AI powstał jako dedykowana warstwa kontroli dla autonomicznych agentów AI — bez podatku od kroków rozumowania, z pełną izolacją wykonania.</p>
-    <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Organizacje wychodzące poza chmurowe platformy przepływu danych napotykają te same trzy problemy: rygorystyczne bezpieczeństwo, pełną suwerenność danych i przewidywalny model kosztów.</p>
+    <h1 style="max-width:26ch">Alternatywa dla n8n <strong>zbudowana dla agentów AI</strong></h1>
+    <p class="lede" style="max-width:76ch">n8n świetnie radzi sobie z automatyzacją przepływów i integracjami API, a do tego można go hostować samodzielnie. TakeAny.AI powstał do innego zadania: uruchamiania agentów AI i nadzoru nad nimi, z guardrails, bazami wiedzy i śladem audytowym każdego uruchomienia.</p>
+    <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Zespoły, które stawiają agentów obok danych wrażliwych, mierzą się z tymi samymi trzema pytaniami: do czego agent sięga, co wychodzi z firmy i kto widzi zapis.</p>
     <div class="hero-cta" style="margin-top:30px">
       <a class="btn btn-primary btn-lg" href="/pl/zacznij">Rozpocznij <span class="arrow">→</span></a>
       <a class="cta-link" href="/pl/czym-sie-rozniemy" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Zobacz pełne porównanie</a>
     </div>
     <ul style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Izolacja microVM</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Natywny air-gap</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zbudowane dla agentów</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Air-gap z modelami lokalnymi</li>
       <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Za ukończone uruchomienie</li>
       <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Podwójne firewalle</li>
     </ul>
@@ -312,32 +379,32 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <tr>
             <th scope="row">Suwerenność danych</th>
             <td class="yes">Dane na Twojej infrastrukturze, air-gap z modelami lokalnymi</td>
-            <td>Wymaga ręcznej konfiguracji; chmura podlega US CLOUD Act</td>
+            <td>Własny hosting lub n8n Cloud; dostawcy LLM i ścieżki danych ustawiane w każdym przepływie</td>
           </tr>
           <tr>
             <th scope="row">Izolacja kodu / sandbox</th>
             <td class="yes">Procesy pomocnicze w Firecracker microVM</td>
-            <td>Standardowe kontenery Node.js / Docker</td>
+            <td>Węzły z kodem działają w procesie n8n lub w task runnerach</td>
           </tr>
           <tr>
             <th scope="row">Bezpieczeństwo LLM</th>
-            <td class="yes">Dual safety firewalls (in/out, prompt guard & PII)</td>
-            <td>Podstawowe nakładki / moduły zewnętrzne</td>
+            <td class="yes">Podwójne firewalle (prompt guard na wejściu / PII na wyjściu)</td>
+            <td>Konfigurowane w każdym przepływie węzłami lub usługami zewnętrznymi</td>
           </tr>
           <tr>
             <th scope="row">Kontrola dostępu</th>
             <td class="yes">Role na konkretnych zasobach, SSO z mapowaniem grup, SCIM i polityki OPA</td>
-            <td>Zależna od planu, często tylko w Enterprise</td>
+            <td>SSO i rozbudowane role zależą od planu (Business / Enterprise)</td>
           </tr>
           <tr>
             <th scope="row">Model rozliczeń</th>
-            <td class="yes">Za uruchomienie, 0% narzutu na tokeny, bez podatku od kroków</td>
-            <td>Opłata za liczbę kroków (wykonania przepływu)</td>
+            <td class="yes">Za uruchomienie, 0% narzutu na tokeny</td>
+            <td>Za wykonanie przepływu w planach chmurowych; Community na własnym hostingu bezpłatne</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="cmp-legend">Przedstawione informacje i porównanie przygotowano na podstawie analizy publicznie dostępnych źródeł, dokumentacji i cenników produktów n8n oraz TakeAny.AI według stanu na 2026 rok.</p>
+    <p class="cmp-legend">Przedstawione informacje i porównanie przygotowano na podstawie analizy publicznie dostępnych źródeł, dokumentacji i cenników produktów n8n oraz TakeAny.AI według stanu na grudzień 2026.</p>
   </div>
 </section>
 
@@ -350,13 +417,13 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <div class="cmp-grid-3">
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>01</span>
-        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Sprzętowa izolacja microVM</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Niezaufany kod, interakcje przeglądarki i parsowanie dokumentów działają w jednorazowych komorach microVM Firecracker, więc przejęte zadanie nie dosięgnie infrastruktury firmy.</p>
+        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Izolacja microVM dla ryzykownych procesów pomocniczych</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Automatyzacja przeglądarki, renderowanie dokumentów i indeksowanie RAG działają w Firecracker microVM, więc złośliwa strona lub plik zostaje odcięty od hosta. Sami agenci działają na hoście, pod kontrolą ról i guardrails.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>02</span>
-        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Bez podatku od kroków</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Złożone pętle rozumowania generują na platformach mierzących kroki dużą liczbę wykonanych kroków, co podnosi koszt. W TakeAny.AI płacisz za ukończone zadanie.</p>
+        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Funkcje dla agentów w standardzie</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Bazy wiedzy, katalog agentów z zatwierdzaniem i przydziałem do użytkowników oraz budżety z limitami wydatków są częścią platformy, zamiast składać je z osobnych węzłów i usług.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>03</span>
@@ -376,13 +443,13 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <div class="cmp-grid-3">
       <div class="uc-card" style="gap:14px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Orkiestracja własnych obciążeń</span>
-        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.24;color:var(--ink);text-wrap:pretty">Zastąp drogie, kruche webhooki stabilnym środowiskiem on-premise</h3>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Zamiast opłat za operację przy wielokrokowych ponowieniach i rozumowaniu agenta, TakeAny.AI wykonuje dynamiczne pętle — szukaj, analizuj, koduj, decyduj — jako jedno ukończone uruchomienie w bezpiecznym środowisku.</p>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.24;color:var(--ink);text-wrap:pretty">Zastąp kruche łańcuchy webhooków stabilnym środowiskiem on-premise</h3>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Zamiast łączyć ponowienia i kroki rozumowania przez webhooki, TakeAny.AI wykonuje dynamiczne pętle (szukaj, analizuj, koduj, decyduj) jako jedno ukończone uruchomienie na Twoim serwerze.</p>
       </div>
       <div class="uc-card" style="gap:14px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Sandbox przeglądarki headless</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.24;color:var(--ink);text-wrap:pretty">Bezpieczny scraping i obsługa portali dostawców bez ryzyka dla bazy ERP</h3>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Agenci logują się i pobierają dane z zewnętrznych stron dostawców w izolowanym microVM Firecracker. Złośliwy skrypt nie wydostanie się z sandboxa do danych produkcyjnych.</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Agenci logują się i pobierają dane z zewnętrznych stron dostawców w izolowanym microVM Firecracker. Złośliwa strona zostaje w microVM, z dala od danych produkcyjnych.</p>
       </div>
       <div class="uc-card" style="gap:14px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Swoboda infrastruktury</span>
@@ -399,6 +466,33 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
 
 
+<section class="section" id="fit-cmp" data-screen-label="Uczciwie">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Uczciwie</span>
+      <h2>Co lepiej <strong>pasuje do Twojego zespołu</strong></h2>
+    </header>
+    <div class="cmp-grid-2">
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>n8n</span><h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Kiedy lepiej wybrać n8n</h3><ul style="margin:4px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55;color:var(--muted)"><li>Większość pracy to klasyczne integracje między aplikacjami SaaS, z setkami gotowych konektorów.</li><li>Chcesz wizualnego edytora przepływów do deterministycznych automatyzacji.</li><li>AI jest jednym krokiem większej automatyzacji, a nie głównym wykonawcą.</li></ul>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>TakeAny.AI</span><h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Kiedy lepiej wybrać TakeAny.AI</h3><ul style="margin:4px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55;color:var(--muted)"><li>Agenci AI są sercem procesu i pracują na danych wrażliwych.</li><li>Potrzebujesz guardrails, filtra PII i baz wiedzy bez składania ich z osobnych usług.</li><li>Chcesz mieć agentów w katalogu, zatwierdzonych i przydzielonych konkretnym użytkownikom, ze śladem audytowym.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Jaka jest najlepsza alternatywa dla n8n do agentów AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Jeśli agenci AI są sercem procesu i pracują na danych wrażliwych, wybierz platformę zbudowaną dla agentów: TakeAny.AI dodaje guardrails, filtr PII, bazy wiedzy, role na zasobach i ślad audytowy, na Twojej infrastrukturze. Do klasycznych integracji SaaS n8n pozostaje dobrym wyborem.</p></details>
+<details><summary><h3>Jak wypadają koszty TakeAny.AI w porównaniu z n8n?</h3><span class="pl" aria-hidden="true"></span></summary><p>Oba rozwiązania liczą całe uruchomienia, a nie pojedyncze kroki: plany chmurowe n8n rozliczają wykonania przepływu, a TakeAny.AI ukończone uruchomienia agenta, z 0% narzutu na tokeny modeli. Budżety z prognozą i limitami wydatków utrzymują koszty agentów w ryzach.</p></details>
+<details><summary><h3>Czy mogę używać n8n i TakeAny.AI razem?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Wiele zespołów zostawia n8n do integracji i wywołuje agentów TakeAny.AI przez API w krokach, które wymagają rozumowania, baz wiedzy i guardrails.</p></details>
+<details><summary><h3>Czy TakeAny.AI działa w trybie air-gap?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Z modelami lokalnymi, np. Ollama lub vLLM, TakeAny.AI działa bez dostępu do internetu, a dane zostają na Twojej infrastrukturze. Jeśli podłączysz model w chmurze, ten ruch trafia do jego dostawcy.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="05 Close">
   <div class="container cta-grid">
     <div><h2>Zobacz, jak łatwo zmigrować z n8n <strong>i oszczędzać</strong></h2></div>
