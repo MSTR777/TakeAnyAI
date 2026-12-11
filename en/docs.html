@@ -303,6 +303,19 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <li><a href="#aa-dashboard" onClick="{{ goAssistantAppSection }}">Step four · Publish the dashboard</a></li>
           <li><a href="#aa-run" onClick="{{ goAssistantAppSection }}">Step five · Run it from Apps</a></li>
         </ul>
+        <ul class="side-nav">
+          <li><a class="{{ voicebotActive }}" href="#" onClick="{{ goVoicebot }}"><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-right:6px">04.4</span>Voicebot</a></li>
+        </ul>
+        <ul class="side-nav side-sub" style="margin-top:2px;padding-left:14px;border-left:1px solid var(--line)">
+          <li><a href="#vb-agent" onClick="{{ goVoicebotSection }}">Step one · Create the Agent</a></li>
+          <li><a href="#vb-publish" onClick="{{ goVoicebotSection }}">Step two · Publish the Agent</a></li>
+          <li><a href="#vb-ingress" onClick="{{ goVoicebotSection }}">Step three · Create the Voice Ingress</a></li>
+          <li><a href="#vb-speech" onClick="{{ goVoicebotSection }}">Step four · Speech providers</a></li>
+          <li><a href="#vb-permissions" onClick="{{ goVoicebotSection }}">Step five · Grant permissions</a></li>
+          <li><a href="#vb-language" onClick="{{ goVoicebotSection }}">Step six · Language and messages</a></li>
+          <li><a href="#vb-test" onClick="{{ goVoicebotSection }}">Step seven · Make a test call</a></li>
+          <li><a href="#vb-pbx" onClick="{{ goVoicebotSection }}">Step eight · Connect your PBX</a></li>
+        </ul>
       </div>
       <div class="side-group">
         <div class="g-label"><span class="gn">05</span> Tips</div>
@@ -1668,6 +1681,94 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       </div>
     </article></sc-if>
 
+    <sc-if value="{{ voicebotShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ voicebotActive }}" id="voicebot" data-screen-label="Article — Voicebot">
+      <div class="crumb"><span>Solutions</span><span class="sep">/</span><span>04.4 Voicebot</span></div>
+      <h2 class="doc-h1">Launch a Voicebot on a TakeAny.AI Agent</h2>
+      <p class="lede">Create an Agent, publish it and give it a Voice Ingress: a speech-to-text and a text-to-speech provider, permissions, a language and call messages. Then test it with a call from the browser and connect it to your phone system over SIP.</p>
+
+      <div class="callout">
+        <div class="ct">Names in this guide are examples</div>
+        <p>The walkthrough uses OpenRouter with <code>openai/gpt-5.6-luna</code> as the Agent's model, Parakeet for speech recognition and ElevenLabs for speech synthesis. Use any provider and model configured on your server. The screenshots show the console in Polish.</p>
+      </div>
+
+      <h2 id="vb-before">Before you start</h2>
+      <ul>
+        <li>An administrator account and an LLM provider. See <a href="#" onClick="{{ goAddModel }}">03.1 Basic Setup</a>.</li>
+        <li>A speech-to-text and a text-to-speech provider configured on the server.</li>
+        <li>Voice turn detection switched on in <strong>System Status</strong> (on by default). It runs in a local helper process.</li>
+      </ul>
+
+      <h2 id="vb-agent">Step one · Create the Agent</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">build · agents</div><h4>Open Agents</h4><p>Agents is where you create and manage the Agent that will answer calls.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25122-e6aa-752f-aef9-0708da166714/f3822803-74ed-4578-b4c8-add15e4884a7.png?fm=png&amp;fp-x=0.0872&amp;fp-y=0.2637&amp;fp-z=2.3046&amp;w=1200&amp;border=F4F2F7&amp;bx=66&amp;by=586&amp;bw=436&amp;bh=80&amp;c=7F4EC3&amp;dpr=1.00" alt="Agents in the console menu" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents</div><h4>Click New</h4><p>New Agents start with limited permissions on purpose. Wider access could let them, among other things, change documents.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25123-08c0-70de-8199-0bf01212d4de/3a9507a2-825e-4ed5-84fe-fd0d0f608a83.png?fm=png&amp;fp-x=0.3323&amp;fp-y=0.0312&amp;fp-z=2.9578&amp;w=1200&amp;border=F4F2F7&amp;bx=1020&amp;by=34&amp;bw=124&amp;bh=80&amp;c=7F4EC3&amp;dpr=1.00" alt="The New button on the Agents list" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Name the Agent</h4><p>Pick a name that says it answers the phone, for example <code>Voice Assistant 007</code>.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25123-99b2-760a-b204-9bc0d804f9be/bcf942df-7b62-40d2-9bcf-9b547c181f47.png?fm=png&amp;fp-x=0.6769&amp;fp-y=0.1609&amp;fp-z=1.5914&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=338&amp;bw=1988&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Agent name field" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Choose the LLM provider</h4><p>Select the provider of the Agent’s language model, for example OpenRouter.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25123-9de5-7432-a7b9-1953ab7a4f7a/8c621495-89eb-4eb9-95c3-f58be903caee.png?fm=png&amp;fp-x=0.5230&amp;fp-y=0.4347&amp;fp-z=1.6589&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=988&amp;bw=986&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The LLM provider field" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Choose the model</h4><p>Pick a text LLM, for example <code>openai/gpt-5.6-luna</code>. Do not pick a voice model here: speech recognition and synthesis are set on the Ingress.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-4248-7239-9f40-01d0971a18f2/936434cb-af2f-459a-8023-7c36c93bb3de.png?fm=png&amp;fp-x=0.8308&amp;fp-y=0.5914&amp;fp-z=1.9301&amp;w=1200&amp;border=F4F2F7&amp;bx=2212&amp;by=1144&amp;bw=986&amp;bh=520&amp;c=7F4EC3&amp;dpr=1.00" alt="The model list of the LLM provider" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Click Create Agent</h4><p>Leave the other settings at their defaults.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-4e75-739f-a34c-bc67abaa4948/814b2c22-c349-40e4-b483-9e89abf93257.png?fm=png&amp;fp-x=0.8888&amp;fp-y=0.8780&amp;fp-z=3.0000&amp;w=1200&amp;border=F4F2F7&amp;bx=2942&amp;by=2164&amp;bw=256&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Create Agent button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-publish">Step two · Publish the Agent</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Open Versions</h4><p>An Ingress serves only the published release of an Agent, so publish it first.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-55bc-742e-b92c-43f1854afc95/666d46b7-b64a-424d-88e6-bd09bf3f7eaf.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=2556&amp;by=154&amp;bw=142&amp;bh=74&amp;c=7F4EC3&amp;dpr=1.00" alt="The Versions tab of the Agent" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Click Publish</h4><p>The draft becomes the Agent’s published release.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-91da-7337-ba66-e36a13ef2552/b4961fab-8270-4c80-ac64-292b7bee4fb2.png?fm=png&amp;fp-x=0.9561&amp;fp-y=0.2957&amp;fp-z=2.9967&amp;w=1200&amp;border=F4F2F7&amp;bx=3028&amp;by=662&amp;bw=170&amp;bh=80&amp;c=7F4EC3&amp;dpr=1.00" alt="The Publish button on the Versions tab" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-ingress">Step three · Create the Voice Ingress</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">operations · ingress</div><h4>Open Ingress</h4><p>The Ingress is the channel through which callers reach the Agent.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-a624-7258-8a3f-fe9401002566/8740ce7d-82c8-4a30-89b1-360da1095628.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=8&amp;by=1178&amp;bw=494&amp;bh=80&amp;c=7F4EC3&amp;dpr=1.00" alt="Ingress in the console menu" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress</div><h4>Click New</h4><p>Start a new Ingress.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-bc7c-736c-b7e1-3d3d03cc9e81/2a49d582-89ec-497b-9924-37c9dc4fe7ab.png?fm=png&amp;fp-x=0.3323&amp;fp-y=0.0312&amp;fp-z=2.9578&amp;w=1200&amp;border=F4F2F7&amp;bx=1020&amp;by=34&amp;bw=124&amp;bh=80&amp;c=7F4EC3&amp;dpr=1.00" alt="The New button on the Ingress list" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · new</div><h4>Choose New Voice Ingress</h4><p>This opens the voice configuration form.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25124-c0bc-75ee-b4ec-8358e78f6a5a/9cd649bd-476d-439b-bf8f-768b4a2dfe62.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=3014&amp;by=762&amp;bw=134&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The New Voice Ingress option" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · new</div><h4>Name the Ingress</h4><p>For example <code>007 Poland</code>, or a name that matches the Agent.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25125-0a7b-710e-bb35-cc3c52cd0abc/0144640d-c089-428c-977a-f2428062e540.png?fm=png&amp;fp-x=0.6769&amp;fp-y=0.1373&amp;fp-z=1.5914&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=282&amp;bw=1988&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Ingress name field" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · new</div><h4>Select the Agent</h4><p>Pick the Agent you published, here <code>Voice Assistant 007</code>.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25125-2aa3-75c1-8a20-60a386282491/e1d67fd8-a66c-4197-b1a6-01ba2f79d693.png?fm=png&amp;fp-x=0.6769&amp;fp-y=0.2047&amp;fp-z=1.5914&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=442&amp;bw=1988&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Agent field of the Voice Ingress" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · new</div><h4>Click Create Ingress</h4><p>The Ingress is created and its settings open.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25125-30eb-707b-bcc5-774aed2cb433/7024527b-79ad-4875-80a3-74020f09d886.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=2938&amp;by=1836&amp;bw=260&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Create Ingress button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-speech">Step four · Speech recognition and synthesis</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Choose the speech-to-text provider</h4><p>Select the provider and open its model list.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25126-7fbb-7203-af60-b4ba0024cc52/ebed667a-4dd3-435a-b3de-1167e5fa5f6d.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=986&amp;1-h=88&amp;1-x=1210&amp;1-y=762&amp;2-w=986&amp;2-h=88&amp;2-x=2212&amp;2-y=762&amp;fp-x=0.6114&amp;fp-y=0.3581&amp;fp-z=1.2856&amp;border=F4F2F7" alt="Speech-to-text provider and model fields" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Pick the speech-to-text model</h4><p>Search for the model, for example Parakeet. Check the exact entry: the list can hold similarly named models.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25126-e93d-70cf-b2af-b57e7f26d06e/8023a1df-6684-4e0f-93a7-89143387979a.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=950&amp;1-h=88&amp;1-x=2222&amp;1-y=850&amp;2-w=986&amp;2-h=160&amp;2-x=2212&amp;2-y=918&amp;fp-x=0.5571&amp;fp-y=0.4822&amp;fp-z=1.1263&amp;border=F4F2F7" alt="Searching the speech-to-text model list" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Choose the text-to-speech provider and model</h4><p>Select the speech synthesis provider, for example ElevenLabs, and search its model list. This is the voice of the Ingress, not the Agent’s LLM.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25127-24a2-70eb-be4c-59a14fe4c09f/61684d69-d722-42b1-87d1-d4606ab2a8b7.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=652&amp;1-h=88&amp;1-x=1210&amp;1-y=1012&amp;2-w=652&amp;2-h=88&amp;2-x=1878&amp;2-y=1012&amp;3-w=616&amp;3-h=88&amp;3-x=1888&amp;3-y=1100&amp;4-w=652&amp;4-h=520&amp;4-x=1878&amp;4-y=1168&amp;fp-x=0.5743&amp;fp-y=0.5687&amp;fp-z=1.5914&amp;border=F4F2F7" alt="Text-to-speech provider and model fields" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Set the voice</h4><p>Type the voice name, for example <code>Adam</code>. Available voices depend on the model and can change; if a voice is missing, pick another model.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512a-ed08-772a-9e18-b42fc6420042/be035ac7-ff61-4304-9628-94032c841809.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=652&amp;1-h=88&amp;1-x=1878&amp;1-y=1506&amp;2-w=652&amp;2-h=88&amp;2-x=2546&amp;2-y=1506&amp;fp-x=0.7795&amp;fp-y=0.6529&amp;fp-z=2.3628&amp;border=F4F2F7" alt="The Voice field" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Click Save voice settings</h4><p>Save before you move to another tab.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512a-fda0-7309-94a8-acdfdad741de/4173b395-8779-40d2-bdc9-5384de5edd83.png?fm=png&amp;fp-x=0.9244&amp;fp-y=0.8307&amp;fp-z=4.0000&amp;w=1200&amp;border=F4F2F7&amp;bx=2822&amp;by=1928&amp;bw=376&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Save voice settings button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-permissions">Step five · Grant permissions</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · permissions</div><h4>Open Permissions</h4><p>The Ingress needs its own access to the providers it uses: the Agent’s LLM provider, and the speech providers through the <code>transcription.use</code> and <code>speech.use</code> grants.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25127-b2d8-716a-a636-3238b05c7fd2/dc42e338-94a1-4ea6-940c-456d49b8b681.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=1480&amp;by=154&amp;bw=216&amp;bh=74&amp;c=7F4EC3&amp;dpr=1.00" alt="The Permissions tab of the Ingress" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · permissions</div><h4>Review the missing permission</h4><p>Under blocked permissions, open the missing Ingress permission and click <strong>Review permission</strong> to see exactly what it covers.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25127-e790-778d-a210-6cbc9baf22d1/96c6f7a7-a839-452a-9bda-bb2bc30dba44.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=424&amp;1-h=170&amp;1-x=2076&amp;1-y=1088&amp;2-w=714&amp;2-h=170&amp;2-x=2482&amp;2-y=1088&amp;3-w=682&amp;3-h=56&amp;3-x=2498&amp;3-y=1184&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;border=F4F2F7" alt="A blocked permission with the Review permission link" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · permissions</div><h4>Click Assign role</h4><p>Assign the role that grants access to the provider. Grant only what the voicebot needs.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a25128-102c-713f-a53d-788b66052757/8f7eebed-74ee-4bc9-b220-e982097bf78e.png?fm=png&amp;fp-x=0.9469&amp;fp-y=0.9309&amp;fp-z=4.0000&amp;w=1200&amp;border=F4F2F7&amp;bx=2968&amp;by=2166&amp;bw=230&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Assign role button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-language">Step six · Language and call messages</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Open Settings</h4><p>Set the language of the conversation here. Without it, the assistant may answer in English.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512b-eafc-749f-862c-1259794c7db5/6d03de50-d2b3-4eb6-b463-4550023f71ab.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=1208&amp;by=154&amp;bw=196&amp;bh=74&amp;c=7F4EC3&amp;dpr=1.00" alt="The Settings tab of the Ingress" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Choose the language</h4><p>Open <strong>Language</strong> and pick the language of your callers, for example Polish.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512c-058e-710f-a5b9-fc092a5745c6/641f4791-5435-401d-8e61-fde618969ea6.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=986&amp;1-h=88&amp;1-x=2212&amp;1-y=530&amp;2-w=986&amp;2-h=520&amp;2-x=2212&amp;2-y=686&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;border=F4F2F7" alt="The Language field with its list of options" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Write the greeting, repeat request and error message</h4><p>The greeting is optional, for example one that starts with “Welcome to our…”. The built-in messages are a fallback for critical situations; in a normal conversation the Agent answers on its own. Vary the wording, because the same sentence repeated sounds artificial.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512d-a9bc-72ad-a712-14f89980fe4d/8a085ea3-a67f-40ad-9d7e-713d65e610ac.png?fm=png&amp;w=1200&amp;c=7F4EC3&amp;dpr=1.00&amp;1-w=1988&amp;1-h=176&amp;1-x=1210&amp;1-y=786&amp;2-w=1988&amp;2-h=88&amp;2-x=1210&amp;2-y=1090&amp;3-w=1988&amp;3-h=88&amp;3-x=1210&amp;3-y=1306&amp;fp-x=0.6769&amp;fp-y=0.4591&amp;fp-z=1.5914&amp;border=F4F2F7" alt="Greeting, repeat request and error message fields" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Click Save voice settings</h4><p>Saves the language and the messages.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512d-b287-746e-8072-65c3a1ab993a/dbd1f994-0687-41e7-975e-e27c25e4b614.png?fm=png&amp;fp-x=0.9244&amp;fp-y=0.8307&amp;fp-z=4.0000&amp;w=1200&amp;border=F4F2F7&amp;bx=2822&amp;by=1928&amp;bw=376&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Save voice settings button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-test">Step seven · Make a test call</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · test</div><h4>Open Test</h4><p>Test calls run in the browser.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512d-bb4c-764e-893d-c6d2b6b16b9c/e597c585-ea24-4a19-bc08-5f1711205100.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5018&amp;w=1200&amp;border=F4F2F7&amp;bx=1388&amp;by=154&amp;bw=108&amp;bh=74&amp;c=7F4EC3&amp;dpr=1.00" alt="The Test tab of the Ingress" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · test</div><h4>Click Start test call</h4><p>Check that the assistant greets you in the chosen language, then ask a typical question, for example about access to an account or a service that stopped working.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512e-0ee6-711f-b908-e2f971716387/e41e43cb-3ddc-40d0-840e-7c12557de790.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=1154&amp;bw=510&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Start test call button" loading="lazy" decoding="async" width="1200"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · test</div><h4>Click Hang up</h4><p>End the call once you have heard the answer. Change the settings and call again until it sounds right.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512e-471b-72ca-9131-63821931f663/e6f368fa-f837-4e3c-8c1f-32852b9243bb.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=1210&amp;by=1156&amp;bw=208&amp;bh=88&amp;c=7F4EC3&amp;dpr=1.00" alt="The Hang up button" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-pbx">Step eight · Connect your phone system</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Open Settings and choose the connection</h4><p>In the Ingress settings, choose how the Agent connects to your PBX. In SIP mode, the PBX passes calls to the Voice Ingress.</p><div class="shot" style="margin-top:14px"><img src="https://images.tango.us/workflows/9c8485a8-922c-412a-a5dc-13c977922771/steps/01a2512e-5d29-72be-800d-f446cadf91f4/6fbe20b3-cd44-4481-926f-d88aac275a2a.png?fm=png&amp;fp-x=0.5000&amp;fp-y=0.5000&amp;w=1200&amp;border=F4F2F7&amp;bx=1208&amp;by=154&amp;bw=196&amp;bh=74&amp;c=7F4EC3&amp;dpr=1.00" alt="The Settings tab of the Voice Ingress" loading="lazy" decoding="async" width="1200"></div></div></div>
+      </div>
+
+      <h2 id="vb-after">What to keep in mind</h2>
+      <ul>
+        <li>Calls reach the Agent's published release. Publish again after you change the Agent.</li>
+        <li>Speech recognition and synthesis go to the providers chosen for the Ingress. If one is an external service, the audio leaves your server.</li>
+        <li>Voice replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Keep the voicebot's knowledge free of personal data; inbound guardrails work as in chat.</li>
+        <li>Bots have limited permissions on purpose. Widen them only where the use case needs it.</li>
+      </ul>
+    </article></sc-if>
+
     <sc-if value="{{ tipCostShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ tipCostActive }}" id="tip-cost" data-screen-label="Article — Monitor the cost of every interaction">
       <div class="crumb"><span>Tips</span><span class="sep">/</span><span>05.1 Monitor the cost of every interaction</span></div>
       <h2 class="doc-h1">Instantly monitor the cost of every interaction</h2>
@@ -1817,7 +1918,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 class Component extends DCLogic {
   state = { activeDoc: 'whatIsTakeany', navOpen: false };
 
-  order = ['whatIsTakeany','architecture','platformElements','releaseLog','loginAuth','accessLevels','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','tipCost','tipAgent','glossary'];
+  order = ['whatIsTakeany','architecture','platformElements','releaseLog','loginAuth','accessLevels','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','voicebot','tipCost','tipAgent','glossary'];
 
   titles = {
     whatIsTakeany: 'What is TakeAny.AI?',
@@ -1836,6 +1937,7 @@ class Component extends DCLogic {
     guardrails: 'Configure and test guardrails',
     mcpServer: 'Connect an MCP server',
     assistantApp: 'Build an App with the Assistant',
+    voicebot: 'Launch a Voicebot',
     tipCost: 'Monitor the cost of every interaction',
     tipAgent: 'Type a question to a selected @agent',
     glossary: 'Glossary'
@@ -1859,6 +1961,7 @@ class Component extends DCLogic {
     guardrails: [{id:'gr-before',text:'Before you start'},{id:'gr-create',text:'Step one · Create the guardrail'},{id:'gr-attach',text:'Step two · Attach it to the Agent'},{id:'gr-test',text:'Step three · Test the block'},{id:'gr-type',text:'Step four · Change the type'},{id:'gr-retest',text:'Step five · Test from the Inbox'},{id:'gr-inspect',text:'Step six · Inspect the verdict'},{id:'gr-pii',text:'Step seven · Outbound PII filter'}],
     mcpServer: [{id:'mc-before',text:'Before you start'},{id:'mc-create',text:'Step one · Create the integration'},{id:'mc-oauth',text:'Step two · Authorize (OAuth)'},{id:'mc-tools',text:'Step three · Approve the tools'},{id:'mc-approval',text:'Step four · Set action approval'},{id:'mc-attach',text:'Step five · Attach to the Agent'},{id:'mc-chat',text:'Step six · Approve a call in chat'},{id:'mc-after',text:'What the host enforces'}],
     assistantApp: [{id:'aa-before',text:'Before you start'},{id:'aa-ask',text:'Step one · Ask the Assistant'},{id:'aa-approve',text:'Step two · Approve each step'},{id:'aa-review',text:'Step three · Review what was built'},{id:'aa-dashboard',text:'Step four · Publish the dashboard'},{id:'aa-run',text:'Step five · Run it from Apps'}],
+    voicebot: [{id:'vb-before',text:'Before you start'},{id:'vb-agent',text:'Step one · Create the Agent'},{id:'vb-publish',text:'Step two · Publish the Agent'},{id:'vb-ingress',text:'Step three · Create the Voice Ingress'},{id:'vb-speech',text:'Step four · Speech providers'},{id:'vb-permissions',text:'Step five · Grant permissions'},{id:'vb-language',text:'Step six · Language and messages'},{id:'vb-test',text:'Step seven · Make a test call'},{id:'vb-pbx',text:'Step eight · Connect your PBX'},{id:'vb-after',text:'What to keep in mind'}],
     tipCost: [],
     tipAgent: []
   };
@@ -1902,10 +2005,10 @@ class Component extends DCLogic {
     'access-levels': 'accessLevels', 'integrations': 'integrations', 'deployment': 'deployment',
     'security-compliance': 'securityCompliance', 'add-model': 'addModel',
     'chat-widget': 'chatWidget',
-    'rag-step-by-step': 'ragStepByStep', 'datasets': 'datasets', 'guardrails': 'guardrails', 'mcp-server': 'mcpServer',
+    'rag-step-by-step': 'ragStepByStep', 'datasets': 'datasets', 'guardrails': 'guardrails', 'mcp-server': 'mcpServer', 'voicebot': 'voicebot',
     'platform-elements': 'platformElements', 'release-log': 'releaseLog', 'glossary': 'glossary'
   };
-  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
+  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', vb: 'voicebot', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
 
   openFromHash() {
     const raw = (location.hash || '').replace(/^#/, '');
@@ -1962,7 +2065,8 @@ class Component extends DCLogic {
       goChatWidgetSection: this.goSection('chatWidget'),
       goGuardrailsSection: this.goSection('guardrails'),
       goMcpServerSection: this.goSection('mcpServer'),
-      goAssistantAppSection: this.goSection('assistantApp')
+      goAssistantAppSection: this.goSection('assistantApp'),
+      goVoicebotSection: this.goSection('voicebot')
     };
     order.forEach(id => {
       const cap = id.charAt(0).toUpperCase() + id.slice(1);
