@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -160,6 +172,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Local GPU inference",
           "item": "https://takeany.ai/en/use-cases/local-gpu-inference"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/local-gpu-inference#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is local GPU inference in TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Running open-weight models (for example Llama, DeepSeek, Mistral) on your own GPUs through local runtimes such as vLLM, Ollama or TGI, and serving them to agents, chats and APIs across the company from one console."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model runtimes are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI-compatible local runtimes, including vLLM, Ollama, LocalAI and TGI. You connect the model as a provider in TakeAny.AI and assign it to the agents you choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can several teams share the same GPUs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Roles and per-agent grants decide who uses which agent and model, and you see cost and tokens per agent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do local models work without internet access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. With local models the platform can run fully air-gapped, and data stays inside your perimeter. The exception is licensing: without a connection to the license server, a separate offline licensing procedure is needed."
+          }
         }
       ]
     }
@@ -499,6 +550,17 @@ summary::-webkit-details-marker{display:none}.exp-sum::marker{content:""}
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Frequently asked <strong>questions</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>What is local GPU inference in TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Running open-weight models (for example Llama, DeepSeek, Mistral) on your own GPUs through local runtimes such as vLLM, Ollama or TGI, and serving them to agents, chats and APIs across the company from one console.</p></details>
+<details><summary><h3>Which model runtimes are supported?</h3><span class="pl" aria-hidden="true"></span></summary><p>OpenAI-compatible local runtimes, including vLLM, Ollama, LocalAI and TGI. You connect the model as a provider in TakeAny.AI and assign it to the agents you choose.</p></details>
+<details><summary><h3>Can several teams share the same GPUs?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. Roles and per-agent grants decide who uses which agent and model, and you see cost and tokens per agent.</p></details>
+<details><summary><h3>Do local models work without internet access?</h3><span class="pl" aria-hidden="true"></span></summary><p>Yes. With local models the platform can run fully air-gapped, and data stays inside your perimeter. The exception is licensing: without a connection to the license server, a separate offline licensing procedure is needed.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="04 CTA">
   <div class="container cta-grid">
     <div><h2>Turn your GPU servers <strong>into a ready AI platform today</strong></h2></div>

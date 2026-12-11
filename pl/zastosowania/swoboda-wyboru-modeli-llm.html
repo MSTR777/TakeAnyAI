@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/model-freedom">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/model-freedom">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -158,6 +170,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Swoboda wyboru modeli",
           "item": "https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest swoboda wyboru modeli LLM w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To możliwość przypisania każdemu agentowi innego modelu: lokalnego open-weight (vLLM, Ollama) albo komercyjnego przez API, z własnymi kluczami. Zmiana modelu nie wymaga przebudowy agenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jakich dostawców modeli mogę podłączyć?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dowolnego dostawcę zgodnego z API OpenAI, m.in. OpenRouter, Azure OpenAI, AWS Bedrock, Google Vertex AI, Anthropic API, OpenAI API oraz lokalne runtime’y, takie jak vLLM, Ollama, LocalAI i TGI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie są przechowywane klucze API dostawców?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W magazynie sekretów po stronie hosta. Klucze nie są udostępniane agentowi, a tokeny rozliczasz bezpośrednio u dostawcy, bez narzutu platformy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy TakeAny.AI automatycznie przełącza modele?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model wybierasz per agent. Automatyczny routing między modelami według kosztu lub zadania jest na roadmapie, a dziś koszt i tokeny każdego agenta porównasz w panelu zużycia."
+          }
         }
       ]
     }
@@ -440,7 +491,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <rect class="knockout" x="36" y="114" width="208" height="20"></rect><text class="lbl-lit" x="44" y="129">TWOJA INFRASTRUKTURA</text>
 <rect class="panel" x="36" y="154" width="448" height="52" rx="10"></rect><text class="val" x="56" y="188">TakeAny.AI</text><text class="mono-sm" x="464" y="185" text-anchor="end">LLM GATEWAY</text>
 <rect class="panel-2" x="36" y="222" width="217" height="88" rx="10"></rect><use href="#um-model" class="pic" x="52" y="236" width="28" height="28"></use><text class="mono-sm" x="52" y="284">01</text><text class="lbl-ink" x="52" y="300" style="font-size:12px">MODEL PER AGENT</text>
-<rect class="panel-2" x="267" y="222" width="217" height="88" rx="10"></rect><use href="#um-orch" class="pic" x="283" y="236" width="28" height="28"></use><text class="mono-sm" x="283" y="284">02</text><text class="lbl-ink" x="283" y="300" style="font-size:12px">ROUTING I FAILOVER</text>
+<rect class="panel-2" x="267" y="222" width="217" height="88" rx="10"></rect><use href="#um-orch" class="pic" x="283" y="236" width="28" height="28"></use><text class="mono-sm" x="283" y="284">02</text><text class="lbl-ink" x="283" y="300" style="font-size:12px">LOKALNE I CHMUROWE</text>
 <rect class="panel-2" x="36" y="322" width="217" height="88" rx="10"></rect><use href="#um-pol" class="pic" x="52" y="336" width="28" height="28"></use><text class="mono-sm" x="52" y="384">03</text><text class="lbl-ink" x="52" y="400" style="font-size:12px">WŁASNE KLUCZE (BYOK)</text>
 <rect class="panel-2" x="267" y="322" width="217" height="88" rx="10"></rect><use href="#um-cost" class="pic" x="283" y="336" width="28" height="28"></use><text class="mono-sm" x="283" y="384">04</text><text class="lbl-ink" x="283" y="400" style="font-size:12px">KOSZT PER MODEL</text>
 <rect class="panel-lit" x="36" y="426" width="448" height="64" rx="10"></rect><text class="lbl-lit" x="56" y="453">DOWOLNY MODEL ZGODNY Z OPENAI API</text><text class="mono-sm" x="56" y="474" style="fill:var(--lit-deep)">ZMIANA MODELU BEZ ZMIANY AGENTA</text>
@@ -492,7 +543,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Testuj najnowsze modele rynkowe lub własne wersje open-source na autentycznych dokumentach firmy. Dzięki sprzętowej izolacji (Firecracker MicroVM) i automatycznym filtrom PII masz pewność, że testowany model nie wycieknie danych RODO ani nie naruszy stabilności Twoich systemów CRM/ERP.</p>
         <details class="uc-more"><summary>Szczegóły</summary><ul class="uc-bul">
           <li><strong>Testy bez ryzyka RODO:</strong> Dane osobowe i tajemnice firmy są filtrowane przed wysłaniem do modelu.</li>
-          <li><strong>Obsługa Local AI:</strong> Testuj darmowe modele lokalne (Ollama, vLLM) w trybie 100% air-gap, bez łączności z siecią zewnętrzną.</li>
+          <li><strong>Obsługa Local AI:</strong> Testuj darmowe modele lokalne (Ollama, vLLM) w trybie air-gap, bez łączności z siecią zewnętrzną.</li>
         </ul></details>
       </div>
       <div class="uc-card" style="gap:12px">
@@ -539,7 +590,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </a>
       <a href="/pl/zastosowania/rag-dla-firmy" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>02 · Asystent RAG</span>
-        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Firmowy RAG, w którym dane nie opuszczają firmy.</h3>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Firmowy RAG, w którym z modelem lokalnym dane zostają w firmie.</h3>
       </a>
     </div>
     <a href="/pl/zastosowania" class="uc-foot" style="margin-top:16px;text-decoration:none">
@@ -594,6 +645,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest swoboda wyboru modeli LLM w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To możliwość przypisania każdemu agentowi innego modelu: lokalnego open-weight (vLLM, Ollama) albo komercyjnego przez API, z własnymi kluczami. Zmiana modelu nie wymaga przebudowy agenta.</p></details>
+<details><summary><h3>Jakich dostawców modeli mogę podłączyć?</h3><span class="pl" aria-hidden="true"></span></summary><p>Dowolnego dostawcę zgodnego z API OpenAI, m.in. OpenRouter, Azure OpenAI, AWS Bedrock, Google Vertex AI, Anthropic API, OpenAI API oraz lokalne runtime’y, takie jak vLLM, Ollama, LocalAI i TGI.</p></details>
+<details><summary><h3>Gdzie są przechowywane klucze API dostawców?</h3><span class="pl" aria-hidden="true"></span></summary><p>W magazynie sekretów po stronie hosta. Klucze nie są udostępniane agentowi, a tokeny rozliczasz bezpośrednio u dostawcy, bez narzutu platformy.</p></details>
+<details><summary><h3>Czy TakeAny.AI automatycznie przełącza modele?</h3><span class="pl" aria-hidden="true"></span></summary><p>Model wybierasz per agent. Automatyczny routing między modelami według kosztu lub zadania jest na roadmapie, a dziś koszt i tokeny każdego agenta porównasz w panelu zużycia.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="04 CTA">
   <div class="container cta-grid">
     <div><h2>Uruchom to <strong>tam, gdzie możesz tego bronić</strong></h2></div>

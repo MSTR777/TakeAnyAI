@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/ai-for-erp-crm">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/ai-dla-erp-i-crm">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/ai-for-erp-crm">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -170,6 +182,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Legacy ERP and CRM",
           "item": "https://takeany.ai/en/use-cases/ai-for-erp-crm"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/ai-dla-erp-i-crm#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest AI dla ERP i CRM w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To agenci AI, którzy czytają i przetwarzają dane z systemów ERP, CRM i HRM przez integracje, skrypty Python i workflow, działając na Twojej infrastrukturze. Każde wywołanie przechodzi przez guardrails na wejściu i wyjściu, a koszty i działania trafiają do logów."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy trzeba przebudowywać istniejący system ERP lub CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Agent łączy się z systemem przez to, co już masz: API, serwery MCP, SSH w skryptach i workflow albo bazę PostgreSQL podłączoną tylko do odczytu jako źródło danych. Logika integracji zostaje w wersjonowanych skryptach Python."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak kontrolować koszty agentów pracujących na danych ERP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ustawiasz miesięczne budżety z prognozą i limity wydatków, a koszt i tokeny widzisz osobno dla każdego agenta. Rozliczenie platformy liczy ukończone uruchomienia, bez narzutu na tokeny modeli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy dane z ERP mogą zostać w firmie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, jeśli agent korzysta z modelu lokalnego (np. vLLM lub Ollama): wtedy dane zostają w Twoim perymetrze. Gdy podłączysz model w chmurze, ta część ruchu trafia do wybranego dostawcy, więc wybór modelu ustalasz per agent."
+          }
         }
       ]
     }
@@ -416,7 +467,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <p class="uc-crumb"><a href="/pl/zastosowania">Zastosowania</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">Starsze systemy ERP i CRM</span></p>
     <span class="eyebrow"><span class="dot"></span>Nadzorowana integracja firmowa</span>
     <h1 style="max-width:26ch">Dodaj AI do kluczowych <strong>starszych systemów ERP i CRM</strong></h1>
-    <p class="lede" style="max-width:76ch">Sandbox microVM, podwójne firewalle LLM i twarde limity budżetu utrzymują wykonanie bezpieczne i zaakceptowane przez CFO.</p>
+    <p class="lede" style="max-width:76ch">Podwójne firewalle LLM, procesy pomocnicze w izolowanych microVM i limity budżetu utrzymują wykonanie bezpieczne i zaakceptowane przez CFO.</p>
     <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Zespół potrzebuje środowiska sandbox, by podłączyć agentów do kluczowych systemów ERP i CRM bez ryzyka dla danych produkcyjnych i bez przekraczania budżetu. TakeAny.AI zapewnia izolowane wykonanie z firewallami bezpieczeństwa na wejściu i wyjściu, więc inżynierowie budują i testują wartościowe integracje, a finanse kontrolują wydatki na tokeny.</p>
     <div class="hero-cta" style="margin-top:30px">
       <a class="btn btn-primary btn-lg" href="/pl/zacznij">Rozpocznij <span class="arrow">→</span></a>
@@ -437,7 +488,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <rect class="perimeter" x="20" y="124" width="480" height="386" rx="10"></rect>
 <rect class="knockout" x="36" y="114" width="208" height="20"></rect><text class="lbl-lit" x="44" y="129">TWOJA INFRASTRUKTURA</text>
 <rect class="panel" x="36" y="154" width="448" height="52" rx="10"></rect><text class="val" x="56" y="188">TakeAny.AI</text><text class="mono-sm" x="464" y="185" text-anchor="end">AGENCI · SKRYPTY PYTHON</text>
-<rect class="panel-2" x="36" y="222" width="217" height="88" rx="10"></rect><use href="#ue-exec" class="pic" x="52" y="236" width="28" height="28"></use><text class="mono-sm" x="52" y="284">01</text><text class="lbl-ink" x="52" y="300" style="font-size:12px">SANDBOX MICROVM</text>
+<rect class="panel-2" x="36" y="222" width="217" height="88" rx="10"></rect><use href="#ue-exec" class="pic" x="52" y="236" width="28" height="28"></use><text class="mono-sm" x="52" y="284">01</text><text class="lbl-ink" x="52" y="300" style="font-size:12px">UPRAWNIENIA</text>
 <rect class="panel-2" x="267" y="222" width="217" height="88" rx="10"></rect><use href="#ue-pol" class="pic" x="283" y="236" width="28" height="28"></use><text class="mono-sm" x="283" y="284">02</text><text class="lbl-ink" x="283" y="300" style="font-size:12px">FIREWALLE LLM</text>
 <rect class="panel-2" x="36" y="322" width="217" height="88" rx="10"></rect><use href="#ue-cost" class="pic" x="52" y="336" width="28" height="28"></use><text class="mono-sm" x="52" y="384">03</text><text class="lbl-ink" x="52" y="400" style="font-size:12px">LIMITY BUDŻETU</text>
 <rect class="panel-2" x="267" y="322" width="217" height="88" rx="10"></rect><use href="#ue-audit" class="pic" x="283" y="336" width="28" height="28"></use><text class="mono-sm" x="283" y="384">04</text><text class="lbl-ink" x="283" y="400" style="font-size:12px">ŚLAD AUDYTOWY</text>
@@ -455,7 +506,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <rect class="panel-2" x="121.33333333333333" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="170" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">API</text><path class="link" d="M170 38V60"></path><rect class="node" x="168.5" y="58.5" width="3" height="3"></rect>
 <rect class="panel-2" x="226.66666666666666" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="275" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">HARMONOGRAM</text><path class="link" d="M275 38V60"></path><rect class="node" x="273.5" y="58.5" width="3" height="3"></rect>
 <rect class="panel" x="20" y="60" width="300" height="30" rx="8"></rect><text class="val" x="32" y="81" style="font-size:16px">TakeAny.AI</text><text class="mono-sm" x="308" y="79" text-anchor="end" style="font-size:8.5px;letter-spacing:.08em">AGENCI · SKRYPTY PYTHON</text>
-<rect class="panel-2" x="20" y="98" width="146" height="30" rx="7"></rect><use href="#ue-exec" class="pic" x="28" y="105" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="52" y="116.5" style="font-size:9.5px;letter-spacing:.06em">SANDBOX MICROVM</text>
+<rect class="panel-2" x="20" y="98" width="146" height="30" rx="7"></rect><use href="#ue-exec" class="pic" x="28" y="105" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="52" y="116.5" style="font-size:9.5px;letter-spacing:.06em">UPRAWNIENIA</text>
 <rect class="panel-2" x="174" y="98" width="146" height="30" rx="7"></rect><use href="#ue-pol" class="pic" x="182" y="105" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="206" y="116.5" style="font-size:9.5px;letter-spacing:.06em">FIREWALLE LLM</text>
 <rect class="panel-2" x="20" y="134" width="146" height="30" rx="7"></rect><use href="#ue-cost" class="pic" x="28" y="141" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="52" y="152.5" style="font-size:9.5px;letter-spacing:.06em">LIMITY BUDŻETU</text>
 <rect class="panel-2" x="174" y="134" width="146" height="30" rx="7"></rect><use href="#ue-audit" class="pic" x="182" y="141" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="206" y="152.5" style="font-size:9.5px;letter-spacing:.06em">ŚLAD AUDYTOWY</text>
@@ -493,7 +544,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Native air-gap &amp; RODO</span>
         <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Pełna suwerenność danych</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Możliwość uruchomienia w trybie 100% on-premise na własnym serwerze (Single Go Binary). Pełna zgodność z wymogami NIS2, DORA oraz EU AI Act dzięki rejestracji każdego kroku decyzyjnego w lokalnych logach audytowych.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Możliwość uruchomienia on-premise na własnym serwerze (Single Go Binary). Wspiera obowiązki z NIS2, DORA i EU AI Act (art. 12, prowadzenie rejestrów) dzięki zapisowi każdego kroku decyzyjnego w lokalnych logach audytowych.</p>
       </div>
     </div>
     <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
@@ -607,6 +658,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest AI dla ERP i CRM w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To agenci AI, którzy czytają i przetwarzają dane z systemów ERP, CRM i HRM przez integracje, skrypty Python i workflow, działając na Twojej infrastrukturze. Każde wywołanie przechodzi przez guardrails na wejściu i wyjściu, a koszty i działania trafiają do logów.</p></details>
+<details><summary><h3>Czy trzeba przebudowywać istniejący system ERP lub CRM?</h3><span class="pl" aria-hidden="true"></span></summary><p>Nie. Agent łączy się z systemem przez to, co już masz: API, serwery MCP, SSH w skryptach i workflow albo bazę PostgreSQL podłączoną tylko do odczytu jako źródło danych. Logika integracji zostaje w wersjonowanych skryptach Python.</p></details>
+<details><summary><h3>Jak kontrolować koszty agentów pracujących na danych ERP?</h3><span class="pl" aria-hidden="true"></span></summary><p>Ustawiasz miesięczne budżety z prognozą i limity wydatków, a koszt i tokeny widzisz osobno dla każdego agenta. Rozliczenie platformy liczy ukończone uruchomienia, bez narzutu na tokeny modeli.</p></details>
+<details><summary><h3>Czy dane z ERP mogą zostać w firmie?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak, jeśli agent korzysta z modelu lokalnego (np. vLLM lub Ollama): wtedy dane zostają w Twoim perymetrze. Gdy podłączysz model w chmurze, ta część ruchu trafia do wybranego dostawcy, więc wybór modelu ustalasz per agent.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="06 CTA">
   <div class="container" style="margin-bottom:26px">
     <p style="margin:0;max-width:72ch;font-size:17px;line-height:1.6;color:var(--muted);text-wrap:pretty">Uruchom suwerenny <strong style="color:var(--ink);font-weight:500">TakeAny.AI Control Plane</strong> w kilka minut i zaoferuj swojemu zespołowi oraz klientom bezpieczną automatyzację procesów biznesowych bez opłat za kroki i bez ryzyka wycieku danych.</p>

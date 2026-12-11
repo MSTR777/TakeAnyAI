@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/model-freedom">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/swoboda-wyboru-modeli-llm">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/model-freedom">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -111,6 +123,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Model Selection",
           "item": "https://takeany.ai/en/use-cases/model-freedom"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/model-freedom#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is model freedom in TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can assign a different model to each agent: a local open-weight model (vLLM, Ollama) or a commercial one through an API with your own keys. Changing the model does not require rebuilding the agent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model providers can I connect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any OpenAI-compatible provider, including OpenRouter, Azure OpenAI, AWS Bedrock, Google Vertex AI, the Anthropic API and the OpenAI API, plus local runtimes such as vLLM, Ollama, LocalAI and TGI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are provider API keys stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the host-side secret store. Keys are never exposed to the agent, and you pay for tokens directly to the provider with no platform markup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TakeAny.AI switch models automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You choose the model per agent. Automatic routing between models by cost or task is on the roadmap; today you compare each agent’s cost and tokens in the usage view."
+          }
         }
       ]
     }
@@ -381,7 +432,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </a>
       <a href="/en/use-cases/self-hosted-rag-assistant" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>02 · RAG assistant</span>
-        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where your data never leaves the perimeter.</h3>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Enterprise RAG where, with local models, your data stays inside the perimeter.</h3>
       </a>
     </div>
     <a href="/en/use-cases" class="uc-foot" style="margin-top:16px;text-decoration:none">
@@ -391,6 +442,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Frequently asked <strong>questions</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>What is model freedom in TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>You can assign a different model to each agent: a local open-weight model (vLLM, Ollama) or a commercial one through an API with your own keys. Changing the model does not require rebuilding the agent.</p></details>
+<details><summary><h3>Which model providers can I connect?</h3><span class="pl" aria-hidden="true"></span></summary><p>Any OpenAI-compatible provider, including OpenRouter, Azure OpenAI, AWS Bedrock, Google Vertex AI, the Anthropic API and the OpenAI API, plus local runtimes such as vLLM, Ollama, LocalAI and TGI.</p></details>
+<details><summary><h3>Where are provider API keys stored?</h3><span class="pl" aria-hidden="true"></span></summary><p>In the host-side secret store. Keys are never exposed to the agent, and you pay for tokens directly to the provider with no platform markup.</p></details>
+<details><summary><h3>Does TakeAny.AI switch models automatically?</h3><span class="pl" aria-hidden="true"></span></summary><p>You choose the model per agent. Automatic routing between models by cost or task is on the roadmap; today you compare each agent’s cost and tokens in the usage view.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="05 Close">
   <div class="container cta-grid">
     <div><h2>Run it <strong>where you can defend it</strong></h2></div>

@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/chatbot-widget">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/chatbot-z-baza-wiedzy">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/chatbot-widget">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -141,14 +153,71 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "url": "https://takeany.ai/en/use-cases/chatbot-widget",
       "name": "Chatbot wsparcia, który odpowiada tylko z Twoich treści.",
       "description": "Chatbot informacyjny na własnej infrastrukturze, który odpowiada wyłącznie z dostarczonych przez Ciebie dokumentów — z firewallami na wejściu i wyjściu, cytowaniem źródeł na poziomie strony oraz widgetem webowym lub API zgodnym z OpenAI.",
-      "isPartOf": { "@type": "CollectionPage", "url": "https://takeany.ai/en/use-cases" }
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://takeany.ai/en/use-cases"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://takeany.ai/en/" },
-        { "@type": "ListItem", "position": 2, "name": "Zastosowania", "item": "https://takeany.ai/en/use-cases" },
-        { "@type": "ListItem", "position": 3, "name": "Chatbot widget", "item": "https://takeany.ai/en/use-cases/chatbot-widget" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zastosowania",
+          "item": "https://takeany.ai/en/use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chatbot widget",
+          "item": "https://takeany.ai/en/use-cases/chatbot-widget"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/chatbot-z-baza-wiedzy#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest chatbot z bazą wiedzy w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To widget czatu na Twojej stronie, który odpowiada wyłącznie z zatwierdzonych przez Ciebie dokumentów i stron. Działa jako agent na Twojej infrastrukturze, z guardrails na wejściu i filtrem danych osobowych na wyjściu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak osadzić chatbota na stronie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wklejasz jedną linijkę JavaScriptu w kod strony. Ten sam agent może też odpowiadać przez API zgodne z OpenAI, więc nie trzeba budować osobnej integracji."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co się dzieje, gdy chatbot nie zna odpowiedzi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agent ma zasadę odmowy: jeśli w bazie wiedzy nie ma odpowiedzi, mówi o tym zamiast zgadywać. Rolę, zakres tematów i ton ustawiasz raz w prompcie systemowym."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy chatbot wspiera obowiązki z RODO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wspiera je konkretnymi mechanizmami: filtr wyjściowy zamienia wykryte dane osobowe na znaczniki, dostęp kontrolują role, a rozmowy trafiają do logów. To ograniczenie ryzyka, nie certyfikat ani pełny program zgodności z RODO."
+          }
+        }
       ]
     }
   ]
@@ -418,7 +487,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Wartość</span></span>
-      <h2>Bezpieczny chatbot z Twoją bazą wiedzy. <strong>Pełna zgodność z prawem UE</strong></h2>
+      <h2>Bezpieczny chatbot z Twoją bazą wiedzy. <strong>Mechanizmy wspierające RODO i AI Act</strong></h2>
     </header>
     <div class="uc-caps uc-rail">
       <div class="uc-card" style="gap:12px">
@@ -694,6 +763,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest chatbot z bazą wiedzy w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To widget czatu na Twojej stronie, który odpowiada wyłącznie z zatwierdzonych przez Ciebie dokumentów i stron. Działa jako agent na Twojej infrastrukturze, z guardrails na wejściu i filtrem danych osobowych na wyjściu.</p></details>
+<details><summary><h3>Jak osadzić chatbota na stronie?</h3><span class="pl" aria-hidden="true"></span></summary><p>Wklejasz jedną linijkę JavaScriptu w kod strony. Ten sam agent może też odpowiadać przez API zgodne z OpenAI, więc nie trzeba budować osobnej integracji.</p></details>
+<details><summary><h3>Co się dzieje, gdy chatbot nie zna odpowiedzi?</h3><span class="pl" aria-hidden="true"></span></summary><p>Agent ma zasadę odmowy: jeśli w bazie wiedzy nie ma odpowiedzi, mówi o tym zamiast zgadywać. Rolę, zakres tematów i ton ustawiasz raz w prompcie systemowym.</p></details>
+<details><summary><h3>Czy chatbot wspiera obowiązki z RODO?</h3><span class="pl" aria-hidden="true"></span></summary><p>Wspiera je konkretnymi mechanizmami: filtr wyjściowy zamienia wykryte dane osobowe na znaczniki, dostęp kontrolują role, a rozmowy trafiają do logów. To ograniczenie ryzyka, nie certyfikat ani pełny program zgodności z RODO.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="07 Close">
   <div class="container cta-grid">
     <div><h2>Chatbot, który zna Twoją firmę <strong>i nie zmyśla odpowiedzi</strong></h2></div>

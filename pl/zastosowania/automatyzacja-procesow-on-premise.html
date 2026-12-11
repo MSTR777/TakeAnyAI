@@ -7,6 +7,18 @@
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
 <x-dc>
@@ -140,6 +152,45 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 3,
           "name": "Workflow automation",
           "item": "https://takeany.ai/en/use-cases/self-hosted-workflow-automation"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest automatyzacja procesów on-premise w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To workflow i skrypty Python, które uruchamiasz z harmonogramu, z agenta albo ręcznie, na własnym serwerze. Łączą się z systemami firmy przez integracje (m.in. SSH, IMAP, MCP), a każde uruchomienie ma historię i logi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak liczony jest koszt automatyzacji?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Płacisz za ukończone uruchomienie procesu, nie za każdy krok. Pętla agenta z jednym krokiem i z pięćdziesięcioma krokami to jedno uruchomienie, a tokeny modeli rozliczasz bezpośrednio u dostawcy, bez narzutu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę budować procesy bez programowania?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Workflow składasz wizualnie, a Asystent konfiguracji przygotowuje elementy z opisu w czacie i czeka na Twoją akceptację. Tam, gdzie potrzebna jest własna logika, dopisujesz skrypt Python."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy automatyzacja działa bez chmury?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Platforma działa na Twojej infrastrukturze jako jeden plik binarny z lokalną bazą. Z modelami lokalnymi może pracować w pełni air-gap. Jeśli proces korzysta z modelu w chmurze, ten ruch trafia do wybranego dostawcy."
+          }
         }
       ]
     }
@@ -349,7 +400,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 <figure class="ill-fig uc-ill">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="uw-orch" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2" fill="currentColor" stroke="none"></circle><path d="M7.2 12H16" stroke="var(--icn-accent)"></path><path d="M7 11C11 11 11.5 5.5 16 5.5M7 13C11 13 11.5 18.5 16 18.5"></path><rect x="16" y="3.6" width="4.4" height="4" rx="1.2"></rect><rect x="16" y="10" width="4.4" height="4" rx="1.2"></rect><rect x="16" y="16.4" width="4.4" height="4" rx="1.2"></rect></symbol><symbol id="uw-exec" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5"></rect><path d="M10 8.2v7.6l6.2-3.8z" fill="var(--icn-accent)" stroke="none"></path></symbol><symbol id="uw-chat" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"></rect><path d="M8 17v3.6l4-3.6"></path><path d="M7 10.5h10" stroke="var(--icn-accent)"></path></symbol><symbol id="uw-audit" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.6"></rect><path d="M8 8h8M8 12h8M8 16h3.6"></path><path d="M13.6 16l1.7 1.7 3.1-3.3" stroke="var(--icn-accent)"></path></symbol></defs></svg>
-<svg class="ill ill-wide" viewBox="0 0 520 662" role="img" aria-labelledby="uw-t" style="overflow:visible"><title id="uw-t">Skrypty Python uruchamiane przez harmonogram, agenta lub użytkownika działają w mikromaszynach TakeAny.AI i przez integracje korzystają z systemów firmy, DataLake i baz wiedzy.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="519" height="661" rx="18"></rect>
+<svg class="ill ill-wide" viewBox="0 0 520 662" role="img" aria-labelledby="uw-t" style="overflow:visible"><title id="uw-t">Skrypty Python uruchamiane przez harmonogram, agenta lub użytkownika działają w TakeAny.AI i przez integracje korzystają z systemów firmy, DataLake i baz wiedzy.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="519" height="661" rx="18"></rect>
 <text class="lbl" x="34" y="40">WYZWALACZE</text>
 <rect class="panel-2" x="34" y="54" width="140" height="40" rx="20"></rect><text class="lbl-ink" x="104" y="79" text-anchor="middle" style="font-size:12px">HARMONOGRAM</text>
 <path class="link" d="M104 94V154"></path><rect class="node" x="102" y="92" width="4" height="4"></rect><rect class="node" x="102" y="152" width="4" height="4"></rect>
@@ -372,7 +423,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <path class="link" d="M456 490V558"></path><rect class="node" x="454" y="488" width="4" height="4"></rect><rect class="node" x="454" y="556" width="4" height="4"></rect><rect class="panel-2" x="412" y="558" width="88" height="52" rx="8"></rect><text class="lbl-ink" x="456" y="580" text-anchor="middle" style="font-size:11px">BAZY</text><text class="lbl-ink" x="456" y="596" text-anchor="middle" style="font-size:11px">WIEDZY</text>
 <text class="lbl" x="20" y="640">SYSTEMY FIRMY</text>
 </svg>
-<svg class="ill ill-port" viewBox="0 0 340 284" role="img" aria-labelledby="uw-tm" style="overflow:visible"><title id="uw-tm">Skrypty Python uruchamiane przez harmonogram, agenta lub użytkownika działają w mikromaszynach TakeAny.AI i przez integracje korzystają z systemów firmy, DataLake i baz wiedzy.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="339" height="283" rx="14"></rect>
+<svg class="ill ill-port" viewBox="0 0 340 284" role="img" aria-labelledby="uw-tm" style="overflow:visible"><title id="uw-tm">Skrypty Python uruchamiane przez harmonogram, agenta lub użytkownika działają w TakeAny.AI i przez integracje korzystają z systemów firmy, DataLake i baz wiedzy.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="339" height="283" rx="14"></rect>
 <rect class="perimeter" x="10" y="48" width="320" height="166" rx="9"></rect><rect class="knockout" x="18" y="42" width="82.4" height="12"></rect><text class="lbl-lit" x="24" y="51" style="font-size:9px;letter-spacing:.08em">TWÓJ SERWER</text>
 <rect class="panel-2" x="16" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="65" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">HARMONOGRAM</text><path class="link" d="M65 38V60"></path><rect class="node" x="63.5" y="58.5" width="3" height="3"></rect>
 <rect class="panel-2" x="121.33333333333333" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="170" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">AGENT</text><path class="link" d="M170 38V60"></path><rect class="node" x="168.5" y="58.5" width="3" height="3"></rect>
@@ -524,6 +575,17 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   </div>
 </section>
 
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Czym jest automatyzacja procesów on-premise w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To workflow i skrypty Python, które uruchamiasz z harmonogramu, z agenta albo ręcznie, na własnym serwerze. Łączą się z systemami firmy przez integracje (m.in. SSH, IMAP, MCP), a każde uruchomienie ma historię i logi.</p></details>
+<details><summary><h3>Jak liczony jest koszt automatyzacji?</h3><span class="pl" aria-hidden="true"></span></summary><p>Płacisz za ukończone uruchomienie procesu, nie za każdy krok. Pętla agenta z jednym krokiem i z pięćdziesięcioma krokami to jedno uruchomienie, a tokeny modeli rozliczasz bezpośrednio u dostawcy, bez narzutu.</p></details>
+<details><summary><h3>Czy mogę budować procesy bez programowania?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Workflow składasz wizualnie, a Asystent konfiguracji przygotowuje elementy z opisu w czacie i czeka na Twoją akceptację. Tam, gdzie potrzebna jest własna logika, dopisujesz skrypt Python.</p></details>
+<details><summary><h3>Czy automatyzacja działa bez chmury?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Platforma działa na Twojej infrastrukturze jako jeden plik binarny z lokalną bazą. Z modelami lokalnymi może pracować w pełni air-gap. Jeśli proces korzysta z modelu w chmurze, ten ruch trafia do wybranego dostawcy.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="05 Close">
   <div class="container cta-grid">
     <div><h2>Uruchom to <strong>tam, gdzie możesz tego bronić</strong></h2></div>
