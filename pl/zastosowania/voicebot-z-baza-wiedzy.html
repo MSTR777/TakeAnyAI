@@ -215,6 +215,22 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Co jest potrzebne, żeby uruchomić voicebota na TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pięć elementów. 1) Platforma TakeAny.AI: aktywna licencja i host z Linuksem i KVM, na własnym serwerze (on-premise) albo w chmurze prywatnej. 2) Moc obliczeniowa dla modelu: własny serwer z lokalnym runtime'em (vLLM, Ollama) albo operator API z Twoim kluczem (np. OpenRouter, Azure OpenAI). 3) Model LLM, który przypisujesz agentowi. 4) Dostawcy mowy: rozpoznawania mowy (speech-to-text) i syntezy mowy (text-to-speech), wybierani dla wejścia głosowego. Zewnętrzny dostawca dostaje nagranie rozmowy. 5) Baza wiedzy z treściami, z których voicebot odpowiada. Do rozmów telefonicznych potrzebna jest jeszcze centrala z trunkiem SIP albo linią rejestrowaną; do testów wystarczy przeglądarka."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak skonfigurować voicebota w TakeAny.AI krok po kroku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1) Dodaj dostawcę modeli i sprawdź połączenie testem. 2) Utwórz bazę wiedzy i podłącz źródła: pliki, linki albo stronę WWW. 3) Zbuduj agenta: model, prompt systemowy i bazy wiedzy, potem go opublikuj. 4) Utwórz wejście głosowe (Voice Ingress) dla tego agenta: język, powitanie, dostawcy mowy i maksymalny czas rozmowy. 5) Nadaj uprawnienia transcription.use i speech.use. 6) Przetestuj rozmowę w przeglądarce w zakładce Test. 7) Skieruj na agenta połączenia z centrali przez SIP."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Czym jest voicebot z bazą wiedzy w TakeAny.AI?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -760,6 +776,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
     <div class="faq-list">
+<details><summary><h3>Co jest potrzebne, żeby uruchomić voicebota na TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Pięć elementów. 1) Platforma TakeAny.AI: aktywna licencja i host z Linuksem i KVM, na własnym serwerze (on-premise) albo w chmurze prywatnej. 2) Moc obliczeniowa dla modelu: własny serwer z lokalnym runtime'em (vLLM, Ollama) albo operator API z Twoim kluczem (np. OpenRouter, Azure OpenAI). 3) Model LLM, który przypisujesz agentowi. 4) Dostawcy mowy: rozpoznawania mowy (speech-to-text) i syntezy mowy (text-to-speech), wybierani dla wejścia głosowego. Zewnętrzny dostawca dostaje nagranie rozmowy. 5) Baza wiedzy z treściami, z których voicebot odpowiada. Do rozmów telefonicznych potrzebna jest jeszcze centrala z trunkiem SIP albo linią rejestrowaną; do testów wystarczy przeglądarka.</p></details>
+<details><summary><h3>Jak skonfigurować voicebota w TakeAny.AI krok po kroku?</h3><span class="pl" aria-hidden="true"></span></summary><p>1) Dodaj dostawcę modeli i sprawdź połączenie testem. 2) Utwórz bazę wiedzy i podłącz źródła: pliki, linki albo stronę WWW. 3) Zbuduj agenta: model, prompt systemowy i bazy wiedzy, potem go opublikuj. 4) Utwórz wejście głosowe (Voice Ingress) dla tego agenta: język, powitanie, dostawcy mowy i maksymalny czas rozmowy. 5) Nadaj uprawnienia transcription.use i speech.use. 6) Przetestuj rozmowę w przeglądarce w zakładce Test. 7) Skieruj na agenta połączenia z centrali przez SIP.</p></details>
 <details><summary><h3>Czym jest voicebot z bazą wiedzy w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To wejście głosowe (Voice Ingress) do agenta, który już odpowiada w czacie. Voicebot odbiera połączenia przez SIP albo w przeglądarce, zamienia mowę na tekst, odpowiada z Twojej bazy wiedzy i czyta odpowiedź na głos.</p></details>
 <details><summary><h3>Jak podłączyć voicebota do centrali telefonicznej?</h3><span class="pl" aria-hidden="true"></span></summary><p>Na dwa sposoby: trunk SIP, w którym centrala kieruje połączenia na adres TakeAny.AI, albo linia rejestrowana, w której TakeAny.AI loguje się do centrali jak zwykły telefon. Agenta sprawdzisz wcześniej w rozmowie testowej w przeglądarce.</p></details>
 <details><summary><h3>Czy rozmówca może przerwać voicebota?</h3><span class="pl" aria-hidden="true"></span></summary><p>Tak. Gdy rozmówca zaczyna mówić, agent milknie i słucha. Czułość przerywania ustawiasz w czterech poziomach, a koniec wypowiedzi wykrywa lokalny proces na Twoim serwerze.</p></details>
