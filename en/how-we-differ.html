@@ -750,6 +750,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num">Market matrix</span>
       <h2>Detailed market <strong>comparison</strong></h2>
     </header>
+    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">The table compares TakeAny.AI with other market categories on dimensions known from classic standards and pricing models, e.g. environment, security and pricing model.</p>
     <p class="mx-hint">Scroll the table sideways →</p>
     <div class="cmp-wrap mx-wrap" data-screen-label="Matrix">
       <table class="cmp mx">
@@ -773,7 +774,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </tbody>
       </table>
     </div>
-    <p class="sub sec-more" style="margin:32px 0 0;max-width:860px">The table compares TakeAny.AI with other market categories on dimensions known from classic standards and pricing models, e.g. environment, security and pricing model.</p>
   </div>
 </section>
 
@@ -1292,6 +1292,9 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num">Full production stack</span>
       <h2>Collaboration instead of competition. <strong>The full production stack</strong></h2>
     </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">A common mistake engineers and developers make when automating an enterprise is writing manual integration scripts on open-source models (like Bielik running in Ollama) and treating them as competitors to TakeAny.AI. In reality, this is a complementary technology stack (Full Air-Gap Stack): the model thinks, TakeAny.AI acts and controls.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Thinking: open-weight models and engines (Ollama, Qwen, Mistral).</strong> Their sole task is to provide raw text quickly and locally, without any knowledge of the system architecture and without checking the security of the application logic.</p><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Action and control: the TakeAny.AI platform (Agent Control Plane).</strong> It removes the Day-1 Operational Gap burden of infrastructure management. It retrieves generated commands, runs them in an isolated Firecracker microVM hardware environment, enforces 35 granular access permissions (RBAC), protects company secrets from leaking and records an audit trail in 14 log domains.</p></div>
+    </details>
     <figure class="ill-fig st-ill" style="margin:0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fs-guard" viewBox="0 0 24 24"><path d="M12 2.8 19.4 5.6v5.6c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.6Z"></path><path d="M8.6 12l2.4 2.4 4.6-4.8" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-rbac" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.4 19.6c.6-3.4 2.9-5.4 5.6-5.4 1.6 0 3 .7 4 1.9"></path><rect x="15.2" y="13.4" width="6" height="5.6" rx="1.2" stroke="var(--icn-accent)"></rect><path d="M16.6 13.4v-1.5a1.6 1.6 0 0 1 3.2 0v1.5" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-vm" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z"></path><path d="M4 7.2l8 4.4 8-4.4"></path><path d="M12 11.6v9.6" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-log" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.4"></rect><path d="M8.5 8h7" stroke="var(--icn-accent)"></path><path d="M8.5 12h7M8.5 16h4"></path></symbol></defs></svg>
 <svg class="ill ill-wide" viewBox="0 0 1120 452" role="img" aria-labelledby="fs-t" style="overflow:visible"><title id="fs-t">Company systems pass tasks to TakeAny.AI, which acts and controls: input and output guardrails, resource-scoped RBAC with SSO, Firecracker microVM isolation and an audit trail in 14 log domains. TakeAny.AI sends a filtered prompt to a local model runner (Ollama, vLLM) with Bielik, Qwen and Mistral models, which replies with raw text. With local models, data stays in the company.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="1119" height="451" rx="18"></rect>
@@ -1335,9 +1338,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <text class="lbl-lit" x="18" y="468" style="font-size:9px;letter-spacing:.08em">WITH LOCAL MODELS, DATA STAYS IN THE COMPANY</text>
 </svg>
 </figure>
-    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">A common mistake engineers and developers make when automating an enterprise is writing manual integration scripts on open-source models (like Bielik running in Ollama) and treating them as competitors to TakeAny.AI. In reality, this is a complementary technology stack (Full Air-Gap Stack): the model thinks, TakeAny.AI acts and controls.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
-      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Thinking: open-weight models and engines (Ollama, Qwen, Mistral).</strong> Their sole task is to provide raw text quickly and locally, without any knowledge of the system architecture and without checking the security of the application logic.</p><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Action and control: the TakeAny.AI platform (Agent Control Plane).</strong> It removes the Day-1 Operational Gap burden of infrastructure management. It retrieves generated commands, runs them in an isolated Firecracker microVM hardware environment, enforces 35 granular access permissions (RBAC), protects company secrets from leaking and records an audit trail in 14 log domains.</p></div>
-    </details>
   </div>
 </section>
 
@@ -1414,6 +1414,9 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num">TakeAny.AI vs Ollama</span>
       <h2>Model runner and agent control plane. <strong>Together, not instead</strong></h2>
     </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">A common mistake in designing local AI systems is treating Ollama as a ready-made engine for building agents. Ollama is a great, lightweight tool for serving model weights, but by itself it cannot safely execute code, manage RBAC permissions, run browser task loops or protect against data leaks. TakeAny.AI is not a competitor to Ollama: it is a management layer (Control Plane) that can use an Ollama server as a local model provider and adds a rigorous B2B production environment around it.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0">Combining TakeAny.AI and Ollama creates a 100% sovereign, isolated (air-gap) AI stack inside your server room. Ollama ensures that queries and company data do not leak to commercial cloud providers. TakeAny.AI ensures that code and automations generated by the local model do not damage internal servers or transmit unauthorised data within the local network.</p></div>
+    </details>
     <div class="cmp-wrap mx-wrap">
       <table class="cmp mx ox">
         <colgroup><col class="c-param"><col class="c-takeany"><col class="c-other"></colgroup>
@@ -1434,9 +1437,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </tbody>
       </table>
     </div>
-    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">A common mistake in designing local AI systems is treating Ollama as a ready-made engine for building agents. Ollama is a great, lightweight tool for serving model weights, but by itself it cannot safely execute code, manage RBAC permissions, run browser task loops or protect against data leaks. TakeAny.AI is not a competitor to Ollama: it is a management layer (Control Plane) that can use an Ollama server as a local model provider and adds a rigorous B2B production environment around it.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
-      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0">Combining TakeAny.AI and Ollama creates a 100% sovereign, isolated (air-gap) AI stack inside your server room. Ollama ensures that queries and company data do not leak to commercial cloud providers. TakeAny.AI ensures that code and automations generated by the local model do not damage internal servers or transmit unauthorised data within the local network.</p></div>
-    </details>
   </div>
 </section>
 
