@@ -46,6 +46,23 @@
 #faq-uc details[open] .pl::after{transform:rotate(0)}
 #faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
 </style>
+<style id="howto-css">
+.howto{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.howto-spine{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 24px;background:#5C2A6B;color:#fff}
+.howto-spine b{font-size:18px;font-weight:600;letter-spacing:-0.01em}
+.howto-spine span{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#DCCCF0}
+.howto-row{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;align-items:stretch;padding:24px;gap:0;background:var(--paper-2)}
+.howto-col{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.howto-k{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)}
+.howto-col h3{margin:0;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.2;color:var(--ink)}
+.howto-opts{display:flex;flex-direction:column;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.howto-opts li{padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--ink);background:#FAF8FC}
+.howto-col p{margin:auto 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.howto-arr{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:18px;color:#8B3DFF}
+.howto-extra{padding:14px 24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.howto-extra b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.howto-row{grid-template-columns:1fr;padding:16px}.howto-arr{height:30px;transform:rotate(90deg)}}
+</style>
 </head>
 <body>
 <x-dc>
@@ -769,6 +786,18 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
       <button type="button" data-rail-nav="next" aria-label="Następne" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
     </div>
+  </div>
+</section>
+
+<section class="section" id="jak-uruchomic" data-screen-label="07b How to start">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Jak uruchomić</span></span>
+      <h2>Trzy decyzje, <strong>jedna platforma</strong></h2>
+      <p class="sub" style="max-width:76ch">Wybierasz, gdzie działa platforma, skąd bierze moc obliczeniową i który model odpowiada. Resztę spina TakeAny.AI.</p>
+    </header>
+    <figure class="howto" role="img" aria-label="Schemat wdrożenia: platforma TakeAny.AI spina wybór wdrożenia (on-premise albo chmura prywatna), mocy obliczeniowej i modelu; dla voicebota dochodzą dostawcy mowy i centrala SIP" style="margin:0"><div class="howto-spine"><b>TakeAny.AI</b><span>Control Plane · agent · baza wiedzy · guardrails · uprawnienia · budżet</span></div><div class="howto-row"><div class="howto-col"><span class="howto-k">01 · Wdrożenie</span><h3>Gdzie działa platforma</h3><ul class="howto-opts"><li>On-premise, na Twoim serwerze</li><li>Chmura prywatna</li></ul><p>Host z Linuksem i KVM.</p></div><div class="howto-arr" aria-hidden="true">→</div><div class="howto-col"><span class="howto-k">02 · Compute</span><h3>Skąd moc obliczeniowa</h3><ul class="howto-opts"><li>Własny serwer (vLLM, Ollama)</li><li>Operator API z Twoim kluczem</li></ul><p>Np. OpenRouter, Azure OpenAI, AWS Bedrock.</p></div><div class="howto-arr" aria-hidden="true">→</div><div class="howto-col"><span class="howto-k">03 · Model</span><h3>Który model odpowiada</h3><ul class="howto-opts"><li>Open-weight, lokalnie</li><li>Frontier przez API</li></ul><p>Air-gap tylko z modelami lokalnymi.</p></div></div><div class="howto-extra"><b>Dla voicebota dochodzą:</b> dostawcy mowy (speech-to-text, text-to-speech) i centrala z trunkiem SIP. Do testów wystarczy przeglądarka.</div></figure>
+    <a href="/pl/zacznij" class="uc-foot" style="margin-top:24px;text-decoration:none"><span>Darmowy sandbox albo instalacja u Ciebie</span><span class="right">Rozpocznij <span class="arrow">→</span></span></a>
   </div>
 </section>
 

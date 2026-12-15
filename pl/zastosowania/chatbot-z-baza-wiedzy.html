@@ -19,6 +19,23 @@
 #faq-uc details[open] .pl::after{transform:rotate(0)}
 #faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
 </style>
+<style id="howto-css">
+.howto{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.howto-spine{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:16px 24px;background:#5C2A6B;color:#fff}
+.howto-spine b{font-size:18px;font-weight:600;letter-spacing:-0.01em}
+.howto-spine span{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#DCCCF0}
+.howto-row{display:grid;grid-template-columns:1fr 32px 1fr 32px 1fr;align-items:stretch;padding:24px;gap:0;background:var(--paper-2)}
+.howto-col{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.howto-k{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)}
+.howto-col h3{margin:0;font-size:20px;font-weight:500;letter-spacing:-0.015em;line-height:1.2;color:var(--ink)}
+.howto-opts{display:flex;flex-direction:column;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.howto-opts li{padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--ink);background:#FAF8FC}
+.howto-col p{margin:auto 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.howto-arr{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:18px;color:#8B3DFF}
+.howto-extra{padding:14px 24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.howto-extra b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.howto-row{grid-template-columns:1fr;padding:16px}.howto-arr{height:30px;transform:rotate(90deg)}}
+</style>
 </head>
 <body>
 <x-dc>
@@ -465,16 +482,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <p class="uc-crumb"><a href="/pl/zastosowania">Zastosowania</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">Widget chatbota</span></p>
     <span class="eyebrow"><span class="dot"></span>Chatbot informacyjny dla klientów</span>
     <h1 style="max-width:26ch">Chatbot wsparcia, który <strong>odpowiada tylko z Twoich treści</strong></h1>
-    <p class="lede" style="max-width:76ch">Zamień powtarzające się pytania klientów w natychmiastowe odpowiedzi z cytowaniem — chatbot czyta tylko zatwierdzone przez Ciebie pliki i strony, działając na Twojej infrastrukturze.</p>
+    <p class="lede" style="max-width:76ch">Odpowiedzi z cytowaniem na powtarzalne pytania klientów. Chatbot czyta tylko zatwierdzone przez Ciebie pliki i strony, na Twojej infrastrukturze.</p>
     <div class="hero-cta" style="margin-top:30px">
       <a class="btn btn-primary btn-lg" href="/pl/zacznij">Rozpocznij <span class="arrow">→</span></a>
       <a class="cta-link" href="/en/docs#chat-widget" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Zobacz dokumentację widgetu</a>
     </div>
     <ul style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">
       <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Odpowiedzi tylko z zatwierdzonych treści</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Firewalle na wejściu i wyjściu</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Guardrails na wejściu i wyjściu</li>
       <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Widget webowy lub API zgodne z OpenAI</li>
-      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>On-premise lub chmura SaaS</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>On-premise lub chmura prywatna</li>
     </ul>
    </div>
    <div class="uc-figslot" style="padding:0;background:none;border:none;min-height:0">
@@ -489,32 +506,32 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Wartość</span></span>
       <h2>Bezpieczny chatbot z Twoją bazą wiedzy. <strong>Mechanizmy wspierające RODO i AI Act</strong></h2>
     </header>
-    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Widget TakeAny.AI to lekki moduł czatu informacyjnego osadzany na dowolnej stronie WWW. Działa na bazie wiedzy RAG i Twojej infrastrukturze — on-premise lub w prywatnej chmurze. Zbudowany na bazie wiedzy RAG z firewallami na wejściu i wyjściu, więc każdą odpowiedź da się powiązać ze źródłem, a każde pytanie jest sprawdzane, zanim dotrze do modelu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Lekki widget czatu na Twojej stronie. Odpowiada z bazy wiedzy RAG, działa na Twojej infrastrukturze, a guardrails sprawdzają pytanie, zanim dotrze do modelu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="uc-caps uc-rail">
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Korzyść 01</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Widget WWW</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Wdrożenie bez pisania kodu</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Osadzenie czatu sprowadza się do wklejenia jednej linijki JavaScriptu w serwisie WWW. Bez integracji po stronie zespołu deweloperskiego i bez przebudowy strony.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Jedna linijka JavaScriptu na stronie. Bez pracy deweloperów i bez przebudowy serwisu.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Korzyść 02</span>
-        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tryb informacyjny, zgodny z RODO</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Chatbot odpowiada z dokumentów i nie sięga do CRM ani ERP, więc nie potrzebuje danych osobowych. Retencję historii rozmów można wyłączyć całkowicie (Zero Data Retention).</p>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Prywatność</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tryb informacyjny, bez danych osobowych</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Chatbot odpowiada z dokumentów i nie sięga do CRM ani ERP. Retencję historii rozmów możesz wyłączyć (Zero Data Retention).</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Korzyść 03</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zasada odmowy</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Odpowiedź tylko z zaindeksowanej wiedzy</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Podwójne zapory bezpieczeństwa (Dual Safety Firewalls) blokują odpowiedzi, które nie mają potwierdzenia w bazie wiedzy. Zamiast domysłu klient dostaje informację, że tej odpowiedzi nie ma w źródłach.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Agent ma zasadę odmowy: gdy w bazie wiedzy nie ma odpowiedzi, mówi to, zamiast zgadywać.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Korzyść 04</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Kontrola kosztów</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Przewidywalne koszty</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Brak opłat za unikalnych użytkowników, brak narzutu na tokeny (0% Token Markup) i brak opłat za kroki decyzyjne. Koszt nie rośnie razem z ruchem na stronie.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Bez opłat za użytkowników i kroki agenta, 0% marży na tokenach.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Korzyść 05</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Aktualna wiedza</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Aktualizacja treści ze strony WWW</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Automatyczne pobieranie i odświeżanie treści z Twojego serwisu działa w odizolowanym środowisku sprzętowym (Firecracker MicroVM), więc pobierana strona nie ma kontaktu z resztą systemu.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Indeksowanie treści z Twojej strony działa w izolowanej Firecracker microVM.</p>
       </div>
     </div>
     <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
@@ -531,7 +548,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Co zyskujesz</span></span>
       <h2>Chatbot zbudowany z <strong>treści, nie ze skryptów</strong></h2>
     </header>
-    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Nie ma osobnego zestawu „scenariuszy” do napisania. Odpowiedzi chatbota pochodzą z bazy wiedzy, którą składasz i porządkujesz w TakeAny.AI — konfiguracja raz, w panelu, bez kodu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Bez scenariuszy do pisania. Chatbot odpowiada z bazy wiedzy, którą konfigurujesz raz, w panelu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ getSet0 }}" aria-pressed="{{ getActive0 }}" style="{{ getBtn0 }}"><span style="{{ getIco0 }}">01</span><span style="text-align:left">Dostawca i model</span></button>
@@ -547,46 +564,46 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div>
         <sc-if value="{{ getActive0 }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Co zyskujesz 01</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Model LLM</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Dowolny dostawca zgodny z OpenAI, w tym modele lokalne.</h3>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Zmień model bez dotykania widgetu. Ta sama konfiguracja obsłuży model frontier w chmurze albo w pełni lokalny — zależnie od Twojej polityki i infrastruktury.</p>
-        </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Model frontier z Twoim kluczem albo model lokalny. Zmiana modelu nie rusza widgetu.</p>
+        <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/voicebot-model-provider.png" alt="Konsola TakeAny.AI: dostawca modeli zgodny z API OpenAI i test połączenia" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
         <sc-if value="{{ getActive1 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Co zyskujesz 02</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Prompt systemowy</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Rola, ton i zakres tematów — ustawiane raz.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Prompt systemowy ustala rolę agenta, granice tematyczne, ton i język oraz zasadę odmowy, gdy baza wiedzy nie ma odpowiedzi. Limity rozmowy określają rozmiar okna kontekstu, moment streszczania długich czatów i liczbę rund wyszukiwania na jedną odpowiedź.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Prompt ustala rolę, zakres tematów, ton i odmowę, gdy baza wiedzy nie zna odpowiedzi. Limity rozmowy pilnują długości kontekstu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
-        </div>
+        <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/voicebot-agent-prompt.png" alt="Konsola TakeAny.AI: agent z zakładkami Prompt, Tools, Data Sources i Security" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
         <sc-if value="{{ getActive2 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Co zyskujesz 03</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Baza wiedzy (RAG)</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tylko to, co jawnie podłączysz.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Agent korzysta wyłącznie z przypisanych mu baz wiedzy i helperów — nic więcej nie jest dostępne. Krótki fragment promptu przy każdej bazie mówi modelowi, kiedy z niej korzystać, co wystarcza do rozdzielenia tematów bez pisania reguł.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Agent widzi tylko przypisane mu bazy wiedzy i helpery. Krótka notka przy bazie mówi modelowi, kiedy z niej korzystać.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
-        </div>
+        <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/voicebot-knowledge.png" alt="Konsola TakeAny.AI: katalog wiedzy z bazami i źródłami dokumentów" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
         <sc-if value="{{ getActive3 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Co zyskujesz 04</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Guardrails</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Osobne polityki dla tego, co wchodzi, i tego, co wychodzi.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Firewall wejściowy sprawdza każde pytanie względem Twojej polityki, zanim dotrze do modelu, z komunikatem odmowy, który sam formułujesz. Firewall wyjściowy weryfikuje odpowiedź przed wysłaniem do przeglądarki. Oba przypisuje się per czat i per kanał publikacji.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Guardrails na wejściu sprawdzają pytanie przed modelem, z Twoim komunikatem odmowy. Filtr na wyjściu sprawdza odpowiedź przed wysłaniem. Osobno dla każdego kanału.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
-        </div>
+        <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/vb-step-guardrails.png" alt="Konsola TakeAny.AI: katalog guardrails, kontrola wejścia i filtr danych osobowych na wyjściu" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
         <sc-if value="{{ getActive4 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Co zyskujesz 05</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Widget i API</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Widget webowy albo własny interfejs na tym samym API.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Widget webowy pozwala ustawić tytuł, powitanie, etykietę przycisku, rozmiar i motyw, a do tego daje gotowy adres, stronę testową i snippet do wklejenia. Jego publiczny serwer łączy się z TakeAny.AI tunelem wychodzącym, więc Twój host nigdy nie jest wystawiony do internetu. Wolisz własny interfejs — aplikację, helpdesk, Teams? Użyj endpointu chat completions zgodnego z OpenAI.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Tytuł, powitanie, przycisk, rozmiar i motyw, do tego gotowy adres, strona testowa i snippet. Serwer widgetu łączy się z TakeAny.AI tunelem wychodzącym, więc host nie jest wystawiony do internetu. Własny interfejs? Endpoint chat completions zgodny z OpenAI.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
-        </div>
+        <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/chat-widget-ingress.png" alt="Konsola TakeAny.AI: wejście WebWidget z zakładkami Runtime, Settings i Permissions" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
       </div>
     </div>
@@ -603,56 +620,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Jak to działa</span></span>
       <h2>Pełny ślad audytowy <strong>i analityka każdej rozmowy</strong></h2>
     </header>
-    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Weryfikuj precyzję odpowiedzi, analizuj intencje użytkowników i dbaj o bezpieczeństwo informacji.</p>
-    <div class="uc-how">
-      <div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">01</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Pytanie w widgecie</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Użytkownik pisze w oknie czatu na Twojej stronie.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">02</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Firewall wejściowy</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Pytanie jest sprawdzane względem Twojej polityki. Zablokowane pytanie zwraca ustawiony przez Ciebie komunikat.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">03</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Agent przeszukuje bazę wiedzy</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Narzędzia wyszukiwania i czytania dokumentów działają tylko na bazach podłączonych do tego agenta.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">04</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Odpowiedź ze źródłem</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Model strumieniuje odpowiedź opartą na pobranych fragmentach i prompcie systemowym.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">05</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Firewall wyjściowy</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Odpowiedź jest sprawdzana, zanim dotrze do przeglądarki.</p>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
-          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:5px">06</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <h3 style="margin:0;font-size:19px;font-weight:500;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)">Zalogowane</h3>
-            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Tura, wywołanie modelu, liczba tokenów, użyte narzędzia i decyzje firewalla — wszystko zostaje zapisane.</p>
-          </div>
-        </div>
-      </div>
-      <div class="uc-figslot">
-        <img src="/assets/docs/chatbot-widget-hero.png" alt="Widget chatbota pokazujący przebieg rozmowy z odpowiedzią z cytowaniem i znacznikami źródeł" loading="lazy">
-      </div>
-    </div>
+    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Każda rozmowa zostawia zapis: pytanie, decyzje guardrails, wywołanie modelu i tokeny.</p>
+    <div class="uc-caps uc-rail">
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/docs/chatbot-widget-hero.png" alt="Widget chatbota z odpowiedzią z cytowaniem źródeł" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Widget WWW</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Pytanie w widgecie</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Użytkownik pisze w oknie czatu na Twojej stronie.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/chat-guardrails-in.png" alt="Konsola TakeAny.AI: guardrails na wejściu ustawiane osobno dla widgetu, czatu i API" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Guardrails</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Kontrola wejścia</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Pytanie jest sprawdzane względem Twojej polityki. Zablokowane pytanie zwraca ustawiony przez Ciebie komunikat.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/vb-step-rag.png" alt="Konsola TakeAny.AI: log wyszukiwania w bazie wiedzy" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Baza wiedzy (RAG)</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Agent przeszukuje bazę wiedzy</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Narzędzia wyszukiwania i czytania dokumentów działają tylko na bazach podłączonych do tego agenta.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/vb-step-model.png" alt="Konsola TakeAny.AI: mapa połączeń agenta z modelem i danymi" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Model LLM</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Odpowiedź ze źródłem</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Model strumieniuje odpowiedź opartą na pobranych fragmentach i prompcie systemowym.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/chat-guardrails-out.png" alt="Konsola TakeAny.AI: filtr danych osobowych na wyjściu dla widgetu, czatu i API" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Filtr danych osobowych</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Filtr na wyjściu</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Odpowiedź jest sprawdzana, zanim dotrze do przeglądarki.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/chat-audit.png" alt="Konsola TakeAny.AI: log audytu z filtrami dat i wyszukiwaniem" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Ślad audytowy</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Zalogowane</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Tura, wywołanie modelu, tokeny, narzędzia i decyzje guardrails trafiają do logów.</p></div>
+</div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px"><button type="button" data-rail-nav="prev" aria-label="Poprzednie" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button><div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div><button type="button" data-rail-nav="next" aria-label="Następne" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button></div>
     <div class="uc-foot" style="margin-top:24px">
       <span>Wsparcie · E-commerce · Portale domen i hostingu · Helpdesk wewnętrzny</span>
       <span class="right">Te same firewalle, ten sam ślad audytowy.</span>
@@ -666,7 +643,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-sec"></use></svg><span>Dlaczego jest bezpieczne</span></span>
       <h2>Publiczny jest tylko <strong>sam widget</strong></h2>
     </header>
-    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Zgodne z przepisami UE, takimi jak RODO, AI Act i DSA. Warstwa kontroli, sekrety i wiedza zostają na Twoim serwerze — publicznie wystawiony jest tylko komponent widgetu.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Wspiera Twoje obowiązki z RODO i AI Act. Warstwa kontroli, sekrety i wiedza zostają na Twoim serwerze; publiczny jest tylko widget.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ secSet0 }}" aria-pressed="{{ secActive0 }}" style="{{ secBtn0 }}"><span style="{{ secIco0 }}">01</span><span style="text-align:left">Strefa publiczna a strefa wewnętrzna</span></button>
@@ -681,35 +658,35 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div>
         <sc-if value="{{ secActive0 }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Bezpieczeństwo 01</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">On-premise</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Serwer widgetu nigdy nie przechowuje wiedzy ani sekretów.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Host TakeAny.AI — panel, agent, baza wiedzy, sekrety, logi i helper VM indeksujące — zostaje w Twojej strefie wewnętrznej. W DMZ lub chmurze brzegowej stoi tylko niewielki serwer widgetu, połączony z TakeAny.AI tunelem wychodzącym, bez dostępu do wiedzy i sekretów.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Panel, agent, baza wiedzy, sekrety i logi zostają w strefie wewnętrznej. W DMZ stoi tylko serwer widgetu, połączony tunelem wychodzącym.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
         <sc-if value="{{ secActive1 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Bezpieczeństwo 02</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Role i dostęp (RBAC)</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Administrator, Operator, Użytkownik — zakres per agent.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Dostęp nadaje się per agent i per baza wiedzy. Klucze są zaszyfrowane i rotują bez ujawniania wartości. Platforma wprost blokuje publiczny widget, gdy jest podłączony do niepublicznej wiedzy lub ryzykownych narzędzi.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Dostęp per agent i per baza wiedzy. Platforma blokuje publiczny widget podłączony do niepublicznej wiedzy lub ryzykownych narzędzi.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
         <sc-if value="{{ secActive2 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Bezpieczeństwo 03</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Izolacja wiedzy</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Treść bez przypisania jest dla agenta niewidoczna.</h3>
           <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Wyszukiwanie działa po stronie serwera i tylko na bazach podłączonych do pytającego agenta. Każde zapytanie do bazy wiedzy jest logowane.</p>
         </div>
         </sc-if>
         <sc-if value="{{ secActive3 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
-          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Bezpieczeństwo 04</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Rozmowy, koszty i blokady polityk — widoczne w czasie rzeczywistym.</h3>
+          <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Monitoring</span>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Rozmowy, koszty i blokady w jednym widoku.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Mission Control raportuje liczbę rozmów, błędy, blokady polityk, czas odpowiedzi P95 i zużycie tokenów. Niezmienne logi obejmują rozmowy, zapytania do bazy wiedzy i decyzje firewalli.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Konsola pokazuje rozmowy, błędy, blokady i zużycie tokenów. Logi obejmują rozmowy, zapytania do bazy wiedzy i decyzje guardrails.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -726,29 +703,29 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     </header>
     <div class="uc-caps uc-rail">
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zastosowanie 01</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Customer support</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Wsparcie techniczne</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Odpowiadaj na pytania o produkt i diagnostykę na podstawie instrukcji, FAQ i notatek o znanych problemach — całą dobę.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Pytania o produkt i diagnostykę z instrukcji, FAQ i notatek o znanych problemach. Całą dobę.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zastosowanie 02</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>E-commerce</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Zwroty w e-commerce</h3>
         <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Obsługuj pytania o zwroty, dostawę i regulamin na podstawie własnych stron z warunkami i usługami.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zastosowanie 03</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Hosting i domeny</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Portale domen i hostingu</h3>
         <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Prowadź klientów przez transfery i zmiany w koncie na podstawie własnej dokumentacji.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zastosowanie 04</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Helpdesk IT i HR</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Helpdesk wewnętrzny</h3>
         <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Kieruj pracowników do polityk HR, procedur IT i wewnętrznych wiki bez wystawiania ich na zewnątrz.</p>
       </div>
       <div class="uc-card" style="gap:12px">
-        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Zastosowanie 05</span>
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Sektor publiczny i finanse</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Sektor publiczny i finanse pod regulacjami</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Opublikuj widget dla odbiorców zewnętrznych, ograniczony wyłącznie do zatwierdzonych treści publicznych, w zgodzie z RODO, AI Act i DSA.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Widget dla odbiorców zewnętrznych, ograniczony do zatwierdzonych treści publicznych.</p>
       </div>
       <a href="/pl/zacznij#form" class="uc-card" style="gap:12px;text-decoration:none;justify-content:center;border-style:dashed">
         <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Twój przypadek</span>
@@ -760,6 +737,18 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
       <button type="button" data-rail-nav="next" aria-label="Następne" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
     </div>
+  </div>
+</section>
+
+<section class="section" id="jak-uruchomic" data-screen-label="07b How to start">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Jak uruchomić</span></span>
+      <h2>Trzy decyzje, <strong>jedna platforma</strong></h2>
+      <p class="sub" style="max-width:76ch">Wybierasz, gdzie działa platforma, skąd bierze moc obliczeniową i który model odpowiada. Resztę spina TakeAny.AI.</p>
+    </header>
+    <figure class="howto" role="img" aria-label="Schemat wdrożenia: platforma TakeAny.AI spina wybór wdrożenia (on-premise albo chmura prywatna), mocy obliczeniowej i modelu; dla chatbota dochodzi baza wiedzy i widget" style="margin:0"><div class="howto-spine"><b>TakeAny.AI</b><span>Control Plane · agent · baza wiedzy · guardrails · uprawnienia · budżet</span></div><div class="howto-row"><div class="howto-col"><span class="howto-k">01 · Wdrożenie</span><h3>Gdzie działa platforma</h3><ul class="howto-opts"><li>On-premise, na Twoim serwerze</li><li>Chmura prywatna</li></ul><p>Host z Linuksem i KVM.</p></div><div class="howto-arr" aria-hidden="true">→</div><div class="howto-col"><span class="howto-k">02 · Compute</span><h3>Skąd moc obliczeniowa</h3><ul class="howto-opts"><li>Własny serwer (vLLM, Ollama)</li><li>Operator API z Twoim kluczem</li></ul><p>Np. OpenRouter, Azure OpenAI, AWS Bedrock.</p></div><div class="howto-arr" aria-hidden="true">→</div><div class="howto-col"><span class="howto-k">03 · Model</span><h3>Który model odpowiada</h3><ul class="howto-opts"><li>Open-weight, lokalnie</li><li>Frontier przez API</li></ul><p>Air-gap tylko z modelami lokalnymi.</p></div></div><div class="howto-extra"><b>Dla chatbota dochodzą:</b> baza wiedzy z Twoimi treściami i widget na stronie (albo API zgodne z OpenAI).</div></figure>
+    <a href="/pl/zacznij" class="uc-foot" style="margin-top:24px;text-decoration:none"><span>Darmowy sandbox albo instalacja u Ciebie</span><span class="right">Rozpocznij <span class="arrow">→</span></span></a>
   </div>
 </section>
 
