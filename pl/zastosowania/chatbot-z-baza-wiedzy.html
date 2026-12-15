@@ -196,6 +196,22 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Co jest potrzebne, żeby uruchomić chatbota na TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cztery elementy. 1) Platforma TakeAny.AI: licencja i host z Linuksem i KVM, na własnym serwerze (on-premise) albo w chmurze prywatnej. 2) Moc obliczeniowa dla modelu: własne GPU z lokalnym runtime'em (vLLM, Ollama) albo operator API z Twoim kluczem (np. OpenRouter, Azure OpenAI). 3) Model LLM, który przypisujesz agentowi. Z modelami lokalnymi platforma może działać w trybie air-gap. 4) Baza wiedzy z treściami, z których chatbot odpowiada: pliki, linki albo strona WWW. Na stronie osadzasz widget albo łączysz się przez API zgodne z OpenAI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak skonfigurować chatbota w TakeAny.AI krok po kroku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1) Dodaj dostawcę modeli i sprawdź połączenie testem. 2) Utwórz bazę wiedzy i podłącz źródła. 3) Zbuduj agenta: model, prompt systemowy i bazy wiedzy, potem go opublikuj. 4) Ustaw guardrails na wejściu i filtr danych osobowych na wyjściu. 5) Utwórz wejście WebWidget dla agenta, ustaw wygląd i limity sesji. 6) Wklej kod widgetu na stronę albo użyj API. 7) Śledź rozmowy, koszty i blokady w konsoli."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Czym jest chatbot z bazą wiedzy w TakeAny.AI?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -747,6 +763,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head"><span class="section-num">FAQ</span><h2>Najczęstsze <strong>pytania</strong></h2></header>
     <div class="faq-list">
+<details><summary><h3>Co jest potrzebne, żeby uruchomić chatbota na TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Cztery elementy. 1) Platforma TakeAny.AI: licencja i host z Linuksem i KVM, na własnym serwerze (on-premise) albo w chmurze prywatnej. 2) Moc obliczeniowa dla modelu: własne GPU z lokalnym runtime'em (vLLM, Ollama) albo operator API z Twoim kluczem (np. OpenRouter, Azure OpenAI). 3) Model LLM, który przypisujesz agentowi. Z modelami lokalnymi platforma może działać w trybie air-gap. 4) Baza wiedzy z treściami, z których chatbot odpowiada: pliki, linki albo strona WWW. Na stronie osadzasz widget albo łączysz się przez API zgodne z OpenAI.</p></details>
+<details><summary><h3>Jak skonfigurować chatbota w TakeAny.AI krok po kroku?</h3><span class="pl" aria-hidden="true"></span></summary><p>1) Dodaj dostawcę modeli i sprawdź połączenie testem. 2) Utwórz bazę wiedzy i podłącz źródła. 3) Zbuduj agenta: model, prompt systemowy i bazy wiedzy, potem go opublikuj. 4) Ustaw guardrails na wejściu i filtr danych osobowych na wyjściu. 5) Utwórz wejście WebWidget dla agenta, ustaw wygląd i limity sesji. 6) Wklej kod widgetu na stronę albo użyj API. 7) Śledź rozmowy, koszty i blokady w konsoli.</p></details>
 <details><summary><h3>Czym jest chatbot z bazą wiedzy w TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>To widget czatu na Twojej stronie, który odpowiada wyłącznie z zatwierdzonych przez Ciebie dokumentów i stron. Działa jako agent na Twojej infrastrukturze, z guardrails na wejściu i filtrem danych osobowych na wyjściu.</p></details>
 <details><summary><h3>Jak osadzić chatbota na stronie?</h3><span class="pl" aria-hidden="true"></span></summary><p>Wklejasz jedną linijkę JavaScriptu w kod strony. Ten sam agent może też odpowiadać przez API zgodne z OpenAI, więc nie trzeba budować osobnej integracji.</p></details>
 <details><summary><h3>Co się dzieje, gdy chatbot nie zna odpowiedzi?</h3><span class="pl" aria-hidden="true"></span></summary><p>Agent ma zasadę odmowy: jeśli w bazie wiedzy nie ma odpowiedzi, mówi o tym zamiast zgadywać. Rolę, zakres tematów i ton ustawiasz raz w prompcie systemowym.</p></details>
