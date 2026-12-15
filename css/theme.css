@@ -402,7 +402,8 @@ body.ta-scrolled .ta-bar,body.mm-open .ta-bar{transform:none}
 
 /* compact cards on narrow screens: fixed gap above the card link, spare height goes below (same rule as homepage "Why us") */
 @media (max-width:900px){
-  #dc-root .ucc-card .ucc-more{margin-top:20px!important}
+  #dc-root .ucc-card .ucc-more{margin-top:auto!important}
+  #dc-root .ucc-card .ucc-bd > p:last-of-type{margin-bottom:10px}
   #dc-root .uc-more{margin-top:16px!important}
 }
 
@@ -435,3 +436,6 @@ body.ta-scrolled .ta-bar,body.mm-open .ta-bar{transform:none}
   .blog .tbl-wrap th:first-child,.blog .tbl-wrap td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #EDEBE4;min-width:120px}
   .blog .tbl-wrap thead th:first-child{background:#F7F6F1}
 }
+
+/* use-case cards: the visual area keeps 4:3 on every card, so titles and links line up */
+#dc-root .ucc-vis{min-height:0;overflow:hidden}

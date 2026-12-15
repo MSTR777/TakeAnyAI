@@ -522,31 +522,32 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Value</span></span>
       <h2>One agent, <strong>chat and phone</strong></h2>
     </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Speech-to-text and text-to-speech use the providers you choose for each ingress. An external provider receives the call audio, so pick one that fits your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="uc-caps uc-rail">
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 01</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">The same agent as in chat</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Voice Ingress connects the call to the published version of an agent. You set up the prompt, knowledge bases and tools once, and the agent handles both chat and phone.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Set up the prompt, knowledge bases and tools once. The same agent answers in chat and on the phone.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 02</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Your phone system, no telephony swap</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Two SIP modes: a trunk, where your PBX routes calls to a TakeAny.AI address, or a registered line, where TakeAny.AI signs in to your PBX like an ordinary phone. Before you connect a number, you can check the agent in a test call in the browser.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">A SIP trunk or a registered line on your PBX. Test the agent in the browser before you connect a number.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 03</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Natural barge-in</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">When the caller starts speaking during a reply, the agent stops and listens. You set barge-in sensitivity in four levels, from off to high. End of turn is detected by a local process on your server.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">The caller starts speaking, the agent stops. Four barge-in sensitivity levels; end of turn is detected by a local process on your server.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 04</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Predictable costs</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Billing per completed run, with 0% token markup. Audio requests show up in the usage panel next to model tokens.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Billing per run, 0% token markup. Audio requests show up in the usage panel.</p>
       </div>
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Benefit 05</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Speech access only with permission</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Speech recognition and synthesis need separate provider permissions (transcription.use and speech.use). Nobody can run calls on a provider they were not granted.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Speech needs a separate permission for each provider (transcription.use, speech.use).</p>
       </div>
     </div>
     <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
@@ -554,7 +555,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
       <button type="button" data-rail-nav="next" aria-label="Next" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
     </div>
-    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">The TakeAny.AI voicebot is a voice entry point to an agent that already runs on your platform. Speech-to-text and text-to-speech use the providers you choose for each ingress. If a provider is external, the call audio goes to it, so choose one that fits your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
   </div>
 </section>
 
@@ -564,6 +564,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>What you get</span></span>
       <h2>A voicebot built from <strong>content, not scripts</strong></h2>
     </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">No IVR tree. The voicebot answers from the same knowledge base as chat.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ getSet0 }}" aria-pressed="{{ getActive0 }}" style="{{ getBtn0 }}"><span style="{{ getIco0 }}">01</span><span style="text-align:left">Provider and model</span></button>
@@ -581,7 +582,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 01</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Any OpenAI-compatible provider, including local models.</h3>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Change the model without touching the voice ingress. The same setup runs a frontier model with your own key or a local model (vLLM, Ollama), depending on your policy.</p>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">A frontier model with your own key or a local model (vLLM, Ollama). Changing the model does not touch the voice ingress.</p>
         </div>
         </sc-if>
         <sc-if value="{{ getActive1 }}" hint-placeholder-val="{{ false }}">
@@ -589,7 +590,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 02</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Role, tone and topic scope, set once.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The system prompt sets the agent's role, topic boundaries, tone and language, and the rule to decline when the knowledge base has no answer. For voice, add one more: keep answers short, because the caller is listening, not reading.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The prompt sets role, topic scope, tone and the rule to decline when the knowledge base has no answer. For voice, add: keep it short.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -598,7 +599,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 03</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Only what you explicitly connect.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The agent uses only the knowledge bases and helpers assigned to it. Nothing else is available. A short prompt note on each base tells the model when to use it, which is enough to separate topics without writing rules.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The agent sees only the knowledge bases and helpers assigned to it. A short note on each base tells the model when to use it.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -607,7 +608,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 04</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Speech recognition and synthesis, with the provider you choose.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">For each voice ingress you pick a speech-to-text provider and a text-to-speech provider. End-of-turn detection runs locally and has its own switch in the system health panel.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Pick the speech-to-text and text-to-speech provider for each ingress. End of turn is detected locally.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -616,7 +617,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">What you get 05</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">A test call in the browser or a number on your PBX.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">You set the language, greeting, repeat prompt, error message and maximum call length (1 to 120 minutes). In the browser the agent sounds in Opus 48 kHz quality, on the phone in G.711. Test in the browser first, then route calls from your PBX to the agent.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Language, greeting, messages and call limit (1–120 minutes). Opus 48 kHz in the browser, G.711 on the phone. Test first, then route the number.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -626,7 +627,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span>See the ingress docs</span>
       <span class="right">Read the docs <span class="arrow">→</span></span>
     </a>
-    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">There is no separate IVR tree to draw. The voicebot answers from the knowledge base you build and organise in TakeAny.AI, just like in chat.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
   </div>
 </section>
 
@@ -636,6 +636,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>How it works</span></span>
       <h2>From call <strong>to answer</strong></h2>
     </header>
+    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Change the content once and the fix works in chat and on the phone.</p>
     <div class="uc-how">
       <div>
         <div style="display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)">
@@ -687,7 +688,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span>Hotline · Front desk · Internal helpdesk</span>
       <span class="right">Same agent, same knowledge.</span>
     </div>
-    <p class="sub sec-more" style="max-width:76ch" style="margin:32px 0 0;max-width:860px">Change the content once and the fix works in chat and on the phone.</p>
   </div>
 </section>
 
@@ -697,6 +697,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-sec"></use></svg><span>Why it is secure</span></span>
       <h2>Knowledge and secrets <strong>stay with you</strong></h2>
     </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Supports your GDPR obligations: role-based access, separate speech permissions and a trail of access changes.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ secSet0 }}" aria-pressed="{{ secActive0 }}" style="{{ secBtn0 }}"><span style="{{ secIco0 }}">01</span><span style="text-align:left">Platform on your server</span></button>
@@ -714,7 +715,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 01</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Agent, knowledge bases and secrets run on your infrastructure.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">The TakeAny.AI host (console, agent, knowledge bases, secrets) stays in your internal zone. Provider keys sit in the host's secret store and are not exposed to the agent.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Console, agent, knowledge bases and secrets stay in your internal zone. Provider keys sit in the host's secret store; the agent never sees them.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -723,7 +724,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 02</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Administrator, Operator, User, scoped per agent.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Three roles plus access granted per agent and per knowledge base, enforced on the server. Every access change is logged: who, what, to whom and with what result.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Access per agent and per knowledge base, enforced on the server. Every access change is logged: who, what, to whom, with what result.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
@@ -739,13 +740,12 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Security 04</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">You decide where the audio goes.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Speech recognition and synthesis go to the provider you pick for that ingress; if it is an external service, the audio leaves your server. The agent's replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Take this into account in your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">An external speech provider receives the audio. The agent's replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Take this into account in your data policy.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
         </sc-if>
       </div>
     </div>
-    <details class="more-d" style="display:block;margin-top:32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Supports your GDPR obligations: role-based access, separate speech permissions and a trail of access changes. The control layer, secrets and knowledge stay on your server.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
   </div>
 </section>
 
@@ -779,7 +779,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="uc-card" style="gap:12px">
         <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Use case 05</span>
         <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Public sector and finance</h3>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">A hotline based only on approved public content, with the platform on your own infrastructure and a speech provider chosen to fit your policy.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Approved public content only. The platform on your own infrastructure, a speech provider that fits your policy.</p>
       </div>
       <a href="/en/get-started#form" class="uc-card" style="gap:12px;text-decoration:none;justify-content:center;border-style:dashed">
         <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Your case</span>
