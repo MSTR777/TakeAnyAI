@@ -54,6 +54,7 @@ TakeAny.AI is a self-hosted control plane for autonomous LLM agents, RAG and wor
 - Documentation — configure chat widget ingress (13-step walkthrough): https://takeany.ai/en/docs#chat-widget
 - Documentation — launch a Voicebot (Voice Ingress walkthrough): https://takeany.ai/en/docs#voicebot
 - Documentation — start here (setup path from install to a reachable Agent): https://takeany.ai/en/docs#start-here
+- Documentation — configure the Agent (model, prompt, knowledge, tools, guardrails, publish): https://takeany.ai/en/docs#configure-agent
 - Documentation — choose an ingress (Chatbot widget, Voicebot, API): https://takeany.ai/en/docs#choose-ingress
 - Get started: https://takeany.ai/en/get-started
 - Partner program (commissions, lead protection, Registered / Expert tiers): https://takeany.ai/en/partners

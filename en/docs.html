@@ -221,6 +221,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <li><a class="{{ startHereActive }}" href="#" onClick="{{ goStartHere }}">Start here</a></li>
           <li><a class="{{ loginAuthActive }}" href="#" onClick="{{ goLoginAuth }}">Login &amp; authentication</a></li>
           <li><a class="{{ accessLevelsActive }}" href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a></li>
+          <li><a class="{{ configureAgentActive }}" href="#" onClick="{{ goConfigureAgent }}">Configure the Agent</a></li>
           <li><a class="{{ chooseIngressActive }}" href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a></li>
           <li><a class="{{ integrationsActive }}" href="#" onClick="{{ goIntegrations }}">Integrations</a></li>
           <li><a class="{{ deploymentActive }}" href="#" onClick="{{ goDeployment }}">Deployment</a></li>
@@ -767,32 +768,58 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <sc-if value="{{ startHereShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ startHereActive }}" id="start-here" data-screen-label="Article — Start here">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Start here</span></div>
       <h2 class="doc-h1">Start here</h2>
-      <p class="lede">Seven steps from an empty server to an Agent your users can reach. Each step links to the page that covers it.</p>
+      <p class="lede">Eight steps from an empty server to a bot your users can reach. Each step links to the page that covers it.</p>
+
+      <h2 id="sh-need">What you need before you start</h2>
+      <table class="doc-table">
+        <thead><tr><th>Item</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Server</td><td>A Linux host with KVM (<code>/dev/kvm</code>), and access to it as a regular user</td></tr>
+          <tr><td class="key">Model</td><td>A local model server (for example vLLM or Ollama) or an API key for a frontier provider</td></tr>
+          <tr><td class="key">Public address</td><td>A DNS name and a reverse proxy, if people will open the console from other machines</td></tr>
+          <tr><td class="key">Identity provider</td><td>Optional: issuer URL, client ID and client secret of your OpenID Connect provider</td></tr>
+          <tr><td class="key">Chatbot</td><td>The URL of the chat widget server and a shared key you choose for it</td></tr>
+          <tr><td class="key">Voicebot</td><td>A speech-to-text and a text-to-speech provider, and your PBX’s SIP details for live calls</td></tr>
+          <tr><td class="key">Knowledge</td><td>The documents or website the bot should answer from</td></tr>
+        </tbody>
+      </table>
 
       <h2 id="sh-path">The setup path</h2>
       <div class="proc">
         <div class="pstep"><div class="pb"><div class="where">Deployment</div><h4>Install the server</h4><p>A Linux host with KVM, the secrets keyring and the signed installer. See <a href="#" onClick="{{ goDeployment }}">Deployment</a>.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Login &amp; authentication</div><h4>Sign in and secure the console</h4><p>Create the installation root, then connect single sign-on if you use one. See <a href="#" onClick="{{ goLoginAuth }}">Login &amp; authentication</a>.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Settings → Providers</div><h4>Connect a model</h4><p>Add a local model server or a frontier API with your own key, then create the first Agent. See <a href="#" onClick="{{ goAddModel }}">03.1 Basic Setup</a>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/voicebot-model-provider.png" alt="An OpenRouter provider in Settings → Providers" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → Providers</div><h4>Connect a model</h4><p>Add a local model server or a frontier API with your own key, and set the default model. See <a href="#" onClick="{{ goAddModel }}">03.1 Basic Setup</a>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/voicebot-model-provider.png" alt="An OpenRouter provider in Settings → Providers" loading="lazy" decoding="async"></div></div></div>
         <div class="pstep"><div class="pb"><div class="where">Access &amp; identity</div><h4>Give people access</h4><p>Groups, roles and grants decide who may use which Agent, tool and knowledge source. See <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Choose an ingress</div><h4>Choose how people reach the Agent</h4><p>A chat widget on your site, a voicebot on your phone line or an API for your own apps. See <a href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a>.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Integrations</div><h4>Connect tools and data</h4><p>Web search, MCP servers, SSH or PostgreSQL, plus knowledge bases for RAG. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a> and <a href="#" onClick="{{ goRagStepByStep }}">04.2 RAG step by step</a>.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Security &amp; compliance</div><h4>Turn on guardrails, budgets and audit</h4><p>Inbound guardrails, the outbound PII filter, monthly budgets and the access audit. See <a href="#" onClick="{{ goSecurityCompliance }}">Security &amp; compliance</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Configure the Agent</div><h4>Build the bot</h4><p>Model, system prompt, knowledge, tools and guardrails, then test and publish. See <a href="#" onClick="{{ goConfigureAgent }}">Configure the Agent</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Choose an ingress</div><h4>Choose how people reach it</h4><p>A chat widget on your site, a voicebot on your phone line or an API for your own apps. See <a href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Integrations</div><h4>Connect tools and data</h4><p>Web search, MCP servers, SSH or PostgreSQL. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a> and <a href="#" onClick="{{ goRagStepByStep }}">04.2 RAG step by step</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Security &amp; compliance</div><h4>Turn on budgets and audit</h4><p>Monthly budgets with a forecast, log retention and the access audit. See <a href="#" onClick="{{ goSecurityCompliance }}">Security &amp; compliance</a>.</p></div></div>
       </div>
 
-      <h2 id="sh-roles">Who does what</h2>
+      <h2 id="sh-checklist">Configuration checklist</h2>
+      <p>Everything a working bot needs, where it is set and whether you can skip it.</p>
       <table class="doc-table">
-        <thead><tr><th>Step</th><th>Done by</th></tr></thead>
+        <thead><tr><th>Element</th><th>Where</th><th>Needed</th></tr></thead>
         <tbody>
-          <tr><td class="key">1 · Install</td><td>Your infrastructure team, on the host</td></tr>
-          <tr><td class="key">2–4 · Sign-in, model, access</td><td>The installation root or an administrator, in the console</td></tr>
-          <tr><td class="key">5–7 · Ingress, tools, safety</td><td>An administrator; Agent authors need resource roles for their own Agents</td></tr>
+          <tr><td class="key">LLM provider</td><td>Settings → Providers</td><td>Always</td></tr>
+          <tr><td class="key">Default model</td><td>Settings → General → Main Settings</td><td>Always</td></tr>
+          <tr><td class="key">Embedding source</td><td>Settings → General → Knowledge Base</td><td>For knowledge</td></tr>
+          <tr><td class="key">Knowledge base</td><td>Data Sources → Knowledge</td><td>For answers from your documents</td></tr>
+          <tr><td class="key">Agent: model and prompt</td><td>Build → Agents → Prompt, Settings</td><td>Always</td></tr>
+          <tr><td class="key">Agent: tools and data</td><td>Agent → Tools, Scripts, Data Sources</td><td>When the bot must act or look things up</td></tr>
+          <tr><td class="key">Agent: guardrails</td><td>Agent → Security</td><td>Always for public bots</td></tr>
+          <tr><td class="key">Published release</td><td>Agent → Versions</td><td>Always; an Ingress serves only the published release</td></tr>
+          <tr><td class="key">Ingress</td><td>Operations → Ingress</td><td>For people outside the console</td></tr>
+          <tr><td class="key">Ingress permissions</td><td>Ingress → Permissions</td><td>For every Ingress</td></tr>
+          <tr><td class="key">User access</td><td>Governance → Groups</td><td>For people using the bot in the console</td></tr>
+          <tr><td class="key">Network access</td><td>Governance → Network access</td><td>When tools call external hosts</td></tr>
+          <tr><td class="key">Budget</td><td>Operations → Budget</td><td>Recommended</td></tr>
         </tbody>
       </table>
 
       <div class="callout">
         <div class="ct">Faster with the Assistant</div>
-        <p>The Configuration Assistant can create Agents, connect integrations and propose access changes from a sentence. Every change waits for your approval. See <a href="#" onClick="{{ goAssistantApp }}">04.3 Build an App with the Assistant</a>.</p>
+        <p>The Configuration Assistant can create Agents, connect integrations and test retrieval from a sentence. Every change waits for your approval. Ingress and user management stay manual. See <a href="#" onClick="{{ goAssistantApp }}">04.3 Build an App with the Assistant</a>.</p>
       </div>
     </article></sc-if>
 
@@ -806,7 +833,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Start the service and open the console</h4><p>The console listens on <code>127.0.0.1:3000</code>. To reach it from other machines, set <code>-http-listen</code> and <code>--host-public-url</code> and put your reverse proxy in front.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: the sign-in page</div></div></div>
         <div class="pstep"><div class="pb"><div class="where">First run</div><h4>Create the installation root</h4><p>The root account cannot be disabled or deleted. Keep it for recovery and create personal accounts for daily work. A forgotten root password is reset offline with <code>takeanyctl auth recover-root</code>.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: first-run root account form</div></div></div>
         <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the OIDC client secret</h4><p>Optional, for single sign-on. Choose the type <strong>OIDC client secret</strong>. The value is never shown again.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the OIDC client secret type</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Settings → General → Single sign-on</div><h4>Save, test and activate SSO</h4><p>Enter the issuer, client ID and admission rules, then <strong>Test saved draft</strong> and <strong>Activate tested draft</strong>. Details in <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Settings → General → Single sign-on</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → Single sign-on</div><h4>Save the SSO draft</h4><p>Enter the provider key, display name, exact issuer and client ID, and select the secret. Set admission rules: allowed tenants, subjects or email domains. Enable account creation on first login only if you want it.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Settings → General → Single sign-on</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → Single sign-on</div><h4>Test, then activate</h4><p><strong>Test saved draft</strong> signs in a real user without creating an account. <strong>Activate tested draft</strong> within ten minutes; no restart needed.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → Single sign-on</div><h4>Map directory groups</h4><p>Under <strong>Group mappings</strong>, map an IdP group or Entra App Role to a local group that carries <code>panel_access</code>. Without it, SSO users cannot sign in. See <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Profile → Single sign-on</div><h4>Link existing local accounts</h4><p>Each user links their own account. Accounts are never linked by email.</p></div></div>
       </div>
 
       <h2 id="la-ref" style="margin-top:56px">Reference</h2>
@@ -843,12 +873,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
       <h2 id="ac-quick">Quick setup</h2>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Start from the three groups</h4><p>Setup creates <code>admins</code>, <code>chat_users</code> and <code>power_users</code>. Add people to a group rather than giving roles to each person.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Groups</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Users</div><h4>Add users or map directory groups</h4><p>Local users get console access at creation. SSO and SCIM users get nothing until you map their directory group to a local group.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Users</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Start from the three groups</h4><p>Setup creates <code>admins</code>, <code>chat_users</code> and <code>power_users</code>. All three can sign in and use every Agent; only <code>admins</code> and <code>power_users</code> may run tools and read content. Add people to a group rather than giving roles to each person.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Groups</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Users</div><h4>Add users or map directory groups</h4><p>Local users get console access at creation. SSO and SCIM users get nothing until their directory group is mapped to a local group.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Users</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Groups → Access</div><h4>Narrow Agent access if needed</h4><p>Replace <code>agent_user</code> on <code>agent:*</code> with grants on single Agents, so each team sees only its bots.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Governance → Roles</div><h4>Create a narrower role if you need one</h4><p>Built-in roles are read-only. <strong>Clone as editable</strong>, pick the actions, then <strong>Validate and preview</strong> to see who is affected before you apply.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-run-access.png" alt="Role settings of a cloned Agent User role" loading="lazy" decoding="async"></div></div></div>
         <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Name the destinations tools may reach</h4><p>Outbound traffic from tools is blocked by default. A rule lists hosts, CIDRs and ports; grant <code>network.use</code> on it.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Network access rule</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Data Sources → Knowledge → Access</div><h4>Grant knowledge read access</h4><p>Attaching a source to an Agent does not grant its contents. Give people Knowledge Reader on the source.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Governance → Policies</div><h4>Narrow access with a policy (optional)</h4><p>An OPA policy can only take rights away, for example limit a group to the console. Add test cases; every test must pass before you publish.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-gov-roles.png" alt="An OPA policy draft with its test cases" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Users → Access</div><h4>Check what a person can do</h4><p>The operation tester shows effective rights and their source, without saving changes.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Users → Access with the operation tester</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Users → Access</div><h4>Check what a person can do</h4><p>The operation tester shows effective rights and their source, and checks a network destination, without saving changes.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Users → Access with the operation tester</div></div></div>
       </div>
 
       <h2 id="ac-ref" style="margin-top:56px">Reference</h2>
@@ -1030,6 +1062,89 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       </ul>
     </article></sc-if>
 
+    <sc-if value="{{ configureAgentShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ configureAgentActive }}" id="configure-agent" data-screen-label="Article — Configure the Agent">
+      <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Configure the Agent</span></div>
+      <h2 class="doc-h1">Configure the Agent</h2>
+      <p class="lede">The Agent is the bot itself: its model, instructions, knowledge, tools and safety settings. Configure it once; Chatbot, Voicebot and API all serve the same published release.</p>
+
+      <div class="callout">
+        <div class="ct">Agent tabs</div>
+        <p>Every Agent has the tabs <strong>Flow</strong>, <strong>Test</strong>, <strong>Prompt</strong>, <strong>Tools</strong>, <strong>Scripts</strong>, <strong>Data Sources</strong>, <strong>Security</strong>, <strong>Settings</strong> and <strong>Versions</strong>. Changes are saved to a draft until you publish.</p>
+      </div>
+
+      <h2 id="ag-create">Step one · Create the Agent</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Build → Agents</div><h4>Click New</h4><p>New Agents start with limited permissions on purpose.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: the new Agent form</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Name, icon and colour</h4><p>Users see the name in Chat and every log entry carries it. Name it after its job, for example <code>Support bot</code>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Select the LLM provider and the model</h4><p>A model bound here overrides the default model for this Agent only. For a Voicebot, pick a text model: speech is set on the Ingress.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agents · new</div><h4>Tick Accepts images if needed</h4><p>Only when users will attach images and the model supports them. Then click <strong>Create Agent</strong>.</p></div></div>
+      </div>
+
+      <h2 id="ag-prompt">Step two · Instructions and model settings</h2>
+      <table class="doc-table">
+        <thead><tr><th>Setting</th><th>How to set it</th></tr></thead>
+        <tbody>
+          <tr><td class="key">System prompt</td><td>Role, scope, tone and what to do when the answer is unknown. Say which sources to use and in which language to answer. The prompt is versioned with the Agent.</td></tr>
+          <tr><td class="key">Context window and compaction</td><td><strong>Priority</strong> keeps constraints and compacts low-value tool context first; <strong>Summary</strong> or <strong>Naive</strong> are the alternatives. Compaction starts at 80% of the window by default.</td></tr>
+          <tr><td class="key">Reasoning effort</td><td>Where the model supports it. Higher effort is slower and uses more tokens.</td></tr>
+          <tr><td class="key">Output-token cap</td><td>The longest answer the Agent may write. Keep it short for chat and voice.</td></tr>
+          <tr><td class="key">Tool-iteration limit</td><td>How many tool calls the Agent may chain in one turn before it must answer.</td></tr>
+        </tbody>
+      </table>
+      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/voicebot-agent-prompt.png" alt="An Agent with its tabs and the Agent Flow canvas" loading="lazy"></div><figcaption><span class="fc-tag">Agent</span><span>The Agent tabs and the Flow canvas, which shows the model, tools, data and guardrails around the Agent.</span></figcaption></figure>
+
+      <div class="callout">
+        <div class="ct">A prompt that works</div>
+        <p>Keep it short and concrete: who the bot serves, what it may and may not do, how long its answers should be, and a sentence to use when it does not know. Test the prompt on real questions before you publish.</p>
+      </div>
+
+      <h2 id="ag-knowledge">Step three · Knowledge</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → Knowledge Base</div><h4>Choose the embedding source</h4><p>The built-in multilingual model runs on the host with no API key, or use a provider’s embedding model.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Data Sources → Knowledge → New</div><h4>Create the knowledge base</h4><p>Pick the chunking model, attach the indexing helpers, upload files or add links or a website, then click <strong>Index Full Base</strong>. Full walkthrough: <a href="#" onClick="{{ goRagStepByStep }}">04.2 RAG step by step</a>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/voicebot-knowledge.png" alt="The Knowledge catalogue with knowledge bases and sources" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">knowledge · base</div><h4>Publish the base</h4><p>Publish activates a frozen copy of the current sources. Rolling bases follow the latest source state; Strict bases serve published versions only.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · data sources</div><h4>Attach it to the Agent</h4><p>The Agent gets the knowledge tools <code>knowledge_search</code>, <code>knowledge_read_document</code> and <code>read_chunk</code>. Add the optional Knowledge Reranker when answers draw on many files.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">knowledge · access</div><h4>Grant read access</h4><p>Attaching a base grants nothing. Users need Knowledge Reader on the source. For Chatbot and API, uncheck <strong>Prevent public access</strong> and grant <code>knowledge.read</code> to the Ingress.</p></div></div>
+      </div>
+
+      <h2 id="ag-tools">Step four · Tools</h2>
+      <table class="doc-table">
+        <thead><tr><th>Attach</th><th>What it gives the bot</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Integrations</td><td>Brave Search, Jina Reader and MCP servers, each pinned to a revision. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a>.</td></tr>
+          <tr><td class="key">Tool Profiles</td><td>HTTP Client, Browser Control, Browser Control Light, Inbox Delivery, document rendering.</td></tr>
+          <tr><td class="key">Scripts</td><td>Your own Python tools that run in an isolated runtime and return typed results.</td></tr>
+          <tr><td class="key">Data</td><td>Datasets and Data Products, such as the Association Recommender. See <a href="#" onClick="{{ goChatData }}">04.1 Chat with your data</a>.</td></tr>
+        </tbody>
+      </table>
+      <p>Attach only what the bot needs: it can use only what is listed. Each tool still needs a grant for the person or Ingress the bot answers, and external hosts need a network access rule.</p>
+
+      <h2 id="ag-security">Step five · Guardrails</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Governance → Guardrails → New</div><h4>Create an inbound guardrail</h4><p>The <strong>Internal</strong> type runs entirely inside your deployment: a structural prompt-injection scanner plus the Wolf Defender Small v2 classifier in a local sidecar. If it can’t decide, it blocks.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-guardrails.png" alt="The Guardrail Catalog" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Pick a guardrail per surface</h4><p>Chat, Widget, API &amp; Integrations and Content Processing each have their own selector. Content Processing scans tool and knowledge results: <strong>Balanced</strong> scans all content, <strong>Fast</strong> samples long results and caches verdicts.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-in.png" alt="Inbound guardrail selectors per surface" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Add the outbound PII filter</h4><p>Detected personal data is replaced with typed placeholders before a response is delivered. If the filter fails, nothing unfiltered goes out. Answers are buffered, not streamed, on that surface.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-out.png" alt="Outbound PII filter with the streaming warning" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Click Save Security</h4><p>Settings apply from the next message. Full walkthrough: <a href="#" onClick="{{ goGuardrails }}">03.3 Guardrails</a>.</p></div></div>
+      </div>
+      <p>The PII filter is a risk-reduction measure, not a certification or a complete GDPR or DLP programme.</p>
+
+      <h2 id="ag-test">Step six · Test</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">agent · test</div><h4>Open Test and start a new session</h4><p>Test chat runs the draft without publishing it.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: the Agent Test tab</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · test</div><h4>Ask ten real questions</h4><p>Include questions outside the bot’s scope and one attempt to override its instructions. Check sources, length and tone.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Logs</div><h4>Read what happened</h4><p>LLM Gateway shows each model call, RAG Inference what was retrieved, Guardrails each verdict. Budget shows tokens and cost per Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-rag.png" alt="A RAG inference log entry with the query and the returned chunks" loading="lazy" decoding="async"></div></div></div>
+      </div>
+
+      <h2 id="ag-publish">Step seven · Publish and assign</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Click Publish</h4><p>The draft becomes the published release. Earlier releases stay unchanged, and every Ingress serves the newest one.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: the Agent Versions tab</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Assign the Agent to people</h4><p>Grant <code>agent_user</code> on this Agent to a group. People see only the Agents assigned to them. Setup gives the default groups every Agent (<code>agent:*</code>); narrow that if needed.</p></div></div>
+      </div>
+
+      <h2 id="ag-next">Next</h2>
+      <p>Expose the bot to your website, phone line or applications: <a href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a>.</p>
+    </article></sc-if>
+
     <sc-if value="{{ chooseIngressShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ chooseIngressActive }}" id="choose-ingress" data-screen-label="Article — Choose an ingress">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Choose an ingress</span></div>
       <h2 class="doc-h1">Choose an ingress</h2>
@@ -1039,52 +1154,114 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       <table class="doc-table">
         <thead><tr><th>Ingress</th><th>Who reaches the Agent</th><th>What you configure</th><th>Guide</th></tr></thead>
         <tbody>
-          <tr><td class="key">Chatbot (WebWidget)</td><td>Visitors of your website</td><td>Widget server URL and shared key, title and welcome text, theme and size</td><td><a href="#" onClick="{{ goChatWidget }}">03.2 Ingress</a></td></tr>
-          <tr><td class="key">Voicebot (Voice)</td><td>Callers, from a browser test call or your PBX over SIP</td><td>Speech-to-text and text-to-speech providers, voice, language, call messages</td><td><a href="#" onClick="{{ goVoicebot }}">04.4 Voicebot</a></td></tr>
+          <tr><td class="key">Chatbot (WebWidget)</td><td>Visitors of your website</td><td>Widget server URL and shared key, title and welcome text, theme and size</td><td><a href="#ig-chatbot" onClick="{{ goChooseIngressSection }}">Below</a>, <a href="#" onClick="{{ goChatWidget }}">03.2</a></td></tr>
+          <tr><td class="key">Voicebot (Voice)</td><td>Callers, from a browser test call or your PBX over SIP</td><td>Speech-to-text and text-to-speech, voice, language, call messages</td><td><a href="#ig-voicebot" onClick="{{ goChooseIngressSection }}">Below</a>, <a href="#" onClick="{{ goVoicebot }}">04.4</a></td></tr>
           <tr><td class="key">API</td><td>Your own applications and OpenAI-compatible clients</td><td>API keys, network access rules, guardrails</td><td><a href="#ig-api" onClick="{{ goChooseIngressSection }}">Below</a></td></tr>
         </tbody>
       </table>
-      <p>One Agent can have several Ingresses, each with its own permissions and guardrails. A public widget can run stricter checks than the same Agent used by staff.</p>
+      <p>One Agent can have several Ingresses, each with its own permissions and guardrails. A public widget can run stricter checks than the same Agent used by staff. Add a second Ingress for a new audience rather than loosening an existing one.</p>
 
       <h2 id="ig-common">Steps for every ingress</h2>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Publish the Agent</h4><p>An Ingress serves only the published release. Publish again after every change to the Agent.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress</div><h4>Click New and choose the kind</h4><p>Chatbot, Voicebot or API. Name the Ingress and select the Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-widget-ingress.png" alt="The Ingress list with Voice and WebWidget entries" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">ingress · permissions</div><h4>Grant what the Ingress needs</h4><p>The Ingress acts as its own principal. The Permissions tab lists blocked sources and missing grants, for example the Agent’s model provider or a knowledge source.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Attach guardrails for this surface</h4><p>Choose an inbound guardrail and an outbound PII filter for Widget or API &amp; Integrations. See <a href="#" onClick="{{ goGuardrails }}">03.3 Guardrails</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Publish the Agent</h4><p>An Ingress serves only the published release. Publish again after every change to the Agent. See <a href="#" onClick="{{ goConfigureAgent }}">Configure the Agent</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress</div><h4>Click New and choose the kind</h4><p>Chatbot, Voicebot or API. Name the Ingress after its audience or channel and select the Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-widget-ingress.png" alt="The Ingress list with Voice and WebWidget entries" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · permissions</div><h4>Grant what the Ingress needs</h4><p>The Ingress acts as its own principal. The Permissions tab lists blocked sources and missing grants, such as the Agent’s model provider or a knowledge source. Open each one, click <strong>Review permission</strong>, then <strong>Assign role</strong>. Grant only what this channel needs.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Attach guardrails for this surface</h4><p>Widget for the Chatbot, API &amp; Integrations for the API. See <a href="#" onClick="{{ goConfigureAgent }}">Configure the Agent</a>.</p></div></div>
       </div>
 
       <h2 id="ig-chatbot">Chatbot on your website</h2>
-      <p>The widget runs on a separate server, intended for a DMZ. It holds no database and no credentials; the TakeAny.AI host opens an outbound tunnel to it with a shared key. After you save the settings, the <strong>Links</strong> section gives the widget URL and a test page.</p>
-      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/platform-run-chatbot.png" alt="WebWidget Ingress with its Runtime, Settings and Permissions tabs and the widget links" loading="lazy"></div><figcaption><span class="fc-tag">WebWidget</span><span>Runtime, Settings and Permissions of a WebWidget Ingress. Full walkthrough: <a href="#" onClick="{{ goChatWidget }}">03.2 Ingress</a>.</span></figcaption></figure>
+      <p>The widget runs on a separate server, intended for a DMZ. It holds no database and no credentials: the TakeAny.AI host opens an outbound tunnel to it, authenticated with a shared key.</p>
+      <table class="doc-table">
+        <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Name</td><td>For example <code>Website support</code></td></tr>
+          <tr><td class="key">Agent</td><td>The published Agent</td></tr>
+          <tr><td class="key">Chatwidget Server URL</td><td>The address the widget server is reachable on</td></tr>
+          <tr><td class="key">Shared key</td><td>The password both servers share. Set the same value on the widget server</td></tr>
+          <tr><td class="key">Title and Subtitle</td><td>Shown in the widget header</td></tr>
+          <tr><td class="key">Welcome Message</td><td>Shown when the panel opens. Say what the bot can help with</td></tr>
+        </tbody>
+      </table>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">ingress · webwidget</div><h4>Click Save WebWidget Settings</h4><p>The tunnel connects. The widget shows an offline state until the shared keys match.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · links</div><h4>Open Widget and Open Test Page</h4><p>One proves the tunnel, the other the embed. Ask a test question on the test page.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-run-chatbot.png" alt="WebWidget Ingress with its Runtime, Settings and Permissions tabs and the widget links" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">your site</div><h4>Add the widget to your page</h4><p>Use the embed code from the Ingress. The bubble appears in the bottom-right corner; click it to open the chat.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">widget · settings</div><h4>Check theme and size</h4><p>Switch between light and dark and between Normal and Big to see the widget against your page.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → WebWidget</div><h4>Set session limits</h4><p>Limits shared by all public widgets.</p></div></div>
+      </div>
+      <p>Full walkthrough with every click: <a href="#" onClick="{{ goChatWidget }}">03.2 Ingress</a>. To rotate the shared key, change it on both servers in the same maintenance window.</p>
 
       <h2 id="ig-voicebot">Voicebot on your phone line</h2>
       <p>Callers talk to the published Agent. Turn detection runs in a local helper; speech-to-text and text-to-speech use the providers chosen for this Ingress. Test from the browser first, then connect your PBX over SIP.</p>
-      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/vb-step-speech.png" alt="Voice settings of a Voice Ingress: name, language and greeting" loading="lazy"></div><figcaption><span class="fc-tag">Voice</span><span>Voice settings: language and greeting. Full walkthrough: <a href="#" onClick="{{ goVoicebot }}">04.4 Voicebot</a>.</span></figcaption></figure>
+      <table class="doc-table">
+        <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Name and Agent</td><td>For example <code>Hotline PL</code>, and the published Agent</td></tr>
+          <tr><td class="key">Enabled</td><td>Tick to accept calls</td></tr>
+          <tr><td class="key">Speech-to-text provider and model</td><td>For example Parakeet. Check the exact model name: lists can hold similar names</td></tr>
+          <tr><td class="key">Text-to-speech provider and model</td><td>For example ElevenLabs. This is the bot’s voice, not its LLM</td></tr>
+          <tr><td class="key">Voice</td><td>A voice the model offers, for example <code>Adam</code></td></tr>
+          <tr><td class="key">Language</td><td>Your callers’ language. Without it the bot may answer in English</td></tr>
+          <tr><td class="key">Greeting</td><td>Optional first sentence of the call</td></tr>
+          <tr><td class="key">Repeat request and error message</td><td>Fallbacks for when the bot did not hear or something fails. Vary the wording</td></tr>
+        </tbody>
+      </table>
+      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/vb-step-speech.png" alt="Voice settings of a Voice Ingress: name, language and greeting" loading="lazy"></div><figcaption><span class="fc-tag">Voice</span><span>Voice settings. Click <strong>Save voice settings</strong> before you switch tabs.</span></figcaption></figure>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · permissions</div><h4>Grant the speech providers</h4><p>The Ingress needs <code>transcription.use</code> and <code>speech.use</code> on the speech providers, and access to the Agent’s model provider.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · test</div><h4>Make a test call</h4><p>Click <strong>Start test call</strong>, check the greeting and language, ask a typical question, then <strong>Hang up</strong>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">voice ingress · settings</div><h4>Connect your PBX</h4><p>Choose the SIP connection. In SIP mode, the PBX passes calls to the Voice Ingress.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → Operations → System Status</div><h4>Keep voice turn detection on</h4><p>On by default. It cannot be switched off while an enabled Voice Ingress exists.</p></div></div>
+      </div>
       <div class="callout warn">
         <div class="ct">Voice and personal data</div>
-        <p>Voice replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Inbound guardrails work as in chat. If a speech provider is an external service, the audio leaves your server.</p>
+        <p>Voice replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Keep personal data out of the voicebot’s knowledge. Inbound guardrails work as in chat. If a speech provider is an external service, the audio leaves your server.</p>
       </div>
+      <p>Full walkthrough with every click: <a href="#" onClick="{{ goVoicebot }}">04.4 Voicebot</a>.</p>
 
       <h2 id="ig-api">API for your applications</h2>
       <p>An API Ingress exposes one Agent as an OpenAI-compatible endpoint, so existing clients work unchanged. Requests carry a bearer key and are checked against the Ingress’s network access rules and guardrails.</p>
+      <table class="doc-table">
+        <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Name and Agent</td><td>Name it after the calling application, for example <code>crm-assistant</code></td></tr>
+          <tr><td class="key">API keys</td><td>One key per calling application, so you can revoke one without the others</td></tr>
+          <tr><td class="key">Network access rules</td><td>The addresses the application calls from</td></tr>
+          <tr><td class="key">Guardrails</td><td>Inbound guardrail and PII filter on the API &amp; Integrations surface</td></tr>
+        </tbody>
+      </table>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress → New</div><h4>Create the API Ingress</h4><p>Name it after the application that will call it, and select the published Agent.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: API Ingress settings</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">ingress · settings</div><h4>Create a key and limit the network</h4><p>Store the key in the calling application only. Add network access rules for the addresses it calls from.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress → New</div><h4>Create the API Ingress</h4><p>Select the published Agent and save.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: API Ingress settings</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · settings</div><h4>Create a key and limit the network</h4><p>Store the key in the calling application only.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">your application</div><h4>Call the endpoint</h4><p>Point the client’s base URL at <code>https://&lt;host&gt;/ingress/&lt;slug&gt;/v1</code>.</p></div></div>
       </div>
       <pre class="diagram">curl https://&lt;host&gt;/ingress/&lt;slug&gt;/v1/chat/completions \
   -H "Authorization: Bearer $TAKEANY_INGRESS_KEY" \
   -H "Content-Type: application/json" \
   -d '&#123;"messages":[&#123;"role":"user","content":"What are your opening hours?"&#125;]&#125;'</pre>
+      <p>Tools that require a person’s approval are left out of API and WebWidget tool lists. For unattended use, create a separate integration with its own approval policy.</p>
 
       <h2 id="ig-live">Before you go live</h2>
       <ul>
-        <li>Open the Ingress’s <strong>Permissions</strong> tab and clear every blocked source.</li>
-        <li>Test the block: send a prompt-injection attempt and check the verdict in <strong>Logs</strong>.</li>
-        <li>Check the monthly budget and its alerts in <strong>Budget</strong>.</li>
+        <li>The Ingress’s <strong>Permissions</strong> tab shows no blocked sources.</li>
+        <li>A prompt-injection attempt is refused, and the verdict appears in <strong>Logs → Guardrails</strong>.</li>
+        <li>An out-of-scope question gets the answer your prompt defines.</li>
+        <li>A monthly budget with alerts is set in <strong>Operations → Budget</strong>.</li>
         <li>Revoking exposure is deleting the Ingress. The Agent and its history stay.</li>
       </ul>
+
+      <h2 id="ig-trouble">If something does not work</h2>
+      <table class="doc-table">
+        <thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+        <tbody>
+          <tr><td class="key">The widget bubble does not appear</td><td>Refresh the page. Check the server URL and that both shared keys match; the widget shows an offline state until they do.</td></tr>
+          <tr><td class="key">The bot answers “I can’t help with that request”</td><td>An inbound guardrail blocked the message. Open the verdict in Logs → Guardrails.</td></tr>
+          <tr><td class="key">A tool or knowledge source is not used</td><td>The Ingress or user lacks a grant. Check Permissions on the Ingress or Users → Access.</td></tr>
+          <tr><td class="key">The voicebot answers in English</td><td>Set Language in the voice settings and save.</td></tr>
+          <tr><td class="key">Replies say a monthly limit is reached</td><td>A budget limit applies. The message says when it resets; raise it in Budget.</td></tr>
+          <tr><td class="key">Changes to the Agent are not visible</td><td>Publish the Agent again. Ingresses serve the published release.</td></tr>
+        </tbody>
+      </table>
     </article></sc-if>
 
     <sc-if value="{{ integrationsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ integrationsActive }}" id="integrations" data-screen-label="Article — Integrations">
@@ -1094,9 +1271,10 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
       <h2 id="in-quick">Quick setup</h2>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the credential</h4><p>Every Secret has one type, for example Brave API key, MCP token or SSH private key. Forms offer only the matching type.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the type list</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Build → Integrations → New</div><h4>Pick the integration type</h4><p>Brave Search, Jina Reader, MCP, SSH, TypeSafe or PostgreSQL. Each save creates a new revision.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-build-integrations.png" alt="The Integration Catalog with MCP, Jina Reader and SSH" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Allow the destination</h4><p>Needed for SSH and PostgreSQL, which open raw TCP connections. Brave Search and Jina Reader use fixed endpoints.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the credential</h4><p>Every Secret has one type, for example Brave API key, MCP token or SSH private key. Forms offer only the matching type, and you can also create one from the integration form.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the type list</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Build → Integrations → New</div><h4>Pick the integration type</h4><p>Brave Search, Jina Reader, MCP, SSH, IMAP, TypeSafe or PostgreSQL. Enter a name and a description: the description tells administrators and the Agent what it is for. Each save creates a new revision.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-build-integrations.png" alt="The Integration Catalog with MCP, Jina Reader and SSH" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">integration · settings</div><h4>MCP only: approve the tools</h4><p>New server tools stay off until you approve them. Set which calls wait for a person: off, destructive, writes (default) or all. See <a href="#" onClick="{{ goMcpServer }}">03.4 MCP server</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Allow the destination</h4><p>Needed for SSH and PostgreSQL, which open raw TCP connections, and for MCP servers. Brave Search and Jina Reader use fixed endpoints.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Grant use to the people who need it</h4><p>Attaching an integration to an Agent grants nothing. Users and Ingresses need <code>integration.http.invoke</code>, part of Execution &amp; Content.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">agent · tools</div><h4>Attach it to the Agent</h4><p>The Agent pins the revision. After you change the integration, click <strong>Use current version</strong> and publish again.</p></div></div>
       </div>
@@ -1178,10 +1356,11 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
       <h2 id="dp-quick">Quick setup</h2>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Check the host</h4><p>A Linux server with KVM. Managed container platforms, macOS and Windows are not supported.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Check the host</h4><p>A Linux server with KVM. Managed container platforms without KVM, macOS and Windows are not supported.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Provide the secrets key</h4><p>A 32-byte key in a private systemd credentials directory. <code>TAKEANY_SECRETS_MASTER_KEY</code> is for development only.</p></div></div>
         <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Run the installer</h4><p>Releases ship as one signed, self-extracting installer that runs without root. It starts the service and checks <code>/healthz</code>.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Set log retention</h4><p>Choose how long logs, stored content and the access audit are kept. Defaults are below.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Set the address and log retention</h4><p>Choose the listen address, the public URL and how long logs, stored content and the access audit are kept. Example flags are below.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → Operations → System Status</div><h4>Check the services</h4><p>CPU, memory, storage and the local sidecars (guardrail classifier, PII filter, embeddings, voice turn detection).</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: System Status</div></div></div>
         <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Back up before every upgrade</h4><p>Copy <code>takeany.sqlite3</code> and <code>data/</code>, and keep the keyring safe. A rollback does not reverse migrations.</p></div></div>
       </div>
       <pre class="diagram">ls -l /dev/kvm            # must exist
@@ -1252,10 +1431,10 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 
       <h2 id="sc-quick">Quick setup</h2>
       <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Governance → Guardrails → New</div><h4>Create an inbound guardrail</h4><p>The <strong>Internal</strong> type runs entirely inside your deployment: a structural prompt-injection scanner plus the Wolf Defender Small v2 classifier in a local sidecar. If it can’t decide, it blocks.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-guardrails.png" alt="The Guardrail Catalog with Inbound Guardrail and Outbound PII Filter" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Attach it per surface</h4><p>Widget, Chat, Content Processing and API &amp; Integrations each get their own guardrail.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-in.png" alt="Inbound guardrail selectors per surface" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Add the outbound PII filter</h4><p>Detected personal data is replaced with typed placeholders before a response is delivered. If the filter fails, nothing unfiltered goes out. It is a risk-reduction measure, not a certification or a complete GDPR or DLP programme.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-out.png" alt="Outbound PII filter with the streaming warning" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Operations → Budget</div><h4>Set budgets</h4><p>Monthly budgets with a forecast and spend limits, plus cost and token tracking per Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-usage.png" alt="Budget dashboards: LLM Token Spent and Other Usage" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Guardrails → New</div><h4>Create an inbound guardrail</h4><p>The <strong>Internal</strong> type runs entirely inside your deployment: a structural prompt-injection scanner plus the Wolf Defender Small v2 classifier in a local sidecar. If it can’t decide, it blocks. Generic Judge uses your own policy and a model you choose.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-guardrails.png" alt="The Guardrail Catalog with Inbound Guardrail and Outbound PII Filter" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Attach it per surface</h4><p>Widget, Chat, Content Processing and API &amp; Integrations each get their own guardrail.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-in.png" alt="Inbound guardrail selectors per surface" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · security</div><h4>Add the outbound PII filter</h4><p>Detected personal data is replaced with typed placeholders before a response is delivered. If the filter fails, nothing unfiltered goes out. It is a risk-reduction measure, not a certification or a complete GDPR or DLP programme.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-out.png" alt="Outbound PII filter with the streaming warning" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Operations → Budget</div><h4>Set budgets</h4><p>Monthly budgets with a forecast and spend limits, plus cost and token tracking per Agent. Alerts go to the recipients you choose.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-usage.png" alt="Budget dashboards: LLM Token Spent and Other Usage" loading="lazy" decoding="async"></div></div></div>
         <div class="pstep"><div class="pb"><div class="where">Logs → Access Audit</div><h4>Review the audit trail</h4><p>Every access change is recorded with actor, action, target and outcome. Ship logs off the host with <code>--log-format json</code>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-audit.png" alt="Access Audit filters" loading="lazy" decoding="async"></div></div></div>
       </div>
       <p>Step-by-step: <a href="#" onClick="{{ goGuardrails }}">03.3 Guardrails</a>.</p>
@@ -2074,7 +2253,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 class Component extends DCLogic {
   state = { activeDoc: 'whatIsTakeany', navOpen: false };
 
-  order = ['whatIsTakeany','architecture','platformElements','releaseLog','startHere','loginAuth','accessLevels','chooseIngress','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','voicebot','tipCost','tipAgent','glossary'];
+  order = ['whatIsTakeany','architecture','platformElements','releaseLog','startHere','loginAuth','accessLevels','configureAgent','chooseIngress','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','voicebot','tipCost','tipAgent','glossary'];
 
   titles = {
     whatIsTakeany: 'What is TakeAny.AI?',
@@ -2084,6 +2263,7 @@ class Component extends DCLogic {
     loginAuth: 'Login & authentication',
     accessLevels: 'Access & identity',
     startHere: 'Start here',
+    configureAgent: 'Configure the Agent',
     chooseIngress: 'Choose an ingress',
     integrations: 'Integrations',
     deployment: 'Deployment',
@@ -2108,8 +2288,9 @@ class Component extends DCLogic {
     releaseLog: [{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
     loginAuth: [{id:'la-quick',text:'Quick setup'},{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
-    startHere: [{id:'sh-path',text:'The setup path'},{id:'sh-roles',text:'Who does what'}],
-    chooseIngress: [{id:'ig-compare',text:'Three ways in'},{id:'ig-common',text:'Steps for every ingress'},{id:'ig-chatbot',text:'Chatbot'},{id:'ig-voicebot',text:'Voicebot'},{id:'ig-api',text:'API'},{id:'ig-live',text:'Before you go live'}],
+    startHere: [{id:'sh-need',text:'What you need'},{id:'sh-path',text:'The setup path'},{id:'sh-checklist',text:'Configuration checklist'}],
+    configureAgent: [{id:'ag-create',text:'Create the Agent'},{id:'ag-prompt',text:'Instructions and model'},{id:'ag-knowledge',text:'Knowledge'},{id:'ag-tools',text:'Tools'},{id:'ag-security',text:'Guardrails'},{id:'ag-test',text:'Test'},{id:'ag-publish',text:'Publish and assign'}],
+    chooseIngress: [{id:'ig-compare',text:'Three ways in'},{id:'ig-common',text:'Steps for every ingress'},{id:'ig-chatbot',text:'Chatbot'},{id:'ig-voicebot',text:'Voicebot'},{id:'ig-api',text:'API'},{id:'ig-live',text:'Before you go live'},{id:'ig-trouble',text:'Troubleshooting'}],
     accessLevels: [{id:'ac-quick',text:'Quick setup'},{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
     integrations: [{id:'in-quick',text:'Quick setup'},{id:'in-kinds',text:'Available integrations'},{id:'in-vs',text:'Integrations, Tool Profiles and data'},{id:'in-revisions',text:'Versions and pinning'},{id:'in-credentials',text:'Credentials'},{id:'in-access',text:'Who may use an integration'},{id:'in-network',text:'Network'},{id:'in-results',text:'Results, approvals and audit'}],
     deployment: [{id:'dp-quick',text:'Quick setup'},{id:'dp-requires',text:'Requirements'},{id:'dp-state',text:'Runtime state'},{id:'dp-upgrades',text:'Upgrades'},{id:'dp-retention',text:'Logs and retention'},{id:'dp-fit',text:'Where it fits'}],
@@ -2161,14 +2342,14 @@ class Component extends DCLogic {
 
   // deep links: /docs#rag-step-by-step opens the article; /docs#rs-upload opens it at a stage
   hashTargets = {
-    'what-is-takeany': 'whatIsTakeany', 'architecture': 'architecture', 'login-auth': 'loginAuth', 'start-here': 'startHere', 'choose-ingress': 'chooseIngress',
+    'what-is-takeany': 'whatIsTakeany', 'architecture': 'architecture', 'login-auth': 'loginAuth', 'start-here': 'startHere', 'choose-ingress': 'chooseIngress', 'configure-agent': 'configureAgent',
     'access-levels': 'accessLevels', 'integrations': 'integrations', 'deployment': 'deployment',
     'security-compliance': 'securityCompliance', 'add-model': 'addModel',
     'chat-widget': 'chatWidget',
     'rag-step-by-step': 'ragStepByStep', 'datasets': 'datasets', 'guardrails': 'guardrails', 'mcp-server': 'mcpServer', 'voicebot': 'voicebot',
     'platform-elements': 'platformElements', 'release-log': 'releaseLog', 'glossary': 'glossary'
   };
-  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', sh: 'startHere', ig: 'chooseIngress', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', vb: 'voicebot', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
+  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', sh: 'startHere', ig: 'chooseIngress', ag: 'configureAgent', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', vb: 'voicebot', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
 
   openFromHash() {
     const raw = (location.hash || '').replace(/^#/, '');
@@ -2227,7 +2408,8 @@ class Component extends DCLogic {
       goMcpServerSection: this.goSection('mcpServer'),
       goAssistantAppSection: this.goSection('assistantApp'),
       goVoicebotSection: this.goSection('voicebot'),
-      goChooseIngressSection: this.goSection('chooseIngress')
+      goChooseIngressSection: this.goSection('chooseIngress'),
+      goConfigureAgentSection: this.goSection('configureAgent')
     };
     order.forEach(id => {
       const cap = id.charAt(0).toUpperCase() + id.slice(1);
