@@ -869,197 +869,181 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     <sc-if value="{{ accessLevelsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ accessLevelsActive }}" id="access-levels" data-screen-label="Article — Access &amp; identity">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Access &amp; identity</span></div>
       <h2 class="doc-h1">Access &amp; identity</h2>
-      <p class="lede">Access in TakeAny.AI is a set of role assignments. Each one gives a user, a group or an Ingress a role on a scope. Grants add together; additional policies can only narrow what they allow. Identities and group memberships can come from your directory through OIDC single sign-on and SCIM provisioning.</p>
+      <p class="lede">Set who can sign in, which bots they can use and what those bots may touch on their behalf. Work through the steps in order and skip the optional ones.</p>
 
-      <h2 id="ac-quick">Quick setup</h2>
-      <div class="proc">
-        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Start from the three groups</h4><p>Setup creates <code>admins</code>, <code>chat_users</code> and <code>power_users</code>. All three can sign in and use every Agent; only <code>admins</code> and <code>power_users</code> may run tools and read content. Add people to a group rather than giving roles to each person.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Groups</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Users</div><h4>Add users or map directory groups</h4><p>Local users get console access at creation. SSO and SCIM users get nothing until their directory group is mapped to a local group.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Users</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Groups → Access</div><h4>Narrow Agent access if needed</h4><p>Replace <code>agent_user</code> on <code>agent:*</code> with grants on single Agents, so each team sees only its bots.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Roles</div><h4>Create a narrower role if you need one</h4><p>Built-in roles are read-only. <strong>Clone as editable</strong>, pick the actions, then <strong>Validate and preview</strong> to see who is affected before you apply.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-run-access.png" alt="Role settings of a cloned Agent User role" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Name the destinations tools may reach</h4><p>Outbound traffic from tools is blocked by default. A rule lists hosts, CIDRs and ports; grant <code>network.use</code> on it.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Network access rule</div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Data Sources → Knowledge → Access</div><h4>Grant knowledge read access</h4><p>Attaching a source to an Agent does not grant its contents. Give people Knowledge Reader on the source.</p></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Governance → Policies</div><h4>Narrow access with a policy (optional)</h4><p>An OPA policy can only take rights away, for example limit a group to the console. Add test cases; every test must pass before you publish.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-gov-roles.png" alt="An OPA policy draft with its test cases" loading="lazy" decoding="async"></div></div></div>
-        <div class="pstep"><div class="pb"><div class="where">Users → Access</div><h4>Check what a person can do</h4><p>The operation tester shows effective rights and their source, and checks a network destination, without saving changes.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Users → Access with the operation tester</div></div></div>
+      <h2 id="ac-order">Order of work</h2>
+      <ol>
+        <li>Pick the roles each group needs.</li>
+        <li>Set up groups and add users.</li>
+        <li>Grant what Agents and Ingresses use on people’s behalf: tools, knowledge, network.</li>
+        <li>Optional: custom roles, single sign-on, directory groups, SCIM, policies, approvals.</li>
+        <li>Check effective access and the audit.</li>
+      </ol>
+      <div class="callout">
+        <div class="ct">Three rules to keep in mind</div>
+        <p>Grants add up; policies can only take rights away. An Agent’s tools and knowledge are a ceiling, not a grant: the person or Ingress the Agent answers needs its own grant for each one. An Ingress is its own principal and gets its own grants.</p>
       </div>
 
-      <h2 id="ac-ref" style="margin-top:56px">Reference</h2>
-
-      <h2 id="ac-model">Roles, scopes and assignments</h2>
-      <p>A role is an explicit list of operations. An assignment binds one role to a scope: the platform, one concrete object, or <code>type:*</code> for every current and future object of that type. Missing scope selectors are rejected and there are no operation wildcards. Every protected route, stream and background job is checked host-side by an embedded Open Policy Agent (OPA) engine. Policy errors, unsupported contracts, incomplete identity facts and timeouts refuse the operation.</p>
+      <h2 id="ac-model">Step 1 · Pick roles for each group</h2>
+      <p><strong>Where:</strong> Governance → Roles. A role is a list of operations; an assignment gives it to a user, group or Ingress on a scope: the platform, one object, or <code>type:*</code> for every current and future object of a type.</p>
       <table class="doc-table">
-        <thead><tr><th>Built-in role</th><th>Scope</th><th>Allows</th></tr></thead>
+        <thead><tr><th>Role</th><th>Scope</th><th>Lets people</th></tr></thead>
         <tbody>
-          <tr><td class="key">admin</td><td>Platform</td><td><strong>Access &amp; Security Administrator.</strong> Accounts, groups, role definitions, assignments, security policies, Network access, execution restrictions, knowledge source access, identity provider secrets and platform settings</td></tr>
-          <tr><td class="key">platform_admin</td><td>Platform</td><td><code>system.view</code> and <code>system.configure</code> only</td></tr>
-          <tr><td class="key">panel_access</td><td>Platform</td><td><code>panel.access</code>: signing in to the panel and continued use of browser sessions and streams</td></tr>
-          <tr><td class="key">agent_user</td><td>Agent or <code>agent:*</code></td><td>Using the Agent</td></tr>
-          <tr><td class="key">session_files</td><td>Agent or <code>agent:*</code></td><td>Session file access in that Agent’s conversations</td></tr>
-          <tr><td class="key">execution_and_content</td><td>Resource or <code>type:*</code></td><td><strong>Execution &amp; Content.</strong> Invoke tools and integrations, execute Scripts and Workflows, use transcription, and read or query knowledge, ontologies, datasets and data products, including dataset export. Includes <code>approval.decide</code>. Network use is granted separately</td></tr>
-          <tr><td class="key">workflow_runner</td><td>Workflow</td><td>Entry and access to the recipient’s own runs and results. Starting a run also needs <code>workflow.execute</code></td></tr>
-          <tr><td class="key">Knowledge Reader</td><td>Knowledge source or all sources</td><td><code>knowledge.read</code> on every file and retained version of the source</td></tr>
-          <tr><td class="key">ingress_chat</td><td>Agent</td><td>Chat and session files for an API or WebWidget Ingress, assigned when the Ingress is created</td></tr>
+          <tr><td class="key"><code>panel_access</code></td><td>Platform</td><td>Sign in to the console</td></tr>
+          <tr><td class="key"><code>agent_user</code></td><td>One Agent, or <code>agent:*</code></td><td>Chat with the Agent. Add <code>session_files</code> for files in conversations</td></tr>
+          <tr><td class="key"><code>execution_and_content</code></td><td>One resource, or <code>type:*</code></td><td>Use tools, integrations, Scripts and Workflows, and read knowledge and data</td></tr>
+          <tr><td class="key"><code>workflow_runner</code></td><td>The Workflow</td><td>Run a published Workflow, with <code>workflow.execute</code></td></tr>
+          <tr><td class="key">Knowledge Reader</td><td>The source, or all sources</td><td>Read one knowledge source</td></tr>
+          <tr><td class="key"><code>platform_admin</code></td><td>Platform</td><td>View and configure the system</td></tr>
+          <tr><td class="key"><code>admin</code></td><td>Platform</td><td>Manage accounts, roles and security</td></tr>
         </tbody>
       </table>
-      <p>The setup bundles <code>resource_administration</code>, <code>session_files</code>, <code>execution_and_content</code>, <code>network_use</code> and <code>ingress_chat</code> are read-only built-in roles. <code>admin</code> does not directly grant execution, content, network use or resource editing, but an administrator can grant these to themselves, so the role is root-equivalent in practice.</p>
-      <h3>Initial setup</h3>
-      <ul>
-        <li>Setup creates three ordinary, editable groups: <code>admins</code>, <code>chat_users</code> and <code>power_users</code>. All three receive <code>panel_access</code>, plus <code>agent_user</code> and <code>session_files</code> on <code>agent:*</code>. <code>admins</code> also receives <code>admin</code>; execution, content and network bundles go to <code>admins</code> and <code>power_users</code>.</li>
-        <li>New local users receive a direct <code>panel_access</code> assignment at creation. New OIDC and SCIM users receive no direct assignments; map an IdP group to a local group that carries <code>panel_access</code>.</li>
-        <li>Removing effective panel access blocks login and existing browser sessions without disabling the account or removing execution grants. Login, synchronization and restart never restore a removed assignment.</li>
-        <li>The installation <strong>root</strong> is a protected local account with its own direct <code>admin</code> and <code>panel_access</code> assignments. It cannot be disabled, deleted or replaced, and a forgotten password is reset offline with <code>takeanyctl auth recover-root</code>, without the identity provider.</li>
-      </ul>
+      <div class="callout warn">
+        <div class="ct">Keep admin small</div>
+        <p><code>admin</code> can grant itself anything, so it is root-equivalent. Give it to one small group. Security changes (removing permissions, resetting passwords, editing network rules or IdP secrets) ask for a sign-in no older than 30 minutes.</p>
+      </div>
 
-      <h2 id="ac-recipient">Execution belongs to the recipient</h2>
-      <p>An Agent binding is a configuration ceiling, not a grant. Every tool, integration, Script, workflow, knowledge source, dataset, data product, ontology and network request also needs a current positive grant for the original recipient: a verified person with their current groups and SSO evidence, or an API or WebWidget Ingress with its own explicit assignments. The Agent author, the job executor and an administrator retrying a job never supply fallback authority.</p>
-      <ul>
-        <li>The Ingress creation preview and <strong>Users → Access</strong> compare published Agent dependencies with recipient grants and show blocked sources, missing grants and restrictions. A preview does not admit execution; dynamic arguments and network destinations are still checked at runtime.</li>
-        <li>Dataset <code>read</code>, <code>query</code> and <code>export</code> are independent permissions; export is rechecked for every streamed chunk.</li>
-        <li>Protected results keep references to their sources through history, copies, Script results and compaction. Revoking a source blocks reuse of everything derived from it.</li>
-      </ul>
+      <h2 id="ac-groups">Step 2 · Set up groups</h2>
+      <p><strong>Where:</strong> Governance → Groups. Give roles to groups, not to single people, so access follows team membership.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">governance · groups</div><h4>Review the three default groups</h4><p><code>admins</code>, <code>chat_users</code> and <code>power_users</code> can all sign in and use every Agent. Only <code>admins</code> and <code>power_users</code> get execution, content and network. Edit or keep them.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Groups with the default groups</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · new</div><h4>Create a group per team</h4><p>For example <code>support-team</code>. One group per audience keeps reviews simple.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · access</div><h4>Click Assign role</h4><p>Pick the role from the table above and its scope, for example <code>agent_user</code> on the <em>Support bot</em> Agent. Repeat for each role.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · members</div><h4>Add members</h4><p>Or manage membership in your directory and map the group (step 8).</p></div></div>
+      </div>
+      <p><strong>Check:</strong> the group’s Access tab lists every role with its scope.</p>
 
-      <h2 id="ac-custom">Custom roles</h2>
-      <p>Open <strong>Governance → Roles</strong>. Built-in roles are read-only; <strong>Clone as editable</strong> opens a prefilled custom draft without changing the source role or its assignments. A role is either a platform role or a resource role, with a name, a description and explicit actions; compatible scope types follow from the actions. For example, an Agent reviewer can hold <code>agent.view</code> and <code>agent.test</code> without <code>agent.edit</code> or <code>agent.publish</code>.</p>
-      <ul>
-        <li>Custom roles cannot contain global administrative operations. <code>system.view</code> remains available for a read-only platform role.</li>
-        <li><strong>Save draft</strong> changes no access. Under <strong>Versions</strong>, <strong>Validate and preview</strong> lists added and removed actions, scope changes and affected users, including known external group members.</li>
-        <li><strong>Apply change</strong> rechecks current access and revisions; a concurrent change requires a new preview.</li>
-        <li>Assign the published role from <strong>Users → Assignments</strong> or <strong>Groups → Access</strong>. The assignment references the stable role, so a later publication updates every existing assignment.</li>
-        <li>Unknown actions are rejected and new application actions are never added automatically. A scope cannot be removed while assignments use it. Restoring a prior version creates a new immutable revision.</li>
-      </ul>
+      <h2 id="ac-users">Step 3 · Add users</h2>
+      <p><strong>Where:</strong> Governance → Users. Local users can sign in at once; SSO and SCIM users get access only through mapped groups.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">users · new</div><h4>Create a local user</h4><p>A new local user gets <code>panel_access</code> automatically.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Users → New</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">users · assignments</div><h4>Add the user to groups</h4><p>Direct role grants are possible, but groups are easier to review.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">users · access</div><h4>Block access when someone leaves</h4><p>Remove <code>panel_access</code>: sign-in and open sessions stop, without deleting the account. Nothing restores it automatically.</p></div></div>
+      </div>
 
-      <h2 id="ac-network">Network access</h2>
-      <p><code>network.use</code> is assigned only on a concrete, named <strong>Network access</strong> rule (<strong>Governance → Network access</strong>): hosts, CIDRs, ports and host or CIDR exclusions. The resolved IP and port are checked too. Network grants are always intersected with the published execution ceiling of the Tool Profile, Script or Workflow and with every active restriction; granting <code>example.com:443</code> cannot widen a Browser or HTTP Client profile. Editing a rule requires <code>network_access.manage</code>; rules are versioned and audited separately from roles.</p>
-      <p>Execution egress is default-deny. Restrictions under <strong>Governance → Policies → Execution egress</strong> narrow the approved ceilings with Rego rules over host observations (<code>host</code>, <code>ip</code>, <code>port</code>, <code>transport</code>, and method and path for HTTP requests). Every request, redirect and reused connection is authorized again, and live sockets are revalidated every 250 ms; the local revocation bound is two seconds.</p>
+      <h2 id="ac-recipient">Step 4 · Grant what Agents use on people’s behalf</h2>
+      <p><strong>Where:</strong> Users → Access, or the Ingress Permissions tab. Every tool call, knowledge read and network request is checked for the person or Ingress the Agent answers, never for the Agent’s author.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">users · access</div><h4>Open a user’s or an Ingress’s access summary</h4><p>It compares the published Agent’s tools and data with the grants and lists blocked sources, missing grants and restrictions.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · access</div><h4>Grant execution and content</h4><p>Assign <code>execution_and_content</code> on the integrations, Scripts, knowledge and datasets the Agent uses, or on <code>type:*</code>. Dataset read, query and export are separate permissions.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · access</div><h4>Grant network use</h4><p>Assign <code>network.use</code> on the named network rule the tools need (step 5).</p></div></div>
+      </div>
+      <p><strong>Check:</strong> the summary shows no blocked sources. Revoking a grant also blocks results already derived from that source.</p>
+
+      <h2 id="ac-network">Step 5 · Allow outbound destinations</h2>
+      <p><strong>Where:</strong> Governance → Network access. Outbound traffic from tools is blocked by default. A rule names where tools may connect.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">network access · new</div><h4>Create a rule</h4><p>Name it after the service, for example <code>crm-api</code>. Add hosts, CIDRs and ports, and any host or CIDR exclusions. The resolved IP and port are checked too.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Network access → New</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">groups · access</div><h4>Assign network.use on the rule</h4><p>To the group or Ingress whose Agent calls that service. A rule never widens what a Tool Profile, Script or Workflow allows.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Policies → Execution egress</div><h4>Narrow further (optional)</h4><p>A Rego rule over host, IP, port, transport, method and path. Example below.</p></div></div>
+      </div>
       <pre class="diagram">package takeany_custom
 import rego.v1
-
 default allow := false
 allow if input.observation.fields.host.value in &#123;"api.example.com", "r.jina.ai"&#125;</pre>
+      <p><strong>Check:</strong> in Users → Access, test the domain or IP. The test does not resolve DNS or connect. Editing rules needs <code>network_access.manage</code>.</p>
 
-      <h2 id="ac-sso">Single sign-on (OIDC)</h2>
-      <p>TakeAny.AI signs users in through an OpenID Connect provider, using the Authorization Code flow with mandatory PKCE (S256). Microsoft Entra ID, or Keycloak in front of Active Directory, are typical choices. Configuration lives in the database and only the installation root can change it.</p>
+      <h2 id="ac-custom">Step 6 · Create a custom role (optional)</h2>
+      <p><strong>Where:</strong> Governance → Roles. When a built-in role gives too much, for example a reviewer who may test Agents but not change them.</p>
       <div class="proc">
-        <div class="pstep"><div><p class="where">Host</p><h4>Set the public origin</h4><p>Start with <code>--host-public-url</code> (or <code>TAKEANY_HOST_PUBLIC_URL</code>). The callback URL is derived from it, never from the browser.</p></div></div>
-        <div class="pstep"><div><p class="where">Secrets → New</p><h4>Store the client secret</h4><p>Create a secret of type <strong>OIDC client secret</strong>. Its value is never shown again.</p></div></div>
-        <div class="pstep"><div><p class="where">Settings → General → Single sign-on</p><h4>Save a draft</h4><p>Enter provider key, display name, exact issuer and client ID, select the secret and set admission rules. Saving a draft leaves active logins unchanged.</p></div></div>
-        <div class="pstep"><div><p class="where">Settings → General → Single sign-on</p><h4>Test, then activate</h4><p><strong>Test saved draft</strong> authenticates a real user without creating an account. <strong>Activate tested draft</strong> within ten minutes; it takes effect without a restart.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">roles</div><h4>Open a built-in role and click Clone as editable</h4><p>The source role and its assignments do not change.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-run-access.png" alt="Role settings of a cloned Agent User role" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">role · settings</div><h4>Set name, description and actions</h4><p>For a reviewer: <code>agent.view</code> and <code>agent.test</code>, without <code>agent.edit</code> or <code>agent.publish</code>. Allowed scopes follow from the actions. Global administrative operations are not allowed.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">role · settings</div><h4>Click Save draft</h4><p>A draft changes no access.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">role · versions</div><h4>Click Validate and preview</h4><p>Lists added and removed actions, scope changes and affected users, including known directory members.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">role · versions</div><h4>Click Apply change</h4><p>Then assign the role from Users → Assignments or Groups → Access. Later versions update every assignment.</p></div></div>
       </div>
-      <ul>
-        <li>Admission rules combine: allowed tenants (Entra <code>tid</code>), allowed subjects and allowed email domains (verified email, exact match). Account creation on first login must be enabled explicitly.</li>
-        <li>A new SSO account has no password and no direct roles. An existing local account is linked explicitly from <strong>Profile → Single sign-on</strong>, keeping its ID, memberships and grants. Accounts are never linked by email.</li>
-        <li><code>session_seconds</code> defaults to 8 hours (60 s to 24 h). TakeAny.AI does not request offline access and keeps no access or refresh tokens.</li>
-        <li>A local block is authoritative: an IdP login does not undo it. Local root login keeps working when the IdP is unavailable; <code>--sso-disabled</code> disables the provider for recovery.</li>
-        <li>A legacy JSON file passed with <code>--oidc-config-file</code> can be imported into the draft explicitly. It never overwrites active settings on startup.</li>
-      </ul>
 
-      <h2 id="ac-mapping">Mapping directory groups and App Roles</h2>
-      <p>Group membership stays where you govern it today: Active Directory, Entra ID, or an IAM or IGA system. Create local groups under <strong>Governance → Groups</strong>, give them role assignments, then map stable external identifiers to them under <strong>Group mappings</strong> in SSO settings. The equivalent import fragment:</p>
-      <pre class="diagram">&#123;
-  "account_max_age_seconds": 900,
-  "membership_max_age_seconds": 900,
-  "group_mappings": [
-    &#123;"claim": "groups", "external_id": "EXTERNAL-GROUP-ID", "group_id": 12&#125;,
-    &#123;"claim": "roles",  "external_id": "Reports.Reader",    "group_id": 13&#125;
-  ]
-&#125;</pre>
-      <ul>
-        <li>A <code>groups</code> value or an Entra App Role in the <code>roles</code> claim maps to a local group, whose assignments decide the permissions. Entra directory roles (<code>wids</code>) are ignored. Up to 200 mappings and 200 values per claim.</li>
-        <li>The startup <code>admins</code> group contains local root and cannot be mapped. Use an empty dedicated group such as <code>idp-admins</code> for IdP administrators.</li>
-        <li>Each group has one membership source: Local, OIDC or SCIM. External memberships are read-only in TakeAny.AI and never remove a local membership or a direct grant.</li>
-        <li>A missing, null or malformed claim, or a group overage indicator, refuses login instead of being read as an empty list.</li>
-        <li>Account and membership evidence is valid for 15 minutes by default (60 s to 24 h). After that, new requests and running work stop until the user signs in again. A newly observed administrative membership requires authentication no older than five minutes.</li>
-        <li>Mapping changes apply on activation and require affected users to sign in again.</li>
-      </ul>
+      <h2 id="ac-sso">Step 7 · Connect single sign-on (optional)</h2>
+      <p><strong>Where:</strong> Settings → General → Single sign-on. OpenID Connect with PKCE, for example Microsoft Entra ID or Keycloak in front of Active Directory. Only the installation root can change it.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">host</div><h4>Set the public origin</h4><p>Start the service with <code>--host-public-url</code>. The callback URL is derived from it. Register that callback in your identity provider.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the client secret</h4><p>Type <strong>OIDC client secret</strong>. The value is never shown again.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the OIDC client secret type</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Fill in and save the draft</h4><p>Provider key, display name, exact issuer, client ID and the secret.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Settings → General → Single sign-on</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Set admission rules</h4><p>Allowed tenants (Entra <code>tid</code>), subjects or verified email domains. Tick account creation on first login only if you want it. Session length defaults to 8 hours (60 s to 24 h).</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Test saved draft, then Activate tested draft</h4><p>The test signs in a real user without creating an account. Activate within ten minutes; no restart.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Profile → Single sign-on</div><h4>Link existing local accounts</h4><p>Each user links their own account, keeping its groups and grants. Accounts are never linked by email.</p></div></div>
+      </div>
       <div class="callout">
-        <div class="ct">What the mapping covers</div>
-        <p>Memberships are read from the token at each sign-in; TakeAny.AI does not call Microsoft Graph. Changes in your directory take effect at the user’s next sign-in, and at the latest when the freshness window expires. For changes between sign-ins, use SCIM provisioning.</p>
+        <div class="ct">Recovery</div>
+        <p>Local root sign-in keeps working when the identity provider is down. <code>--sso-disabled</code> turns SSO off for recovery, and <code>takeanyctl auth recover-root</code> resets the root password offline.</p>
       </div>
 
-      <h2 id="ac-scim">SCIM provisioning</h2>
-      <p>SCIM 2.0 provisions external accounts and mapped group memberships independently of login. OIDC still authenticates the person; local roles and OPA decide their rights. SCIM cannot create roles, import root, assign arbitrary permissions or remove a local block.</p>
-      <ul>
-        <li>Create a separate <strong>SCIM bearer token</strong> secret (at least 32 random bytes), enable SCIM in SSO settings, choose the identity binding and map external group IDs to local groups. The endpoint is <code>https://&lt;host&gt;/scim/v2</code>.</li>
-        <li><code>externalId</code> equals the verified OIDC <code>sub</code>, or the Entra object ID (<code>oid</code>) with a fixed tenant. No account is adopted by email; collisions return 409.</li>
-        <li>Users and Groups support GET, POST, PUT, PATCH and DELETE with ETags. DELETE leaves a tombstone that blocks reprovisioning with the same <code>externalId</code>.</li>
-        <li>Membership removal and deactivation cancel dependent jobs and close active connections within two seconds of the local commit.</li>
-        <li><code>max_age_seconds</code> (default 24 h) bounds provisioning liveness. On expiry, SCIM-dependent decisions and new SSO sessions fail closed; root and local accounts remain available.</li>
-      </ul>
-      <div class="callout warn"><div class="ct">Treat the token as privileged</div><p>The SCIM token can add members to mapped groups that carry <code>admin</code>, without interactive reauthentication. Review every mapped group’s roles before enabling provisioning.</p></div>
+      <h2 id="ac-mapping">Step 8 · Map directory groups</h2>
+      <p><strong>Where:</strong> Settings → General → Single sign-on → Group mappings. Membership stays in Active Directory, Entra ID or your IAM system; a mapping turns it into a local group with its roles.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">governance · groups</div><h4>Create the local group and its roles</h4><p>As in step 2. For IdP administrators use a dedicated empty group such as <code>idp-admins</code>: the default <code>admins</code> group cannot be mapped.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">group mappings</div><h4>Add a mapping</h4><p>Claim <code>groups</code> with the directory group ID, or claim <code>roles</code> with an Entra App Role, and the local group. Up to 200 mappings.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Activate</h4><p>Affected users sign in again. Changes in the directory apply at the next sign-in, and at the latest after 15 minutes.</p></div></div>
+      </div>
+      <div class="callout">
+        <div class="ct">If sign-in is refused</div>
+        <p>A missing or malformed claim, or a group overage indicator, refuses sign-in on purpose. Check the token’s claims in your identity provider.</p>
+      </div>
 
-      <h2 id="ac-policies">Additional policies (OPA / Rego)</h2>
-      <p>Open <strong>Governance → Policies</strong>. A policy is an <code>additional_restriction</code>: it can deny what roles allow, never grant. Managing policies requires <code>admin</code>. Three contracts are implemented:</p>
-      <table class="doc-table">
-        <thead><tr><th>Contract</th><th>Restricts</th></tr></thead>
-        <tbody>
-          <tr><td class="key">takeany.policy.agent-use/v1</td><td>Agent use by subject (user or Ingress), groups and channel. Attached to specific Agents</td></tr>
-          <tr><td class="key">takeany.policy.runtime-use/v1</td><td>One stable execution resource: its type, ID, recipient, groups and channel</td></tr>
-          <tr><td class="key">takeany.policy.runtime-use/v2</td><td>Selected Agents and operations, host tool operations and validated arguments (Brave Search, MCP tool calls, dataset query and export, Association Recommender and Customer Segmentation queries)</td></tr>
-        </tbody>
-      </table>
-      <p>Channels are <code>gui</code>, <code>api</code>, <code>webwidget</code>, <code>script</code>, <code>scheduler</code>, <code>assistant</code> and <code>internal</code>, established by the host. This policy restricts members of group 7 to the GUI and leaves other users unchanged:</p>
+      <h2 id="ac-scim">Step 9 · Provision with SCIM (optional)</h2>
+      <p><strong>Where:</strong> Settings → General → Single sign-on. SCIM creates accounts and group memberships before people sign in, and removes them when they leave.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Create a SCIM bearer token</h4><p>Type <strong>SCIM bearer token</strong>, at least 32 random bytes.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Enable SCIM and choose the identity binding</h4><p><code>externalId</code> is the OIDC <code>sub</code>, or the Entra object ID with a fixed tenant. Accounts are never adopted by email.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">single sign-on</div><h4>Map external group IDs to local groups</h4><p>Same mappings as step 8.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">your identity provider</div><h4>Point it at the endpoint</h4><p><code>https://&lt;host&gt;/scim/v2</code> with the token. Deactivation stops the user’s running work within two seconds.</p></div></div>
+      </div>
+      <div class="callout warn">
+        <div class="ct">Treat the SCIM token as privileged</div>
+        <p>It can add members to mapped groups that carry <code>admin</code>, without a fresh sign-in. Review the roles of every mapped group first.</p>
+      </div>
+
+      <h2 id="ac-readers">Step 10 · Grant knowledge access</h2>
+      <p><strong>Where:</strong> Data Sources → Knowledge → a source → Access. Attaching a source to an Agent grants nothing: every reader needs their own grant.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">source · access</div><h4>Grant Knowledge Reader to a group</h4><p>Or create a dedicated reader group when you create the source and manage its members here.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">source · access</div><h4>For Chatbot and API: allow public access</h4><p><strong>Prevent public access</strong> is on by default. Uncheck it, then grant <code>knowledge.read</code> on the source to the Ingress.</p></div></div>
+      </div>
+      <p><strong>Check:</strong> search filters sources before ranking, so a user without the grant never gets that content. Conversations recheck access every turn.</p>
+
+      <h2 id="ac-policies">Step 11 · Add a restriction policy (optional)</h2>
+      <p><strong>Where:</strong> Governance → Policies. A policy can deny what roles allow, never grant. Use it for rules roles cannot express, such as “this group only in the console”.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">policies · new</div><h4>Choose the contract</h4><p><code>agent-use/v1</code> for who may use an Agent and on which channel; <code>runtime-use/v1</code> for one execution resource; <code>runtime-use/v2</code> for Agent operations and validated tool arguments (Brave Search, MCP tools, dataset query and export, Data Products).</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">policy · settings</div><h4>Write the Rego rule</h4><p>Channels are <code>gui</code>, <code>api</code>, <code>webwidget</code>, <code>script</code>, <code>scheduler</code>, <code>assistant</code> and <code>internal</code>. Example below.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">policy · settings</div><h4>Add test cases</h4><p>Name, channel, group IDs and the expected result, up to 64. Every test must pass before publishing.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-gov-roles.png" alt="An OPA policy draft with its test cases" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">policy · versions</div><h4>Preview, then publish</h4><p>The preview evaluates real users and Ingresses, up to 2,000 decisions. Split a broader change.</p></div></div>
+      </div>
       <pre class="diagram">package takeany_custom
 import rego.v1
-
 default allow := false
 restricted if &#123; some m in input.memberships; m.group_id == 7 &#125;
 allow if &#123; not restricted &#125;
 allow if &#123; input.context.channel == "gui" &#125;</pre>
-      <ul>
-        <li>For MCP, the <code>takeany.operation.mcp-tool-call/v1</code> contract selects tools by their exact names in the approved catalog, together with the integration, revision and contract hash. The tool's own call arguments are not policy facts.</li>
-        <li>Data Products have one contract per kind: <code>takeany.operation.association-recommender-query/v1</code> and <code>takeany.operation.customer-segments-query/v1</code>. Each covers both tools of its kind, so one restriction governs search and lookup; a policy tells them apart by whether <code>query</code> or the ID list is empty. A policy naming the other kind's contract is refused at publication.</li>
-        <li>Up to 64 test cases with expected results. Compilation and every test must pass before publication.</li>
-        <li>Previews evaluate current users and real API and WebWidget Ingresses, bounded to 2,000 decisions; split a broader change instead of accepting a truncated preview.</li>
-        <li>Agent restrictions apply to current and historical releases, and to Workflow and Scheduler calls of that Agent.</li>
-        <li>Disabling, relaxing or removing a restriction requires authentication within the last 30 minutes.</li>
-        <li>Limits: 32 KiB of Rego, 500 expressions, 100 rules, 1 MiB of input, 20 ms evaluation. Only deterministic built-ins are available, with no access to secrets or other packages.</li>
-      </ul>
+      <p>Limits: 32 KiB of Rego, 100 rules, 20 ms evaluation. Relaxing or removing a restriction asks for a sign-in within the last 30 minutes.</p>
 
-      <h2 id="ac-readers">Knowledge source access</h2>
-      <p>Open a knowledge source and choose <strong>Access</strong>. <strong>Prevent public access</strong> is on by default: API and WebWidget Ingresses cannot read the source even with a read grant. Unchecking it grants nothing; the Ingress still needs <code>knowledge.read</code> on that source.</p>
-      <ul>
-        <li>Platform users always need their own current Knowledge Reader grant. Attaching a source to an Agent or a Knowledge Base does not grant access to its contents.</li>
-        <li>When creating a source, an administrator can create a dedicated reader group and manage its members from the source’s <strong>Access</strong> tab.</li>
-        <li>Full-text and semantic search filter sources before ranking, so unauthorized content never reaches the model. Citations, originals and derived copies check the same permission.</li>
-        <li>A conversation rechecks its sources on every turn. Losing access blocks further use of that protected context.</li>
-      </ul>
+      <h2 id="ac-approvals">Step 12 · Set who approves tool calls</h2>
+      <p><strong>Where:</strong> Governance → Groups, and the MCP integration. MCP tool calls can wait for a person’s approval in chat.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">groups · access</div><h4>Grant approval.decide to approvers</h4><p>It is part of Execution &amp; Content. Without it, a call that needs approval fails instead of creating a request.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">integration · revision</div><h4>Set the approval policy</h4><p><strong>off</strong>, <strong>destructive</strong>, <strong>writes</strong> (default) or <strong>all</strong>, plus per-tool overrides. Unannotated tools count as destructive.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Inbox → Approvals</div><h4>Approve background actions</h4><p>In Script and Workflow runs, a gated call waits here for up to seven days and runs once after the run succeeds.</p></div></div>
+      </div>
+      <div class="callout">
+        <div class="ct">Ingresses never approve</div>
+        <p>Tools that need approval are left out of API, WebWidget and Agent-triggered Script tool lists. For unattended use, create a separate integration with its own policy.</p>
+      </div>
 
-      <h2 id="ac-delegation">Administration and fresh authentication</h2>
-      <p>Assign <code>admin</code> once with platform scope, normally to a group. There is no separate delegation or ceiling form: resource roles stay scoped to one object or one type, and global administration is reserved for built-in roles.</p>
-      <ul>
-        <li>Security mutations require authentication no older than 30 minutes: permission removals, password resets, IdP secret changes, network rule edits and restriction removal. Activity does not extend the window.</li>
-        <li>A local session confirms its password in a dialog; an SSO session goes through the identity provider and returns to the page. Reauthentication rotates that session’s token.</li>
-        <li><code>secret.bind</code> authorizes selecting a Secret in a resource configuration; <code>secret.view</code> only shows its metadata. Recipients use delegated credentials through their execution rights and need neither.</li>
-        <li>OIDC client secrets and SCIM tokens are dedicated identity provider secrets, managed only with <code>admin</code> and never bindable to resources.</li>
-      </ul>
+      <h2 id="ac-assistant">Faster: describe access to the Assistant</h2>
+      <p><strong>Where:</strong> Roles or Policies → Describe access with Assistant. Type a sentence such as “Finance can use the Reports Agent only through the GUI”.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">assistant</div><h4>Review the proposal</h4><p>Assignments, custom roles, Rego with tests, network rules and knowledge grants, with before and after scenarios.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">assistant</div><h4>Apply it as a whole</h4><p>One transaction; any failed check rolls everything back. Account, SSO and global admin changes stay manual.</p></div></div>
+      </div>
 
-      <h2 id="ac-assistant">Describe access with the Assistant</h2>
-      <p><strong>Describe access with Assistant</strong> in Roles or Policies, or <code>/access/assistant</code>, turns a sentence such as <em>“Finance can use the Reports Agent only through the GUI”</em> into a <code>takeany.access-proposal/v5</code> proposal: assignments, custom resource roles, Rego, tests, network rules and knowledge read grants. The host validates every reference and evaluates real before and after scenarios, bounded to 2,000 scenarios and two seconds.</p>
-      <ul>
-        <li>The proposal is private to its author and is applied as a whole, in one transaction. Any failed validation rolls the whole set back.</li>
-        <li>Account and SSO changes, global administrative roles and the author’s own access remain manual.</li>
-        <li>An ambiguous request produces a clarification question; the answer creates a new immutable proposal.</li>
-      </ul>
-
-      <h2 id="ac-approvals">Action approvals</h2>
-      <p><code>approval.decide</code> lets a user decide approval requests for actions they are responsible for, currently MCP tool calls. It is part of <strong>Execution &amp; Content</strong> and is not included in <strong>Agent User</strong>, <strong>Workflow Runner</strong> or resource-administration roles; custom roles can grant it separately.</p>
-      <ul>
-        <li>Without <code>approval.decide</code>, a call that requires approval fails closed as <code>hitl.unavailable</code> instead of creating a request. Losing the permission, or a disabled account, cancels the user's open requests.</li>
-        <li>Each MCP integration revision carries its approval policy: <code>off</code>, <code>destructive</code>, <code>writes</code> (default) or <code>all</code>, plus per-tool overrides. Server annotations are untrusted hints, and unannotated tools count as destructive. A stricter current revision applies at once to Agents pinned to older revisions.</li>
-        <li>Approval confirms an action; it does not grant one. Execution still re-authorizes the original user with current grants, network rules and restrictions.</li>
-        <li>An Ingress is never a responsible principal. Tools that require approval are left out of API, WebWidget and Agent-triggered Script tool lists; for unattended use, create a separate integration with its own policy.</li>
-        <li>In manual and scheduled Script or Workflow runs, a gated Agent call becomes a <strong>deferred action</strong> for the run's verified user in <strong>Inbox → Approvals</strong>. The run continues without it. Approved within seven days, the action runs once after the run succeeds, once the run's original authority has been checked again; a failed or stopped run cancels it.</li>
-        <li>Restoring an MCP revision brings back its tool catalog and approval policy, so it needs <code>integration.bind</code> as well as <code>integration.edit</code>.</li>
-      </ul>
-
-      <h2 id="ac-audit">Audit and revocation</h2>
-      <ul>
-        <li><strong>Logs → Access Audit</strong> records drafts, publications, restores, attachments, assignments, mappings and network decisions with the actor and before and after state.</li>
-        <li><strong>Users → Access</strong> summarizes granted permissions with their sources and includes an operation tester that can simulate ignoring a group or adding a role, without saving changes. It also checks a domain or IP destination against Network access rules, without resolving DNS or connecting.</li>
-        <li><strong>Logs → Action approvals</strong> (<code>audit.view</code>) lists every approval request and its immutable transitions. Arguments, results and decision notes stay with the responsible user and are not copied into audit records or notifications.</li>
-        <li>Running Agent turns, streams and background workers recheck access every 250 ms. Unauthorized work stops within two seconds of the change.</li>
-        <li>At startup TakeAny.AI verifies active role and policy versions and checksums. Invalid active state stops startup instead of falling back to an older, less restrictive revision.</li>
-      </ul>
+      <h2 id="ac-audit">Step 13 · Check and audit</h2>
+      <p><strong>Where:</strong> Users → Access and Logs. Confirm the result before people start using the bots.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">users · access</div><h4>Test an operation</h4><p>Simulate ignoring a group or adding a role, without saving. Test a network destination.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Users → Access with the operation tester</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Logs → Access Audit</div><h4>Review changes</h4><p>Drafts, publications, assignments, mappings and network decisions, with actor and before and after state.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-audit.png" alt="Access Audit filters" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Logs → Action approvals</div><h4>Review approvals</h4><p>Every approval request and its history.</p></div></div>
+      </div>
+      <p>Access changes take effect within two seconds: running turns, streams and workers recheck every 250 ms. At startup, invalid role or policy versions stop the service instead of falling back to an older revision.</p>
     </article></sc-if>
 
     <sc-if value="{{ configureAgentShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ configureAgentActive }}" id="configure-agent" data-screen-label="Article — Configure the Agent">
@@ -2291,7 +2275,7 @@ class Component extends DCLogic {
     startHere: [{id:'sh-need',text:'What you need'},{id:'sh-path',text:'The setup path'},{id:'sh-checklist',text:'Configuration checklist'}],
     configureAgent: [{id:'ag-create',text:'Create the Agent'},{id:'ag-prompt',text:'Instructions and model'},{id:'ag-knowledge',text:'Knowledge'},{id:'ag-tools',text:'Tools'},{id:'ag-security',text:'Guardrails'},{id:'ag-test',text:'Test'},{id:'ag-publish',text:'Publish and assign'}],
     chooseIngress: [{id:'ig-compare',text:'Three ways in'},{id:'ig-common',text:'Steps for every ingress'},{id:'ig-chatbot',text:'Chatbot'},{id:'ig-voicebot',text:'Voicebot'},{id:'ig-api',text:'API'},{id:'ig-live',text:'Before you go live'},{id:'ig-trouble',text:'Troubleshooting'}],
-    accessLevels: [{id:'ac-quick',text:'Quick setup'},{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
+    accessLevels: [{id:'ac-order',text:'Order of work'},{id:'ac-model',text:'1 · Pick roles'},{id:'ac-groups',text:'2 · Groups'},{id:'ac-users',text:'3 · Users'},{id:'ac-recipient',text:'4 · Grants for Agents'},{id:'ac-network',text:'5 · Network access'},{id:'ac-custom',text:'6 · Custom roles'},{id:'ac-sso',text:'7 · Single sign-on'},{id:'ac-mapping',text:'8 · Directory groups'},{id:'ac-scim',text:'9 · SCIM'},{id:'ac-readers',text:'10 · Knowledge access'},{id:'ac-policies',text:'11 · Policies'},{id:'ac-approvals',text:'12 · Approvals'},{id:'ac-assistant',text:'With the Assistant'},{id:'ac-audit',text:'13 · Check and audit'}],
     integrations: [{id:'in-quick',text:'Quick setup'},{id:'in-kinds',text:'Available integrations'},{id:'in-vs',text:'Integrations, Tool Profiles and data'},{id:'in-revisions',text:'Versions and pinning'},{id:'in-credentials',text:'Credentials'},{id:'in-access',text:'Who may use an integration'},{id:'in-network',text:'Network'},{id:'in-results',text:'Results, approvals and audit'}],
     deployment: [{id:'dp-quick',text:'Quick setup'},{id:'dp-requires',text:'Requirements'},{id:'dp-state',text:'Runtime state'},{id:'dp-upgrades',text:'Upgrades'},{id:'dp-retention',text:'Logs and retention'},{id:'dp-fit',text:'Where it fits'}],
     securityCompliance: [{id:'sc-quick',text:'Quick setup'},{id:'sc-secrets',text:'Secrets'},{id:'sc-firewalls',text:'LLM safety firewalls'},{id:'sc-network',text:'Network controls'},{id:'sc-knowledge',text:'Knowledge & retrieval'},{id:'sc-edge',text:'The public edge'},{id:'sc-observability',text:'Observability'},{id:'sc-compliance',text:'Compliance posture'}],
