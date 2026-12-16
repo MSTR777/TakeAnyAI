@@ -218,8 +218,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="side-group">
         <div class="g-label"><span class="gn">02</span> How to start</div>
         <ul class="side-nav">
+          <li><a class="{{ startHereActive }}" href="#" onClick="{{ goStartHere }}">Start here</a></li>
           <li><a class="{{ loginAuthActive }}" href="#" onClick="{{ goLoginAuth }}">Login &amp; authentication</a></li>
           <li><a class="{{ accessLevelsActive }}" href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a></li>
+          <li><a class="{{ chooseIngressActive }}" href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a></li>
           <li><a class="{{ integrationsActive }}" href="#" onClick="{{ goIntegrations }}">Integrations</a></li>
           <li><a class="{{ deploymentActive }}" href="#" onClick="{{ goDeployment }}">Deployment</a></li>
           <li><a class="{{ securityComplianceActive }}" href="#" onClick="{{ goSecurityCompliance }}">Security &amp; compliance</a></li>
@@ -762,10 +764,52 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </div>
     </article></sc-if>
 
+    <sc-if value="{{ startHereShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ startHereActive }}" id="start-here" data-screen-label="Article — Start here">
+      <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Start here</span></div>
+      <h2 class="doc-h1">Start here</h2>
+      <p class="lede">Seven steps from an empty server to an Agent your users can reach. Each step links to the page that covers it.</p>
+
+      <h2 id="sh-path">The setup path</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Deployment</div><h4>Install the server</h4><p>A Linux host with KVM, the secrets keyring and the signed installer. See <a href="#" onClick="{{ goDeployment }}">Deployment</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Login &amp; authentication</div><h4>Sign in and secure the console</h4><p>Create the installation root, then connect single sign-on if you use one. See <a href="#" onClick="{{ goLoginAuth }}">Login &amp; authentication</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → Providers</div><h4>Connect a model</h4><p>Add a local model server or a frontier API with your own key, then create the first Agent. See <a href="#" onClick="{{ goAddModel }}">03.1 Basic Setup</a>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/voicebot-model-provider.png" alt="An OpenRouter provider in Settings → Providers" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Access &amp; identity</div><h4>Give people access</h4><p>Groups, roles and grants decide who may use which Agent, tool and knowledge source. See <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Choose an ingress</div><h4>Choose how people reach the Agent</h4><p>A chat widget on your site, a voicebot on your phone line or an API for your own apps. See <a href="#" onClick="{{ goChooseIngress }}">Choose an ingress</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Integrations</div><h4>Connect tools and data</h4><p>Web search, MCP servers, SSH or PostgreSQL, plus knowledge bases for RAG. See <a href="#" onClick="{{ goIntegrations }}">Integrations</a> and <a href="#" onClick="{{ goRagStepByStep }}">04.2 RAG step by step</a>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Security &amp; compliance</div><h4>Turn on guardrails, budgets and audit</h4><p>Inbound guardrails, the outbound PII filter, monthly budgets and the access audit. See <a href="#" onClick="{{ goSecurityCompliance }}">Security &amp; compliance</a>.</p></div></div>
+      </div>
+
+      <h2 id="sh-roles">Who does what</h2>
+      <table class="doc-table">
+        <thead><tr><th>Step</th><th>Done by</th></tr></thead>
+        <tbody>
+          <tr><td class="key">1 · Install</td><td>Your infrastructure team, on the host</td></tr>
+          <tr><td class="key">2–4 · Sign-in, model, access</td><td>The installation root or an administrator, in the console</td></tr>
+          <tr><td class="key">5–7 · Ingress, tools, safety</td><td>An administrator; Agent authors need resource roles for their own Agents</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="ct">Faster with the Assistant</div>
+        <p>The Configuration Assistant can create Agents, connect integrations and propose access changes from a sentence. Every change waits for your approval. See <a href="#" onClick="{{ goAssistantApp }}">04.3 Build an App with the Assistant</a>.</p>
+      </div>
+    </article></sc-if>
+
     <sc-if value="{{ loginAuthShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ loginAuthActive }}" id="login-auth" data-screen-label="Article — Login &amp; authentication">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Login &amp; authentication</span></div>
       <h2 class="doc-h1">Login &amp; authentication</h2>
       <p class="lede">The host GUI is the administration console. Access to it is the first boundary in the platform, and it is enforced entirely by host code.</p>
+
+      <h2 id="la-quick">Quick setup</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Start the service and open the console</h4><p>The console listens on <code>127.0.0.1:3000</code>. To reach it from other machines, set <code>-http-listen</code> and <code>--host-public-url</code> and put your reverse proxy in front.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: the sign-in page</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">First run</div><h4>Create the installation root</h4><p>The root account cannot be disabled or deleted. Keep it for recovery and create personal accounts for daily work. A forgotten root password is reset offline with <code>takeanyctl auth recover-root</code>.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: first-run root account form</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the OIDC client secret</h4><p>Optional, for single sign-on. Choose the type <strong>OIDC client secret</strong>. The value is never shown again.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the OIDC client secret type</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Settings → General → Single sign-on</div><h4>Save, test and activate SSO</h4><p>Enter the issuer, client ID and admission rules, then <strong>Test saved draft</strong> and <strong>Activate tested draft</strong>. Details in <a href="#" onClick="{{ goAccessLevels }}">Access &amp; identity</a>.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Settings → General → Single sign-on</div></div></div>
+      </div>
+
+      <h2 id="la-ref" style="margin-top:56px">Reference</h2>
 
       <h2 id="la-console">Reaching the console</h2>
       <p>TakeAny.AI binds to <code>127.0.0.1:3000</code> by default, overridable with <code>-http-listen</code>. On first run you create the initial host user; subsequent access is through the sign-in form, which establishes a session.</p>
@@ -796,6 +840,18 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Access &amp; identity</span></div>
       <h2 class="doc-h1">Access &amp; identity</h2>
       <p class="lede">Access in TakeAny.AI is a set of role assignments. Each one gives a user, a group or an Ingress a role on a scope. Grants add together; additional policies can only narrow what they allow. Identities and group memberships can come from your directory through OIDC single sign-on and SCIM provisioning.</p>
+
+      <h2 id="ac-quick">Quick setup</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Start from the three groups</h4><p>Setup creates <code>admins</code>, <code>chat_users</code> and <code>power_users</code>. Add people to a group rather than giving roles to each person.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Groups</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Users</div><h4>Add users or map directory groups</h4><p>Local users get console access at creation. SSO and SCIM users get nothing until you map their directory group to a local group.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Users</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Roles</div><h4>Create a narrower role if you need one</h4><p>Built-in roles are read-only. <strong>Clone as editable</strong>, pick the actions, then <strong>Validate and preview</strong> to see who is affected before you apply.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-run-access.png" alt="Role settings of a cloned Agent User role" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Name the destinations tools may reach</h4><p>Outbound traffic from tools is blocked by default. A rule lists hosts, CIDRs and ports; grant <code>network.use</code> on it.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Governance → Network access rule</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Policies</div><h4>Narrow access with a policy (optional)</h4><p>An OPA policy can only take rights away, for example limit a group to the console. Add test cases; every test must pass before you publish.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-gov-roles.png" alt="An OPA policy draft with its test cases" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Users → Access</div><h4>Check what a person can do</h4><p>The operation tester shows effective rights and their source, without saving changes.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Users → Access with the operation tester</div></div></div>
+      </div>
+
+      <h2 id="ac-ref" style="margin-top:56px">Reference</h2>
 
       <h2 id="ac-model">Roles, scopes and assignments</h2>
       <p>A role is an explicit list of operations. An assignment binds one role to a scope: the platform, one concrete object, or <code>type:*</code> for every current and future object of that type. Missing scope selectors are rejected and there are no operation wildcards. Every protected route, stream and background job is checked host-side by an embedded Open Policy Agent (OPA) engine. Policy errors, unsupported contracts, incomplete identity facts and timeouts refuse the operation.</p>
@@ -974,10 +1030,79 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       </ul>
     </article></sc-if>
 
+    <sc-if value="{{ chooseIngressShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ chooseIngressActive }}" id="choose-ingress" data-screen-label="Article — Choose an ingress">
+      <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Choose an ingress</span></div>
+      <h2 class="doc-h1">Choose an ingress</h2>
+      <p class="lede">An Agent defines behaviour. An Ingress decides who can reach it and how. Without an Ingress, an Agent is available only in the console chat.</p>
+
+      <h2 id="ig-compare">Three ways in</h2>
+      <table class="doc-table">
+        <thead><tr><th>Ingress</th><th>Who reaches the Agent</th><th>What you configure</th><th>Guide</th></tr></thead>
+        <tbody>
+          <tr><td class="key">Chatbot (WebWidget)</td><td>Visitors of your website</td><td>Widget server URL and shared key, title and welcome text, theme and size</td><td><a href="#" onClick="{{ goChatWidget }}">03.2 Ingress</a></td></tr>
+          <tr><td class="key">Voicebot (Voice)</td><td>Callers, from a browser test call or your PBX over SIP</td><td>Speech-to-text and text-to-speech providers, voice, language, call messages</td><td><a href="#" onClick="{{ goVoicebot }}">04.4 Voicebot</a></td></tr>
+          <tr><td class="key">API</td><td>Your own applications and OpenAI-compatible clients</td><td>API keys, network access rules, guardrails</td><td><a href="#ig-api" onClick="{{ goChooseIngressSection }}">Below</a></td></tr>
+        </tbody>
+      </table>
+      <p>One Agent can have several Ingresses, each with its own permissions and guardrails. A public widget can run stricter checks than the same Agent used by staff.</p>
+
+      <h2 id="ig-common">Steps for every ingress</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">agent · versions</div><h4>Publish the Agent</h4><p>An Ingress serves only the published release. Publish again after every change to the Agent.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress</div><h4>Click New and choose the kind</h4><p>Chatbot, Voicebot or API. Name the Ingress and select the Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-widget-ingress.png" alt="The Ingress list with Voice and WebWidget entries" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · permissions</div><h4>Grant what the Ingress needs</h4><p>The Ingress acts as its own principal. The Permissions tab lists blocked sources and missing grants, for example the Agent’s model provider or a knowledge source.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Attach guardrails for this surface</h4><p>Choose an inbound guardrail and an outbound PII filter for Widget or API &amp; Integrations. See <a href="#" onClick="{{ goGuardrails }}">03.3 Guardrails</a>.</p></div></div>
+      </div>
+
+      <h2 id="ig-chatbot">Chatbot on your website</h2>
+      <p>The widget runs on a separate server, intended for a DMZ. It holds no database and no credentials; the TakeAny.AI host opens an outbound tunnel to it with a shared key. After you save the settings, the <strong>Links</strong> section gives the widget URL and a test page.</p>
+      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/platform-run-chatbot.png" alt="WebWidget Ingress with its Runtime, Settings and Permissions tabs and the widget links" loading="lazy"></div><figcaption><span class="fc-tag">WebWidget</span><span>Runtime, Settings and Permissions of a WebWidget Ingress. Full walkthrough: <a href="#" onClick="{{ goChatWidget }}">03.2 Ingress</a>.</span></figcaption></figure>
+
+      <h2 id="ig-voicebot">Voicebot on your phone line</h2>
+      <p>Callers talk to the published Agent. Turn detection runs in a local helper; speech-to-text and text-to-speech use the providers chosen for this Ingress. Test from the browser first, then connect your PBX over SIP.</p>
+      <figure class="doc-fig"><div class="shot"><img src="/assets/platform/vb-step-speech.png" alt="Voice settings of a Voice Ingress: name, language and greeting" loading="lazy"></div><figcaption><span class="fc-tag">Voice</span><span>Voice settings: language and greeting. Full walkthrough: <a href="#" onClick="{{ goVoicebot }}">04.4 Voicebot</a>.</span></figcaption></figure>
+      <div class="callout warn">
+        <div class="ct">Voice and personal data</div>
+        <p>Voice replies are spoken from the first finished sentence, so the outbound PII filter does not cover them. Inbound guardrails work as in chat. If a speech provider is an external service, the audio leaves your server.</p>
+      </div>
+
+      <h2 id="ig-api">API for your applications</h2>
+      <p>An API Ingress exposes one Agent as an OpenAI-compatible endpoint, so existing clients work unchanged. Requests carry a bearer key and are checked against the Ingress’s network access rules and guardrails.</p>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Operations → Ingress → New</div><h4>Create the API Ingress</h4><p>Name it after the application that will call it, and select the published Agent.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: API Ingress settings</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">ingress · settings</div><h4>Create a key and limit the network</h4><p>Store the key in the calling application only. Add network access rules for the addresses it calls from.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">your application</div><h4>Call the endpoint</h4><p>Point the client’s base URL at <code>https://&lt;host&gt;/ingress/&lt;slug&gt;/v1</code>.</p></div></div>
+      </div>
+      <pre class="diagram">curl https://&lt;host&gt;/ingress/&lt;slug&gt;/v1/chat/completions \
+  -H "Authorization: Bearer $TAKEANY_INGRESS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '&#123;"messages":[&#123;"role":"user","content":"What are your opening hours?"&#125;]&#125;'</pre>
+
+      <h2 id="ig-live">Before you go live</h2>
+      <ul>
+        <li>Open the Ingress’s <strong>Permissions</strong> tab and clear every blocked source.</li>
+        <li>Test the block: send a prompt-injection attempt and check the verdict in <strong>Logs</strong>.</li>
+        <li>Check the monthly budget and its alerts in <strong>Budget</strong>.</li>
+        <li>Revoking exposure is deleting the Ingress. The Agent and its history stay.</li>
+      </ul>
+    </article></sc-if>
+
     <sc-if value="{{ integrationsShow }}" hint-placeholder-val="{{ false }}"><article class="article {{ integrationsActive }}" id="integrations" data-screen-label="Article — Integrations">
       <div class="crumb"><span>How to start</span><span class="sep">/</span><span>Integrations</span></div>
       <h2 class="doc-h1">Integrations</h2>
       <p class="lede">An integration connects TakeAny.AI to an external service: web search, page reading, the tools of a remote MCP server, classification, a remote machine or a PostgreSQL database. The host holds the credentials and makes the call. Agents and Scripts get a typed tool, and every call is authorized for the person or Ingress it runs for.</p>
+
+      <h2 id="in-quick">Quick setup</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Governance → Secrets → New</div><h4>Store the credential</h4><p>Every Secret has one type, for example Brave API key, MCP token or SSH private key. Forms offer only the matching type.</p><div class="shot" style="margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:22px 18px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center">Screenshot pending: Secrets → New with the type list</div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Build → Integrations → New</div><h4>Pick the integration type</h4><p>Brave Search, Jina Reader, MCP, SSH, TypeSafe or PostgreSQL. Each save creates a new revision.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/platform-build-integrations.png" alt="The Integration Catalog with MCP, Jina Reader and SSH" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Network access</div><h4>Allow the destination</h4><p>Needed for SSH and PostgreSQL, which open raw TCP connections. Brave Search and Jina Reader use fixed endpoints.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Governance → Groups</div><h4>Grant use to the people who need it</h4><p>Attaching an integration to an Agent grants nothing. Users and Ingresses need <code>integration.http.invoke</code>, part of Execution &amp; Content.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · tools</div><h4>Attach it to the Agent</h4><p>The Agent pins the revision. After you change the integration, click <strong>Use current version</strong> and publish again.</p></div></div>
+      </div>
+      <p>Step-by-step guides: Brave Search in <a href="#" onClick="{{ goAddModel }}">03.1 Basic Setup</a>, MCP servers in <a href="#" onClick="{{ goMcpServer }}">03.4 MCP server</a>.</p>
+
+      <h2 id="in-ref" style="margin-top:56px">Reference</h2>
 
       <h2 id="in-kinds">Available integrations</h2>
       <table class="doc-table">
@@ -1051,6 +1176,25 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       <h2 class="doc-h1">Deployment</h2>
       <p class="lede">A single Go binary, a SQLite database and local file state. Backup is a file plus two directories; migration is copying them.</p>
 
+      <h2 id="dp-quick">Quick setup</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Check the host</h4><p>A Linux server with KVM. Managed container platforms, macOS and Windows are not supported.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Provide the secrets key</h4><p>A 32-byte key in a private systemd credentials directory. <code>TAKEANY_SECRETS_MASTER_KEY</code> is for development only.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Run the installer</h4><p>Releases ship as one signed, self-extracting installer that runs without root. It starts the service and checks <code>/healthz</code>.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Set log retention</h4><p>Choose how long logs, stored content and the access audit are kept. Defaults are below.</p></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Host</div><h4>Back up before every upgrade</h4><p>Copy <code>takeany.sqlite3</code> and <code>data/</code>, and keep the keyring safe. A rollback does not reverse migrations.</p></div></div>
+      </div>
+      <pre class="diagram">ls -l /dev/kvm            # must exist
+# example service flags
+-http-listen 127.0.0.1:3000 \
+--host-public-url https://ai.example.com \
+--log-retention-days 365 \
+--log-content-retention-days 30 \
+--audit-retention-days 0 \
+--log-format json</pre>
+
+      <h2 id="dp-ref" style="margin-top:56px">Reference</h2>
+
       <h2 id="dp-requires">Requirements</h2>
       <ul>
         <li>Linux host with KVM (<code>/dev/kvm</code>)</li>
@@ -1106,6 +1250,18 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       <h2 class="doc-h1">Security &amp; compliance</h2>
       <p class="lede">Five independent boundaries, each enforced by host code and each independently logged. Compliance evidence is a by-product of running the system.</p>
 
+      <h2 id="sc-quick">Quick setup</h2>
+      <div class="proc">
+        <div class="pstep"><div class="pb"><div class="where">Governance → Guardrails → New</div><h4>Create an inbound guardrail</h4><p>The <strong>Internal</strong> type runs entirely inside your deployment: a structural prompt-injection scanner plus the Wolf Defender Small v2 classifier in a local sidecar. If it can’t decide, it blocks.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-guardrails.png" alt="The Guardrail Catalog with Inbound Guardrail and Outbound PII Filter" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Attach it per surface</h4><p>Widget, Chat, Content Processing and API &amp; Integrations each get their own guardrail.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-in.png" alt="Inbound guardrail selectors per surface" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">agent · guardrails</div><h4>Add the outbound PII filter</h4><p>Detected personal data is replaced with typed placeholders before a response is delivered. If the filter fails, nothing unfiltered goes out. It is a risk-reduction measure, not a certification or a complete GDPR or DLP programme.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-guardrails-out.png" alt="Outbound PII filter with the streaming warning" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Operations → Budget</div><h4>Set budgets</h4><p>Monthly budgets with a forecast and spend limits, plus cost and token tracking per Agent.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/vb-step-usage.png" alt="Budget dashboards: LLM Token Spent and Other Usage" loading="lazy" decoding="async"></div></div></div>
+        <div class="pstep"><div class="pb"><div class="where">Logs → Access Audit</div><h4>Review the audit trail</h4><p>Every access change is recorded with actor, action, target and outcome. Ship logs off the host with <code>--log-format json</code>.</p><div class="shot" style="margin-top:14px"><img src="/assets/platform/chat-audit.png" alt="Access Audit filters" loading="lazy" decoding="async"></div></div></div>
+      </div>
+      <p>Step-by-step: <a href="#" onClick="{{ goGuardrails }}">03.3 Guardrails</a>.</p>
+
+      <h2 id="sc-ref" style="margin-top:56px">Reference</h2>
+
       <h2 id="sc-secrets">Secrets</h2>
       <p>Two distinct policies, correctly separated:</p>
       <ul>
@@ -1118,7 +1274,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
       <figure class="doc-fig"><div class="shot"><span class="spr" style="aspect-ratio:1400/993"><img src="/assets/docs/sheets/product-1.webp" alt="The stored-secrets form in Settings" loading="lazy" style="top:-777.4421%"></span></div><figcaption><span class="fc-tag">Secrets</span><span>Secrets are encrypted on the host and never shown again after storage. SSH private keys are host-only credentials and are never mounted into guest workloads.</span></figcaption></figure>
 
       <h2 id="sc-firewalls">LLM safety firewalls</h2>
-      <p>Firewalls are model-based evaluators applied at message boundaries. Three kinds exist — <code>generic_judge</code> (custom prompt), <code>llama_guard</code> and <code>shield_gemma</code> — each with a direction (inbound or outbound), its own provider and model binding, a policy prompt and a refusal message.</p>
+      <p>Firewalls are model-based evaluators applied at message boundaries. Inbound evaluators are Internal (runs locally), Generic Judge (your own policy), Llama Guard and ShieldGemma; outbound, the PII filter is Internal or LLM-based. External evaluators send content to their configured provider. Each has a direction (inbound or outbound), its own provider and model binding, a policy prompt and a refusal message.</p>
       <p>Firewalls attach at two levels: embedded chat on the Agent, and transport on the Ingress. A public widget can therefore run stricter evaluation than the same agent's internal use. Verdicts are logged to <code>firewall_logs</code>, and a test endpoint lets you tune policy before deployment.</p>
 
       <figure class="doc-fig"><div class="shot"><img src="/assets/docs/guardrails-catalog.png" alt="The Guardrail Catalog with inbound guardrail and outbound PII filter" loading="lazy"></div><figcaption><span class="fc-tag">Firewalls</span><span>Creating a firewall: pick a direction and evaluator, write the policy prompt, and set the refusal message shown to end users. Detailed model reasons stay in admin logs.</span></figcaption></figure>
@@ -1918,7 +2074,7 @@ allow if &#123; input.context.channel == "gui" &#125;</pre>
 class Component extends DCLogic {
   state = { activeDoc: 'whatIsTakeany', navOpen: false };
 
-  order = ['whatIsTakeany','architecture','platformElements','releaseLog','loginAuth','accessLevels','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','voicebot','tipCost','tipAgent','glossary'];
+  order = ['whatIsTakeany','architecture','platformElements','releaseLog','startHere','loginAuth','accessLevels','chooseIngress','integrations','deployment','securityCompliance','addModel','chatWidget','guardrails','mcpServer','chatData','ragStepByStep','assistantApp','voicebot','tipCost','tipAgent','glossary'];
 
   titles = {
     whatIsTakeany: 'What is TakeAny.AI?',
@@ -1927,6 +2083,8 @@ class Component extends DCLogic {
     releaseLog: 'Release log',
     loginAuth: 'Login & authentication',
     accessLevels: 'Access & identity',
+    startHere: 'Start here',
+    chooseIngress: 'Choose an ingress',
     integrations: 'Integrations',
     deployment: 'Deployment',
     securityCompliance: 'Security & compliance',
@@ -1949,11 +2107,13 @@ class Component extends DCLogic {
     platformElements: [{id:'pe-map',text:'Console map'},{id:'pe-main',text:'Main'},{id:'pe-build',text:'Build'},{id:'pe-data',text:'Data sources'},{id:'pe-control',text:'Operations'},{id:'pe-governance',text:'Governance'},{id:'pe-settings',text:'Settings'}],
     releaseLog: [{id:'rl-2026-12-2',text:'v2026.12.2'},{id:'rl-2026-12-1',text:'v2026.12.1'},{id:'rl-2026-11-1',text:'v2026.11.1'}],
     glossary: [{id:'gl-a-c',text:'A – C'},{id:'gl-d-i',text:'D – I'},{id:'gl-j-p',text:'J – P'},{id:'gl-r-z',text:'R – Z'}],
-    loginAuth: [{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
-    accessLevels: [{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
-    integrations: [{id:'in-kinds',text:'Available integrations'},{id:'in-vs',text:'Integrations, Tool Profiles and data'},{id:'in-revisions',text:'Versions and pinning'},{id:'in-credentials',text:'Credentials'},{id:'in-access',text:'Who may use an integration'},{id:'in-network',text:'Network'},{id:'in-results',text:'Results, approvals and audit'}],
-    deployment: [{id:'dp-requires',text:'Requirements'},{id:'dp-state',text:'Runtime state'},{id:'dp-upgrades',text:'Upgrades'},{id:'dp-retention',text:'Logs and retention'},{id:'dp-fit',text:'Where it fits'}],
-    securityCompliance: [{id:'sc-secrets',text:'Secrets'},{id:'sc-firewalls',text:'LLM safety firewalls'},{id:'sc-network',text:'Network controls'},{id:'sc-knowledge',text:'Knowledge & retrieval'},{id:'sc-edge',text:'The public edge'},{id:'sc-observability',text:'Observability'},{id:'sc-compliance',text:'Compliance posture'}],
+    loginAuth: [{id:'la-quick',text:'Quick setup'},{id:'la-console',text:'Reaching the console'},{id:'la-passwords',text:'Password storage'},{id:'la-sessions',text:'Sessions'},{id:'la-sso',text:'Single sign-on'}],
+    startHere: [{id:'sh-path',text:'The setup path'},{id:'sh-roles',text:'Who does what'}],
+    chooseIngress: [{id:'ig-compare',text:'Three ways in'},{id:'ig-common',text:'Steps for every ingress'},{id:'ig-chatbot',text:'Chatbot'},{id:'ig-voicebot',text:'Voicebot'},{id:'ig-api',text:'API'},{id:'ig-live',text:'Before you go live'}],
+    accessLevels: [{id:'ac-quick',text:'Quick setup'},{id:'ac-model',text:'Roles, scopes and assignments'},{id:'ac-recipient',text:'Execution belongs to the recipient'},{id:'ac-custom',text:'Custom roles'},{id:'ac-network',text:'Network access'},{id:'ac-sso',text:'Single sign-on (OIDC)'},{id:'ac-mapping',text:'Mapping directory groups'},{id:'ac-scim',text:'SCIM provisioning'},{id:'ac-policies',text:'Additional policies'},{id:'ac-readers',text:'Knowledge source access'},{id:'ac-delegation',text:'Administration'},{id:'ac-assistant',text:'Access assistant'},{id:'ac-approvals',text:'Action approvals'},{id:'ac-audit',text:'Audit and revocation'}],
+    integrations: [{id:'in-quick',text:'Quick setup'},{id:'in-kinds',text:'Available integrations'},{id:'in-vs',text:'Integrations, Tool Profiles and data'},{id:'in-revisions',text:'Versions and pinning'},{id:'in-credentials',text:'Credentials'},{id:'in-access',text:'Who may use an integration'},{id:'in-network',text:'Network'},{id:'in-results',text:'Results, approvals and audit'}],
+    deployment: [{id:'dp-quick',text:'Quick setup'},{id:'dp-requires',text:'Requirements'},{id:'dp-state',text:'Runtime state'},{id:'dp-upgrades',text:'Upgrades'},{id:'dp-retention',text:'Logs and retention'},{id:'dp-fit',text:'Where it fits'}],
+    securityCompliance: [{id:'sc-quick',text:'Quick setup'},{id:'sc-secrets',text:'Secrets'},{id:'sc-firewalls',text:'LLM safety firewalls'},{id:'sc-network',text:'Network controls'},{id:'sc-knowledge',text:'Knowledge & retrieval'},{id:'sc-edge',text:'The public edge'},{id:'sc-observability',text:'Observability'},{id:'sc-compliance',text:'Compliance posture'}],
     addModel: [{id:'am-before',text:'Before you start'},{id:'am-provider',text:'Step one · Add the provider'},{id:'am-model',text:'Step two · Choose the main model'},{id:'am-assistant',text:'Step three · Assistant model'},{id:'am-typesafe',text:'Step four · TypeSafe provider'},{id:'am-integrations',text:'Step five · Add Brave Search'},{id:'am-agent',text:'Step six · Create the agent'},{id:'am-after',text:'What happens next'}],
     chatData: [{id:'cd-before',text:'Before you start'},{id:'cd-dataset',text:'Step one · Create the dataset'},{id:'cd-upload',text:'Step two · Upload and publish'},{id:'cd-product',text:'Step three · Build the recommender'},{id:'cd-agent',text:'Step four · Attach and publish'},{id:'cd-chat',text:'Step five · Ask about your data'},{id:'cd-segments',text:'Customer Segmentation'},{id:'cd-after',text:'What happens next'}],
     chatWidget: [{id:'cw-before',text:'Before you start'},{id:'cw-configure',text:'Step one · Configure the ingress'},{id:'cw-test',text:'Step two · Test the widget'},{id:'cw-customize',text:'Step three · Theme and size'},{id:'cw-after',text:'What is now exposed'}],
@@ -2001,14 +2161,14 @@ class Component extends DCLogic {
 
   // deep links: /docs#rag-step-by-step opens the article; /docs#rs-upload opens it at a stage
   hashTargets = {
-    'what-is-takeany': 'whatIsTakeany', 'architecture': 'architecture', 'login-auth': 'loginAuth',
+    'what-is-takeany': 'whatIsTakeany', 'architecture': 'architecture', 'login-auth': 'loginAuth', 'start-here': 'startHere', 'choose-ingress': 'chooseIngress',
     'access-levels': 'accessLevels', 'integrations': 'integrations', 'deployment': 'deployment',
     'security-compliance': 'securityCompliance', 'add-model': 'addModel',
     'chat-widget': 'chatWidget',
     'rag-step-by-step': 'ragStepByStep', 'datasets': 'datasets', 'guardrails': 'guardrails', 'mcp-server': 'mcpServer', 'voicebot': 'voicebot',
     'platform-elements': 'platformElements', 'release-log': 'releaseLog', 'glossary': 'glossary'
   };
-  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', vb: 'voicebot', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
+  prefixTargets = { rs: 'ragStepByStep', cw: 'chatWidget', am: 'addModel', sc: 'securityCompliance', dp: 'deployment', ac: 'accessLevels', in: 'integrations', la: 'loginAuth', sh: 'startHere', ig: 'chooseIngress', ar: 'architecture', wa: 'whatIsTakeany', ds: 'datasets', gr: 'guardrails', mc: 'mcpServer', vb: 'voicebot', pe: 'platformElements', rl: 'releaseLog', gl: 'glossary' };
 
   openFromHash() {
     const raw = (location.hash || '').replace(/^#/, '');
@@ -2066,7 +2226,8 @@ class Component extends DCLogic {
       goGuardrailsSection: this.goSection('guardrails'),
       goMcpServerSection: this.goSection('mcpServer'),
       goAssistantAppSection: this.goSection('assistantApp'),
-      goVoicebotSection: this.goSection('voicebot')
+      goVoicebotSection: this.goSection('voicebot'),
+      goChooseIngressSection: this.goSection('chooseIngress')
     };
     order.forEach(id => {
       const cap = id.charAt(0).toUpperCase() + id.slice(1);
