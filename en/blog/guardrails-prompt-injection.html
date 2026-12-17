@@ -3,72 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/support.js"></script>
-<link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
-<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/ochrona-przed-prompt-injection">
-<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
-</head>
-<body class="blog">
-<x-dc>
-<helmet>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  (function(){
-    var c = null;
-    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
-    gtag('consent', 'default', {
-      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-  })();
-  gtag('js', new Date());
-  gtag('config', 'G-5ZKRS09ZYX');
-</script>
-<script src="/assets/consent.js?v=3" defer></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/assets/blog-base.css">
-<link rel="stylesheet" href="/css/theme.css">
-<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
-
-<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}/* section divider standard (Home) */
-section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
-section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
-.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
-.page-head{border-bottom:0!important}
-.head-img{margin:40px 0 0;border-radius:16px;overflow:hidden;border:1px solid #E7E2EE;background:#141820;aspect-ratio:1200/655}
-.head-img img{display:block;width:100%;height:100%;object-fit:cover}
-@media (min-width:1080px){
-.page-head-grid.has-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);column-gap:56px;align-items:start}
-.page-head-grid.has-img>*{grid-column:1}
-.page-head-grid.has-img>.eyebrow{justify-self:start}
-.page-head-grid.has-img>.head-img{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
-.page-head-grid.has-img>.post-meta{grid-column:1 / -1}
-.blog .page-head .has-img h1{font-size:clamp(38px,3.9vw,56px)}
-}
-@media (max-width:760px){
-.page-head-grid.has-img{display:flex;flex-direction:column}
-.page-head-grid.has-img>.eyebrow{order:1;align-self:flex-start}
-.page-head-grid.has-img>h1{order:2}
-.page-head-grid.has-img>.head-img{order:3;margin:20px 0 0}
-.page-head-grid.has-img>.lede{order:4;margin-top:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.page-head-grid.has-img>.post-meta{order:5}
-}
-.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
-</style>
 <title>Prompt Injection Protection: How LLM Guardrails Stop Attacks | TakeAny.AI</title>
 <meta name="description" content="How inbound guardrails and outbound PII filters stop prompt injection, jailbreaks and data leaks in LLM agents, with local validation on your own host.">
 <meta name="keywords" content="prompt injection, LLM guardrails, indirect prompt injection, Wolf Defender, PII filter, jailbreak protection, LLM security, TakeAny.AI">
 <meta name="author" content="TakeAny.AI">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
-
 <meta property="og:site_name" content="TakeAny.AI">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Before a Hacker Takes Over Your AI Model: How Guardrails Stop Prompt Injection Attacks">
@@ -87,7 +27,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
 <meta name="twitter:title" content="How Guardrails Stop Prompt Injection Attacks">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,6 +94,67 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   ]
 }
 </script>
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/ochrona-przed-prompt-injection">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/guardrails-prompt-injection">
+</head>
+<body class="blog">
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=3" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/assets/blog-base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.head-img{margin:40px 0 0;border-radius:16px;overflow:hidden;border:1px solid #E7E2EE;background:#141820;aspect-ratio:1200/655}
+.head-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:1080px){
+.page-head-grid.has-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);column-gap:56px;align-items:start}
+.page-head-grid.has-img>*{grid-column:1}
+.page-head-grid.has-img>.eyebrow{justify-self:start}
+.page-head-grid.has-img>.head-img{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0}
+.page-head-grid.has-img>.post-meta{grid-column:1 / -1}
+.blog .page-head .has-img h1{font-size:clamp(38px,3.9vw,56px)}
+}
+@media (max-width:760px){
+.page-head-grid.has-img{display:flex;flex-direction:column}
+.page-head-grid.has-img>.eyebrow{order:1;align-self:flex-start}
+.page-head-grid.has-img>h1{order:2}
+.page-head-grid.has-img>.head-img{order:3;margin:20px 0 0}
+.page-head-grid.has-img>.lede{order:4;margin-top:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.page-head-grid.has-img>.post-meta{order:5}
+}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
+
+
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;

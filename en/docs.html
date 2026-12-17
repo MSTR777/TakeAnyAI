@@ -3,47 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/support.js"></script>
-<style id="seo-docs-css">.article h2.doc-h1{font-family:var(--font-sans);font-weight:500;letter-spacing:-0.035em;font-size:44px;line-height:1.04;margin:0 0 20px;padding-top:0;border-top:0}@media (max-width:860px){.article h2.doc-h1{font-size:34px}}</style>
-</head>
-<body>
-<x-dc>
-<helmet>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  (function(){
-    var c = null;
-    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
-    gtag('consent', 'default', {
-      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-  })();
-  gtag('js', new Date());
-  gtag('config', 'G-5ZKRS09ZYX');
-</script>
-<script src="/assets/consent.js?v=3" defer></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/assets/docs-base.css">
-<link rel="stylesheet" href="/css/theme.css">
-<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
-<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
-.side-sub a{font-size:13px;opacity:.78}
-.side-sub a:hover{opacity:1}/* section divider standard (Home) */
-section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
-section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
-.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
-.page-head{border-bottom:0!important}
-
-@media (max-width:720px){.doc-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.doc-table td.key{white-space:normal;overflow-wrap:anywhere;min-width:110px}pre.diagram{font-size:11px}}
-</style>
 <title>TakeAny.AI Docs — Architecture, RBAC, Deployment & Security</title>
 <meta name="description" content="Technical documentation for TakeAny.AI: single-binary Go and SQLite architecture, agent/ingress model, role-based access with SSO group mapping and OPA policies, Firecracker helpers, deployment and compliance posture.">
 <link rel="canonical" href="https://takeany.ai/en/docs">
@@ -125,6 +84,47 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   ]
 }
 </script>
+<script src="/support.js"></script>
+<style id="seo-docs-css">.article h2.doc-h1{font-family:var(--font-sans);font-weight:500;letter-spacing:-0.035em;font-size:44px;line-height:1.04;margin:0 0 20px;padding-top:0;border-top:0}@media (max-width:860px){.article h2.doc-h1{font-size:34px}}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=3" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/assets/docs-base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+.side-sub a{font-size:13px;opacity:.78}
+.side-sub a:hover{opacity:1}/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+
+@media (max-width:720px){.doc-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.doc-table td.key{white-space:normal;overflow-wrap:anywhere;min-width:110px}pre.diagram{font-size:11px}}
+</style>
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;

@@ -3,6 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokalny asystent RAG — wewnętrzna baza wiedzy on-premise | TakeAny.AI</title>
+<meta name="description" content="Zbuduj firmowy RAG w całości u siebie: wczytywanie dokumentów, embeddingi, wyszukiwanie wektorowe i inferencja bez wychodzenia z infrastruktury firmy. Dokumenty poufne nie opuszczają firmy.">
+<meta name="keywords" content="RAG dla firmy, baza wiedzy AI, wdrożenie RAG, RAG on-premise, AI na dokumentach firmowych, poufne dokumenty AI, suwerenność danych, TakeAny.AI">
+<link rel="canonical" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="RAG dla firmy — baza wiedzy AI na własnych serwerach | TakeAny.AI">
+<meta property="og:description" content="Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.">
+<meta property="og:url" content="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG dla firmy — baza wiedzy AI na własnych serwerach | TakeAny.AI">
+<meta name="twitter:description" content="Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant",
+      "name": "Firmowy RAG, w którym z modelem lokalnym dane zostają w firmie.",
+      "description": "Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://takeany.ai/en/use-cases"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zastosowania",
+          "item": "https://takeany.ai/en/use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG assistant",
+          "item": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/pl/zastosowania/rag-dla-firmy#faq",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czym jest asystent RAG w TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To agent, który odpowiada na pytania na podstawie dokumentów Twojej organizacji (Retrieval-Augmented Generation) i wskazuje źródło każdej odpowiedzi. Baza wiedzy i indeks działają na Twoim serwerze."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy dokumenty opuszczają firmę?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Z modelem lokalnym nie: dokumenty, indeks i odpowiedzi zostają w Twoim perymetrze, a platforma może działać w trybie air-gap. Jeśli podłączysz model w chmurze, fragmenty dokumentów potrzebne do odpowiedzi trafiają do jego dostawcy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kto ma dostęp do bazy wiedzy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ten, komu go nadasz. Uprawnienia ustawiasz per agent i per bazę wiedzy, a każda zmiana dostępu trafia do logu audytowego: kto, co, komu i z jakim wynikiem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak RAG wspiera RODO i AI Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mechanizmami, które pomagają w Twoich obowiązkach: kontrolą dostępu, filtrem danych osobowych na wyjściu i logami (art. 12 AI Act dotyczy prowadzenia rejestrów). Platforma nie jest certyfikowana i nie zastępuje Twojego programu zgodności."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="/support.js"></script>
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
@@ -127,102 +223,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .page-head{border-bottom:0!important}
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
-<title>Lokalny asystent RAG — wewnętrzna baza wiedzy on-premise | TakeAny.AI</title>
-<meta name="description" content="Zbuduj firmowy RAG w całości u siebie: wczytywanie dokumentów, embeddingi, wyszukiwanie wektorowe i inferencja bez wychodzenia z infrastruktury firmy. Dokumenty poufne nie opuszczają firmy.">
-<meta name="keywords" content="RAG dla firmy, baza wiedzy AI, wdrożenie RAG, RAG on-premise, AI na dokumentach firmowych, poufne dokumenty AI, suwerenność danych, TakeAny.AI">
-<link rel="canonical" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="RAG dla firmy — baza wiedzy AI na własnych serwerach | TakeAny.AI">
-<meta property="og:description" content="Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.">
-<meta property="og:url" content="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RAG dla firmy — baza wiedzy AI na własnych serwerach | TakeAny.AI">
-<meta name="twitter:description" content="Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.">
-<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "url": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant",
-      "name": "Firmowy RAG, w którym z modelem lokalnym dane zostają w firmie.",
-      "description": "Uruchom RAG w całości na własnej infrastrukturze: lokalne wczytywanie, embeddingi, wyszukiwanie wektorowe i inferencja — w trybie air-gap albo na jednej stacji roboczej.",
-      "isPartOf": {
-        "@type": "CollectionPage",
-        "url": "https://takeany.ai/en/use-cases"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://takeany.ai/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Zastosowania",
-          "item": "https://takeany.ai/en/use-cases"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "RAG assistant",
-          "item": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://takeany.ai/pl/zastosowania/rag-dla-firmy#faq",
-      "inLanguage": "pl",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Czym jest asystent RAG w TakeAny.AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "To agent, który odpowiada na pytania na podstawie dokumentów Twojej organizacji (Retrieval-Augmented Generation) i wskazuje źródło każdej odpowiedzi. Baza wiedzy i indeks działają na Twoim serwerze."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Czy dokumenty opuszczają firmę?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Z modelem lokalnym nie: dokumenty, indeks i odpowiedzi zostają w Twoim perymetrze, a platforma może działać w trybie air-gap. Jeśli podłączysz model w chmurze, fragmenty dokumentów potrzebne do odpowiedzi trafiają do jego dostawcy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Kto ma dostęp do bazy wiedzy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ten, komu go nadasz. Uprawnienia ustawiasz per agent i per bazę wiedzy, a każda zmiana dostępu trafia do logu audytowego: kto, co, komu i z jakim wynikiem."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Jak RAG wspiera RODO i AI Act?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mechanizmami, które pomagają w Twoich obowiązkach: kontrolą dostępu, filtrem danych osobowych na wyjściu i logami (art. 12 AI Act dotyczy prowadzenia rejestrów). Platforma nie jest certyfikowana i nie zastępuje Twojego programu zgodności."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;

@@ -3,6 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI</title>
+<meta name="description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation. Setup, monitoring and fine-tuning in one console.">
+<link rel="canonical" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI">
+<meta property="og:description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.">
+<meta property="og:url" content="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI">
+<meta name="twitter:description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant",
+      "name": "Enterprise RAG where, with local models, your data stays inside your perimeter.",
+      "description": "Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://takeany.ai/en/use-cases"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://takeany.ai/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Use cases",
+          "item": "https://takeany.ai/en/use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG assistant",
+          "item": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the TakeAny.AI RAG assistant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An agent that answers questions from your organisation’s documents (Retrieval-Augmented Generation) and shows the source of each answer. The knowledge base and index run on your server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do documents leave the company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not with a local model: documents, the index and answers stay inside your perimeter, and the platform can run air-gapped. If you connect a cloud model, the document passages needed for an answer go to that provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can access the knowledge base?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whoever you grant access to. Permissions are set per agent and per knowledge base, and every access change is recorded in the audit log: actor, action, target and outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does RAG support GDPR and the EU AI Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With mechanisms that support your obligations: access control, an outbound personal-data filter and logs (Article 12 of the AI Act covers record-keeping). The platform is not certified and does not replace your compliance programme."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="/support.js"></script>
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
@@ -99,101 +194,6 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .page-head{border-bottom:0!important}
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
-<title>Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI</title>
-<meta name="description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation. Setup, monitoring and fine-tuning in one console.">
-<link rel="canonical" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI">
-<meta property="og:description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.">
-<meta property="og:url" content="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pl_PL">
-<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Hosted RAG Assistant — Air-Gapped Enterprise RAG | TakeAny.AI">
-<meta name="twitter:description" content="Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.">
-<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "url": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant",
-      "name": "Enterprise RAG where, with local models, your data stays inside your perimeter.",
-      "description": "Run retrieval-augmented generation entirely on your own infrastructure: local ingestion, embedding, vector search and inference, air-gapped or on a single workstation.",
-      "isPartOf": {
-        "@type": "CollectionPage",
-        "url": "https://takeany.ai/en/use-cases"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://takeany.ai/en/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Use cases",
-          "item": "https://takeany.ai/en/use-cases"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "RAG assistant",
-          "item": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://takeany.ai/en/use-cases/self-hosted-rag-assistant#faq",
-      "inLanguage": "en",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the TakeAny.AI RAG assistant?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An agent that answers questions from your organisation’s documents (Retrieval-Augmented Generation) and shows the source of each answer. The knowledge base and index run on your server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do documents leave the company?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not with a local model: documents, the index and answers stay inside your perimeter, and the platform can run air-gapped. If you connect a cloud model, the document passages needed for an answer go to that provider."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who can access the knowledge base?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Whoever you grant access to. Permissions are set per agent and per knowledge base, and every access change is recorded in the audit log: actor, action, target and outcome."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does RAG support GDPR and the EU AI Act?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "With mechanisms that support your obligations: access control, an outbound personal-data filter and logs (Article 12 of the AI Act covers record-keeping). The platform is not certified and does not replace your compliance programme."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;

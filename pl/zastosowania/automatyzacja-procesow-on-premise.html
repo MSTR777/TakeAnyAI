@@ -3,101 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/support.js"></script>
-<link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
-<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise">
-<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
-<style id="seo-faq-uc-css">
-#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
-#faq-uc details{border-bottom:1px solid var(--line)}
-#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
-#faq-uc summary::-webkit-details-marker{display:none}
-#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
-#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
-#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
-#faq-uc .pl::after{transform:rotate(90deg)}
-#faq-uc details[open] .pl::after{transform:rotate(0)}
-#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
-</style>
-</head>
-<body>
-<x-dc>
-<helmet>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  (function(){
-    var c = null;
-    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
-    gtag('consent', 'default', {
-      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-  })();
-  gtag('js', new Date());
-  gtag('config', 'G-5ZKRS09ZYX');
-</script>
-<script src="/assets/consent.js?v=3" defer></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/theme.css">
-<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
-
-<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
-.uc-crumb{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.uc-crumb a{color:var(--muted);text-decoration:none}
-.uc-crumb a:hover{color:var(--ink)}
-.uc-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.uc-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.uc-how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
-.uc-figslot{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px}
-@media (max-width:1000px){.uc-caps,.uc-rel{grid-template-columns:1fr}.uc-how{grid-template-columns:1fr;gap:28px}}
-@media (max-width:720px){.section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
-.section-head>*{min-width:0}}
-:root{--ill-canvas:#FFFFFF;--ill-plate:#FFFFFF;--ill-ink:#1A1A1A;--ill-ink-2:#5C5C5C;--ill-label:#8A8A8A;--ill-line:#E7E2EE;--ill-line-2:#D3CCDD;--ill-lit:#8B3DFF;--ill-lit-deep:#7426E8}
-.ill-fig{margin:0}.ill{display:block;width:100%;height:auto}.ill text{font-family:var(--font-mono,'Geist Mono',ui-monospace,monospace)}
-.ill-shadow{filter:drop-shadow(0 24px 48px rgba(26,26,26,.06))}
-.ill .plate{fill:var(--ill-plate);stroke:var(--ill-line);stroke-width:1}.ill .panel{fill:var(--ill-plate);stroke:var(--ill-ink);stroke-width:2}.ill .panel-2{fill:var(--ill-plate);stroke:var(--ill-line-2);stroke-width:1}
-.ill .panel-lit{fill:#EEE6F8;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter{fill:none;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter-open{fill:none;stroke:var(--ill-line-2);stroke-width:1.25;stroke-dasharray:5 4}.ill .knockout{fill:var(--ill-plate)}
-.ill .link{fill:none;stroke:var(--ill-ink);stroke-width:1.25}.ill .link-opt{fill:none;stroke:var(--ill-line-2);stroke-width:1;stroke-dasharray:4 4}.ill .cut{stroke:var(--ill-ink);stroke-width:1.6;fill:none}.ill .node{fill:var(--ill-ink)}
-.ill .lbl{font-size:13px;letter-spacing:.1em;fill:var(--ill-label)}.ill .lbl-lit{font-size:13px;letter-spacing:.1em;fill:var(--lit-deep)}.ill .lbl-ink{font-size:13px;letter-spacing:.1em;fill:var(--ill-ink)}.ill .val{font-size:22px;letter-spacing:-.01em;fill:var(--ill-ink)}.ill .mono-sm{font-size:11px;letter-spacing:.12em;fill:var(--ill-label)}
-.ill .pic{fill:none;stroke:var(--ill-ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--ill-ink);--icn-accent:var(--ill-lit)}
-.page-head.has-ill .echo-sig{display:none}
-.uc-ill{margin:40px 0 0;max-width:520px}
-.uc-ill .ill-port{display:none}
-@media (min-width:1080px){.page-head.has-ill .uc-ill-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:56px;align-items:center}.page-head.has-ill .uc-ill{margin:0}.page-head.has-ill h1{font-size:clamp(38px,3.9vw,56px)!important}}
-.uc-ill-slot{margin:0;max-width:none;width:100%}
-@media (max-width:760px){.uc-ill .ill-wide{display:none}.uc-ill .ill-port{display:block}
-.page-head.has-ill{padding:24px 0 28px}
-.page-head.has-ill .uc-crumb{margin:0 0 10px!important}
-.page-head.has-ill h1{font-size:clamp(30px,8.4vw,40px)!important;margin-top:12px!important;line-height:1.06!important}
-.page-head.has-ill .lede{font-size:16.5px!important;line-height:1.45!important;margin-top:12px!important}
-.page-head.has-ill .lede + .lede,.page-head.has-ill .uc-ill-wrap ul{display:none!important}
-.page-head.has-ill .hero-cta{margin-top:16px!important;gap:10px!important}
-.page-head.has-ill .hero-cta .btn-lg{padding:12px 20px!important;font-size:15px!important}
-.uc-ill{margin:18px 0 0;max-width:340px}
-.page-head.has-ill .uc-ill-wrap{display:flex;flex-direction:column}
-.page-head.has-ill .uc-ill-wrap>div{display:contents}
-.page-head.has-ill .uc-ill-wrap>div>*{order:1}
-.page-head.has-ill .uc-ill-wrap .uc-ill{order:2;margin:18px 0 0}
-.page-head.has-ill .uc-ill-wrap .lede,.page-head.has-ill .uc-ill-wrap .hero-cta{order:3}
-.page-head.has-ill .uc-ill-wrap .lede{margin-top:18px!important}}
-:root{--icn-accent:#8B3DFF;--icn-ink:#1A1A1A}
-.icn{width:24px;height:24px;display:inline-block;vertical-align:middle;flex:0 0 auto;color:var(--icn-ink);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.icn-20{width:20px;height:20px;stroke-width:2}
-.section-num:has(.icn)::before{display:none!important}
-/* section divider standard (Home) */
-section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
-section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
-.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
-.page-head{border-bottom:0!important}
-.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
-</style>
 <title>Automatyzacja procesów on-premise z agentami AI | TakeAny.AI</title>
 <meta name="description" content="Modeluj, monitoruj i uruchamiaj wielonarzędziowe przepływy na własnej infrastrukturze. Moduły wizualne albo kod, rozliczenie za ukończone uruchomienie zamiast za każdy krok pętli.">
 <meta name="keywords" content="automatyzacja procesów on-premise, automatyzacja procesów biznesowych AI, self-hosted automatyzacja, workflow automation on-premise, alternatywa dla webhooków, TakeAny.AI">
@@ -197,6 +102,101 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   ]
 }
 </script>
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/automatyzacja-procesow-on-premise">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-workflow-automation">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=3" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+.uc-crumb{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.uc-crumb a{color:var(--muted);text-decoration:none}
+.uc-crumb a:hover{color:var(--ink)}
+.uc-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.uc-figslot{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px}
+@media (max-width:1000px){.uc-caps,.uc-rel{grid-template-columns:1fr}.uc-how{grid-template-columns:1fr;gap:28px}}
+@media (max-width:720px){.section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}}
+:root{--ill-canvas:#FFFFFF;--ill-plate:#FFFFFF;--ill-ink:#1A1A1A;--ill-ink-2:#5C5C5C;--ill-label:#8A8A8A;--ill-line:#E7E2EE;--ill-line-2:#D3CCDD;--ill-lit:#8B3DFF;--ill-lit-deep:#7426E8}
+.ill-fig{margin:0}.ill{display:block;width:100%;height:auto}.ill text{font-family:var(--font-mono,'Geist Mono',ui-monospace,monospace)}
+.ill-shadow{filter:drop-shadow(0 24px 48px rgba(26,26,26,.06))}
+.ill .plate{fill:var(--ill-plate);stroke:var(--ill-line);stroke-width:1}.ill .panel{fill:var(--ill-plate);stroke:var(--ill-ink);stroke-width:2}.ill .panel-2{fill:var(--ill-plate);stroke:var(--ill-line-2);stroke-width:1}
+.ill .panel-lit{fill:#EEE6F8;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter{fill:none;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter-open{fill:none;stroke:var(--ill-line-2);stroke-width:1.25;stroke-dasharray:5 4}.ill .knockout{fill:var(--ill-plate)}
+.ill .link{fill:none;stroke:var(--ill-ink);stroke-width:1.25}.ill .link-opt{fill:none;stroke:var(--ill-line-2);stroke-width:1;stroke-dasharray:4 4}.ill .cut{stroke:var(--ill-ink);stroke-width:1.6;fill:none}.ill .node{fill:var(--ill-ink)}
+.ill .lbl{font-size:13px;letter-spacing:.1em;fill:var(--ill-label)}.ill .lbl-lit{font-size:13px;letter-spacing:.1em;fill:var(--lit-deep)}.ill .lbl-ink{font-size:13px;letter-spacing:.1em;fill:var(--ill-ink)}.ill .val{font-size:22px;letter-spacing:-.01em;fill:var(--ill-ink)}.ill .mono-sm{font-size:11px;letter-spacing:.12em;fill:var(--ill-label)}
+.ill .pic{fill:none;stroke:var(--ill-ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--ill-ink);--icn-accent:var(--ill-lit)}
+.page-head.has-ill .echo-sig{display:none}
+.uc-ill{margin:40px 0 0;max-width:520px}
+.uc-ill .ill-port{display:none}
+@media (min-width:1080px){.page-head.has-ill .uc-ill-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:56px;align-items:center}.page-head.has-ill .uc-ill{margin:0}.page-head.has-ill h1{font-size:clamp(38px,3.9vw,56px)!important}}
+.uc-ill-slot{margin:0;max-width:none;width:100%}
+@media (max-width:760px){.uc-ill .ill-wide{display:none}.uc-ill .ill-port{display:block}
+.page-head.has-ill{padding:24px 0 28px}
+.page-head.has-ill .uc-crumb{margin:0 0 10px!important}
+.page-head.has-ill h1{font-size:clamp(30px,8.4vw,40px)!important;margin-top:12px!important;line-height:1.06!important}
+.page-head.has-ill .lede{font-size:16.5px!important;line-height:1.45!important;margin-top:12px!important}
+.page-head.has-ill .lede + .lede,.page-head.has-ill .uc-ill-wrap ul{display:none!important}
+.page-head.has-ill .hero-cta{margin-top:16px!important;gap:10px!important}
+.page-head.has-ill .hero-cta .btn-lg{padding:12px 20px!important;font-size:15px!important}
+.uc-ill{margin:18px 0 0;max-width:340px}
+.page-head.has-ill .uc-ill-wrap{display:flex;flex-direction:column}
+.page-head.has-ill .uc-ill-wrap>div{display:contents}
+.page-head.has-ill .uc-ill-wrap>div>*{order:1}
+.page-head.has-ill .uc-ill-wrap .uc-ill{order:2;margin:18px 0 0}
+.page-head.has-ill .uc-ill-wrap .lede,.page-head.has-ill .uc-ill-wrap .hero-cta{order:3}
+.page-head.has-ill .uc-ill-wrap .lede{margin-top:18px!important}}
+:root{--icn-accent:#8B3DFF;--icn-ink:#1A1A1A}
+.icn{width:24px;height:24px;display:inline-block;vertical-align:middle;flex:0 0 auto;color:var(--icn-ink);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icn-20{width:20px;height:20px;stroke-width:2}
+.section-num:has(.icn)::before{display:none!important}
+/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;
