@@ -3,6 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platforma agentów AI on-premise — architektura i kontrola | TakeAny.AI</title>
+<meta name="description" content="Jeden binarny plik Go, lokalna baza SQLite, sandbox microVM Firecracker, role i grupy zmapowane z firmowego katalogu tożsamości (SSO/OIDC) i twarde limity budżetu per agent. Cała warstwa kontroli działa w Twojej infrastrukturze.">
+<meta name="keywords" content="platforma agentów AI, architektura AI on-premise, SSO Entra ID, mapowanie grup AD, sandbox Firecracker, RBAC dla agentów AI, kontrola kosztów tokenów, self-hosted LLM, TakeAny.AI">
+<link rel="canonical" href="https://takeany.ai/pl/produkt">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="Platforma agentów AI on-premise — architektura i kontrola | TakeAny.AI">
+<meta property="og:description" content="Jak TakeAny.AI nadzoruje agentów LLM po stronie hosta: role i zakresy dostępu mapowane z Active Directory / Entra ID przez SSO, dwustronne firewalle bezpieczeństwa, sekrety AES-256-GCM, izolacja Firecracker microVM i 14 domen logów audytowych.">
+<meta property="og:url" content="https://takeany.ai/pl/produkt">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Produkt TakeAny.AI — nadzorowani agenci AI na Twojej infrastrukturze">
+<meta name="twitter:description" content="Jak TakeAny.AI nadzoruje agentów LLM po stronie hosta: role i zakresy dostępu mapowane z Active Directory / Entra ID przez SSO, dwustronne firewalle bezpieczeństwa, sekrety AES-256-GCM, izolacja Firecracker microVM i 14 domen logów audytowych.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/pl/produkt",
+      "name": "Produkt TakeAny.AI — nadzorowani agenci AI na Twojej infrastrukturze",
+      "isPartOf": {
+        "@id": "https://takeany.ai/en/#website"
+      },
+      "about": {
+        "@id": "https://takeany.ai/en/#software"
+      },
+      "inLanguage": "pl"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://takeany.ai/en/#software",
+      "name": "TakeAny.AI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux (KVM required)",
+      "url": "https://takeany.ai/en/",
+      "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, z instalacją offline i modelami lokalnymi: izolacja procesów pomocniczych w microVM Firecracker, role i zakresy dostępu z SSO (OIDC) i mapowaniem grup, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
+      "featureList": [
+        "Instalacja offline z podpisanego pakietu i praca na modelach lokalnych",
+        "Obsługa modeli lokalnych (vLLM, Ollama, LocalAI, TGI)",
+        "Rozdzielenie agenta i warstwy wejściowej",
+        "Izolacja procesów pomocniczych w microVM Firecracker (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG)",
+        "Wbudowane i własne role nadawane na konkretny zasób lub cały system",
+        "SSO (OpenID Connect) z mapowaniem grup i ról aplikacyjnych z Entra ID / AD na grupy TakeAny.AI",
+        "Dodatkowe polityki OPA/Rego i ograniczenia czytelników wiedzy",
+        "Dwustronne firewalle bezpieczeństwa LLM",
+        "14 domen logów do audytu wyszukiwania i tokenów",
+        "Architektura BYOK — własne klucze API",
+        "Proste i pełne przepływy pracy uruchamiane przez użytkowników lub harmonogram",
+        "Wbudowane wielojęzyczne embeddingi dla RAG",
+        "Wejście głosowe dla połączeń telefonicznych i z przeglądarki",
+        "Asystent administratora konfigurujący agentów i przepływy pracy",
+        "Harmonogram cron dla przepływów pracy"
+      ],
+      "author": {
+        "@id": "https://takeany.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://takeany.ai/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://takeany.ai/pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Produkt",
+          "item": "https://takeany.ai/pl/produkt"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="/support.js"></script>
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/product">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/produkt">
@@ -118,91 +203,6 @@ summary::-webkit-details-marker{display:none}
 .more-s:hover .more-l{color:var(--lit-deep)}
 @media (max-width:760px){.more-d,.sec-more{margin-top:24px!important}.more-d:not([open]) .more-p{-webkit-line-clamp:3}}
 </style>
-<title>Platforma agentów AI on-premise — architektura i kontrola | TakeAny.AI</title>
-<meta name="description" content="Jeden binarny plik Go, lokalna baza SQLite, sandbox microVM Firecracker, role i grupy zmapowane z firmowego katalogu tożsamości (SSO/OIDC) i twarde limity budżetu per agent. Cała warstwa kontroli działa w Twojej infrastrukturze.">
-<meta name="keywords" content="platforma agentów AI, architektura AI on-premise, SSO Entra ID, mapowanie grup AD, sandbox Firecracker, RBAC dla agentów AI, kontrola kosztów tokenów, self-hosted LLM, TakeAny.AI">
-<link rel="canonical" href="https://takeany.ai/pl/produkt">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="Platforma agentów AI on-premise — architektura i kontrola | TakeAny.AI">
-<meta property="og:description" content="Jak TakeAny.AI nadzoruje agentów LLM po stronie hosta: role i zakresy dostępu mapowane z Active Directory / Entra ID przez SSO, dwustronne firewalle bezpieczeństwa, sekrety AES-256-GCM, izolacja Firecracker microVM i 14 domen logów audytowych.">
-<meta property="og:url" content="https://takeany.ai/pl/produkt">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Produkt TakeAny.AI — nadzorowani agenci AI na Twojej infrastrukturze">
-<meta name="twitter:description" content="Jak TakeAny.AI nadzoruje agentów LLM po stronie hosta: role i zakresy dostępu mapowane z Active Directory / Entra ID przez SSO, dwustronne firewalle bezpieczeństwa, sekrety AES-256-GCM, izolacja Firecracker microVM i 14 domen logów audytowych.">
-<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-pl.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "url": "https://takeany.ai/pl/produkt",
-      "name": "Produkt TakeAny.AI — nadzorowani agenci AI na Twojej infrastrukturze",
-      "isPartOf": {
-        "@id": "https://takeany.ai/en/#website"
-      },
-      "about": {
-        "@id": "https://takeany.ai/en/#software"
-      },
-      "inLanguage": "pl"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://takeany.ai/en/#software",
-      "name": "TakeAny.AI",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux (KVM required)",
-      "url": "https://takeany.ai/en/",
-      "description": "Samodzielnie hostowana warstwa kontroli dla autonomicznych agentów LLM, z instalacją offline i modelami lokalnymi: izolacja procesów pomocniczych w microVM Firecracker, role i zakresy dostępu z SSO (OIDC) i mapowaniem grup, dwustronne firewalle bezpieczeństwa i 14 domen logów audytowych.",
-      "featureList": [
-        "Instalacja offline z podpisanego pakietu i praca na modelach lokalnych",
-        "Obsługa modeli lokalnych (vLLM, Ollama, LocalAI, TGI)",
-        "Rozdzielenie agenta i warstwy wejściowej",
-        "Izolacja procesów pomocniczych w microVM Firecracker (automatyzacja przeglądarki, renderowanie dokumentów, indeksowanie RAG)",
-        "Wbudowane i własne role nadawane na konkretny zasób lub cały system",
-        "SSO (OpenID Connect) z mapowaniem grup i ról aplikacyjnych z Entra ID / AD na grupy TakeAny.AI",
-        "Dodatkowe polityki OPA/Rego i ograniczenia czytelników wiedzy",
-        "Dwustronne firewalle bezpieczeństwa LLM",
-        "14 domen logów do audytu wyszukiwania i tokenów",
-        "Architektura BYOK — własne klucze API",
-        "Proste i pełne przepływy pracy uruchamiane przez użytkowników lub harmonogram",
-        "Wbudowane wielojęzyczne embeddingi dla RAG",
-        "Wejście głosowe dla połączeń telefonicznych i z przeglądarki",
-        "Asystent administratora konfigurujący agentów i przepływy pracy",
-        "Harmonogram cron dla przepływów pracy"
-      ],
-      "author": {
-        "@id": "https://takeany.ai/#organization"
-      },
-      "publisher": {
-        "@id": "https://takeany.ai/#organization"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Strona główna",
-          "item": "https://takeany.ai/pl/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Produkt",
-          "item": "https://takeany.ai/pl/produkt"
-        }
-      ]
-    }
-  ]
-}
-</script>
 <script>
 (function(){
   function upd(){ var b=document.getElementById('backTop'); if(!b) return;
