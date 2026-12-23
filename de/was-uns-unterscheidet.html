@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/how-we-differ">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/czym-sie-rozniemy">
+<link rel="alternate" hreflang="de" href="https://takeany.ai/de/was-uns-unterscheidet">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/how-we-differ">
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');l=l==='pl'||l==='de'?l:'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='en'?'zz':l)+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=4" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+@media (max-width:720px){
+  /* H1 flip line must wrap instead of running off-screen */
+  .hero-main h1{max-width:none!important;font-size:clamp(32px,9vw,44px)!important}
+  .hero-main h1 .line.l2{display:block!important;white-space:normal!important}
+  .hero-main h1 .line.l2 > span:first-child{display:inline-grid!important;vertical-align:baseline}
+  /* audience panels stack */
+  [data-om-grid="audiences"],[data-om-grid="usecases"]{grid-template-columns:1fr!important}
+  /* intent menu rows: drop the numeral column, arrow to the corner */
+  #usecases a[data-intent-row]{grid-template-columns:1fr auto!important;gap:14px!important;padding:22px 20px!important}
+  #usecases a[data-intent-row] > span:first-child{display:none!important}
+  #usecases a[data-intent-row] > span:nth-child(2){font-size:24px!important}
+  /* section eyebrow: full-width row, never clipped */
+  .section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+  /* sovereignty diagram: let it scroll horizontally at readable scale */
+  #why-sovereignty figure > div{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #why-sovereignty figure svg{min-width:860px}
+  #why-sovereignty .scroll-hint{display:flex!important}
+  /* hero lede: fold the detail behind a toggle */
+  .hero-lede[data-lede-open="false"] .lede-more{display:none}
+  .lede-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink)}
+  .hero-main .hero-cta{margin-top:22px}
+}
+@media (min-width:721px){
+  .lede-toggle{display:none}
+}
+.ws-specs{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.ws-specs > div{padding:28px 32px 8px;border-right:1px solid var(--line)}
+.ws-specs > div:first-child{padding-left:0}
+.ws-specs > div:last-child{padding-right:0;border-right:0}
+@media (max-width:820px){
+  .ws-specs{grid-template-columns:1fr 1fr}
+  .ws-specs > div{padding:24px 24px 8px;border-right:1px solid var(--line)}
+  .ws-specs > div:nth-child(2n){padding-right:0;border-right:0}
+  .ws-specs > div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .ws-specs{grid-template-columns:1fr}
+  .ws-specs > div{padding:22px 0 8px;border-right:0}
+  .ws-specs > div + div{border-top:1px solid var(--line)}
+}
+
+/* hero illustration: hover a tile to trace its signal path (CSS-only, survives re-render) */
+.mx-il [data-mx-in],.mx-il [data-mx-out],.mx-il [data-mx-fader],.mx-il [data-mx-knob]{cursor:pointer}
+.mx-il [data-mx-tile],.mx-il [data-mx-port],.mx-il [data-mx-cable],.mx-il [data-mx-pulse],.mx-il [data-mx-track]{transition:fill .2s ease,stroke .2s ease,stroke-width .2s ease,opacity .2s ease}
+.mx-il [data-mx-in]:hover [data-mx-tile],.mx-il [data-mx-out]:hover [data-mx-tile],
+.mx-il [data-mx-in]:focus-visible [data-mx-tile],.mx-il [data-mx-out]:focus-visible [data-mx-tile]{fill:#EEE6F8;stroke:#8B3DFF}
+.mx-il [data-mx-in]:hover [data-mx-port]{stroke:#8B3DFF}
+.mx-il:has([data-mx-in="1"]:hover) [data-mx-cable="in1"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-in="2"]:hover) [data-mx-cable="in2"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-in="3"]:hover) [data-mx-cable="in3"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-in="4"]:hover) [data-mx-cable="in4"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-out="1"]:hover) [data-mx-cable="out1"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-out="2"]:hover) [data-mx-cable="out2"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-out="3"]:hover) [data-mx-cable="out3"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-out="4"]:hover) [data-mx-cable="out4"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-out="5"]:hover) [data-mx-cable="out5"]{stroke:#8B3DFF;stroke-width:3.6}
+.mx-il:has([data-mx-in="1"]:hover) [data-mx-pulse="in1"]{opacity:1}
+.mx-il:has([data-mx-in="2"]:hover) [data-mx-pulse="in2"]{opacity:1}
+.mx-il:has([data-mx-in="3"]:hover) [data-mx-pulse="in3"]{opacity:1}
+.mx-il:has([data-mx-in="4"]:hover) [data-mx-pulse="in4"]{opacity:1}
+.mx-il:has([data-mx-out="1"]:hover) [data-mx-pulse="out1"]{opacity:1}
+.mx-il:has([data-mx-out="2"]:hover) [data-mx-pulse="out2"]{opacity:1}
+.mx-il:has([data-mx-out="3"]:hover) [data-mx-pulse="out3"]{opacity:1}
+.mx-il:has([data-mx-out="4"]:hover) [data-mx-pulse="out4"]{opacity:1}
+.mx-il:has([data-mx-out="5"]:hover) [data-mx-pulse="out5"]{opacity:1}
+.mx-il [data-mx-fader]:hover [data-mx-track]{stroke:#8B3DFF}
+.mx-il [data-mx-knob]:hover circle[r="9.5"]{fill:#8B3DFF}
+.mx-il [data-mx-knob]:hover [data-mx-swtrack]{stroke:#8B3DFF}
+.mx-il [data-mx-knob]:hover circle[r="21"],.mx-il [data-mx-knob]:hover circle[r="24"]{fill:#8B3DFF}
+@media (prefers-reduced-motion:reduce){.mx-il [data-mx-tile],.mx-il [data-mx-port],.mx-il [data-mx-cable],.mx-il [data-mx-pulse],.mx-il [data-mx-track]{transition:none}}
+:root{--icn-accent:#8B3DFF;--icn-ink:#1A1A1A;--icn-warn:#C7442E}
+.icn{width:24px;height:24px;display:inline-block;vertical-align:middle;flex:0 0 auto;color:var(--icn-ink);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icn-20{width:20px;height:20px;stroke-width:2}.icn-24{width:24px;height:24px;stroke-width:1.75}.icn-32{width:32px;height:32px;stroke-width:1.6}.icn-48{width:48px;height:48px;stroke-width:1.35}
+.section-num:has(.icn)::before{display:none!important}
+.hero-lede[data-lede-open="false"] .lede-more{display:none}.hero .lede-toggle,.lede-toggle.lede-toggle{display:inline!important;margin:0 0 0 6px!important;padding:0;background:none;border:0;cursor:pointer;vertical-align:baseline;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:4px}section:has(.hero-lede):not([data-lede-open="true"]) > .container > ul,section:has(.hero-lede):not([data-lede-open="true"]) .hero-tagline,section:has(.hero-lede):not([data-lede-open="true"]) .hero-lede{display:none!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
+<style>.lang-picker summary::-webkit-details-marker{display:none}.lang-picker summary::marker{content:""}.lang-picker[open] summary svg:last-of-type{transform:rotate(180deg)}.lang-picker a:hover{background:var(--paper-3);color:var(--ink)}</style>
+<style>@keyframes mxDash{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes mxFade{from{opacity:0}to{opacity:1}}
+@keyframes mxInL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes mxInR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes mxRise{from{opacity:0;transform:translateY(74px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mxGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mxMeter{50%{transform:scaleY(.82);opacity:.86}}
+@keyframes mxRing{to{transform:rotate(360deg)}}
+@keyframes mxPilot{50%{opacity:.42}}
+@keyframes mxBlink{50%{opacity:.4;transform:scale(.7)}}
+/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+@media (max-width:720px){
+  /* H1 flip line must wrap instead of running off-screen */
+  .hero h1{max-width:none!important;width:100%!important;font-size:clamp(30px,8.4vw,44px)!important}
+  .hero h1 .line.l2{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;white-space:normal!important}
+  .hero h1 .line.l2 > span{white-space:normal!important}
+  .hero h1 .line.l2 > span:nth-child(2){display:inline-grid!important;vertical-align:baseline}
+  /* audience panels stack */
+  [data-om-grid="audiences"],[data-om-grid="usecases"]{grid-template-columns:1fr!important}
+  /* intent menu rows: drop the numeral column, arrow to the corner */
+  #usecases a[data-intent-row]{grid-template-columns:1fr auto!important;gap:14px!important;padding:22px 20px!important}
+  #usecases a[data-intent-row] > span:first-child{display:none!important}
+  #usecases a[data-intent-row] > span:nth-child(2){font-size:24px!important}
+  /* section eyebrow: full-width row, never clipped */
+  .section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+  /* sovereignty diagram: let it scroll horizontally at readable scale */
+  #why-sovereignty figure > div{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #why-sovereignty figure svg{min-width:860px}
+  #why-sovereignty .scroll-hint{display:flex!important}
+  /* hero lede: fold the detail behind a toggle */
+  .hero-lede[data-lede-open="false"] .lede-more{display:none}
+  .lede-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink)}
+  .hero .hero-cta{margin-top:22px}
+  .hero-slider{margin-top:30px!important}
+}
+@media (min-width:721px){
+  .lede-toggle{display:none}
+}
+.why-split .ws-grid{align-items:start}
+.why-split .ws-media .av-fig{max-width:580px;margin-left:auto}
+.why-split.flip .ws-media .av-fig{margin-left:0;margin-right:auto}
+#who-its-for{padding-bottom:56px}
+#who-its-for .section-head{margin-bottom:32px}
+@media (min-width:1101px){
+  #why-model-freedom .ws-media{margin-top:-70px}
+  #why-model-freedom .section-head h2{max-width:16ch}
+}
+.sov-mod button[aria-pressed="true"]{background:#ECE7F2!important;border-color:var(--ink)!important;font-weight:500}
+.sov-mod button[aria-pressed="true"] > span:first-child{color:var(--ink)!important}
+@media (max-width:1100px){
+  #when .why-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .sov-mod{grid-template-columns:1fr!important}
+}
+.why-split .ws-media{min-width:0}
+.why-split .ws-media .av-fig{max-width:min(580px,100%)}
+.why-split .av{display:block;width:100%;height:auto;max-width:100%}
+.ws-specs{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.ws-specs > div{padding:22px 32px 2px;border-right:1px solid var(--line)}
+.ws-specs > div:first-child{padding-left:0}
+.ws-specs > div:last-child{padding-right:0;border-right:0}
+@media (max-width:820px){
+  .ws-specs{grid-template-columns:1fr 1fr}
+  .ws-specs > div{padding:24px 24px 4px}
+  .ws-specs > div:nth-child(2n){padding-right:0;border-right:0}
+  .ws-specs > div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .ws-specs{grid-template-columns:1fr}
+  .ws-specs > div{padding:22px 0 4px;border-right:0}
+  .ws-specs > div + div{border-top:1px solid var(--line)}
+}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+/* chapter break between sections: 2px ink rule + short accent tick */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative;padding-top:72px}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+@media (max-width:720px){section.section:not(.partners){padding-top:44px!important}}
+#why-model-freedom .sov-mod .av-fig{max-width:100%!important;margin:0!important}
+#why-model-freedom .ws-grid{grid-template-columns:1fr}
+#why-cost .ws-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+#why-cost .ws-media .av-fig{max-width:100%!important;margin:0!important}
+@media (max-width:900px){#why-cost .ws-grid{grid-template-columns:1fr;gap:28px}}
+#why-model-freedom .ws-copy{max-width:74ch}
+summary::-webkit-details-marker{display:none}
+.exp-sum::marker{content:""}
+.exp[open] .exp-plus{transform:rotate(45deg)}
+.exp-sum:hover .exp-plus{border-color:var(--ink)}
+.cmp-swipe{display:none;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.hero-zoom-ui{display:none}
+@media (max-width:720px){
+  .hero-slider{position:relative}
+  .hero-zoom-ui{position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);z-index:3;display:flex;justify-content:space-between;pointer-events:none}.hero-zoom-ui .hzb{pointer-events:auto;width:44px;height:44px;border-radius:999px;font-size:18px}.hero-zoom-ui[data-pos="0"] .hzb-l,.hero-zoom-ui[data-pos="2"] .hzb-r{opacity:.3}
+  .hzb{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.94);font-family:var(--font-mono);font-size:17px;line-height:1;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px -4px rgba(10,10,10,.4)}
+  .hzb:active{background:var(--paper-3)}
+  .hero-slider[data-hero-zoom="1"] > div:last-child,
+  .hero-slider[data-hero-zoom="2"] > div:last-child,
+  .hero-slider[data-hero-zoom="3"] > div:last-child{aspect-ratio:auto!important;height:auto!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .hero-slider[data-hero-zoom="1"] [data-hero-slide],
+  .hero-slider[data-hero-zoom="2"] [data-hero-slide],
+  .hero-slider[data-hero-zoom="3"] [data-hero-slide]{position:relative!important;inset:auto!important}
+  .hero-slider[data-hero-zoom="1"] [data-hero-slide][data-hero-on="0"],
+  .hero-slider[data-hero-zoom="2"] [data-hero-slide][data-hero-on="0"],
+  .hero-slider[data-hero-zoom="3"] [data-hero-slide][data-hero-on="0"]{display:none!important}
+  .hero-slider[data-hero-zoom="1"] [data-hero-slide]{width:190%!important}
+  .hero-slider[data-hero-zoom="2"] [data-hero-slide]{width:330%!important}
+  .hero-slider[data-hero-zoom="3"] [data-hero-slide]{width:420%!important}
+  .hero-slider[data-hero-zoom="1"] svg,
+  .hero-slider[data-hero-zoom="2"] svg,
+  .hero-slider[data-hero-zoom="3"] svg{width:100%!important;height:auto!important}
+}
+/* ---------- mobile readability pass ---------- */
+@media (max-width:720px){
+  html,body{overflow-x:clip!important}
+  /* section heads: label above the heading, one column */
+  .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+  .section-head > *{grid-column:auto!important;max-width:100%!important;margin-left:0!important}
+  .section-head .section-num{max-width:100%!important;writing-mode:horizontal-tb!important}
+  /* footer: brand full width, link columns two-up */
+  footer .foot-top{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  footer .foot-brand{grid-column:1 / -1}
+  footer .foot-col{min-width:0}
+  footer .foot-col a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+  footer .btn{margin-left:0!important}
+  /* partner cards stack */
+  .partners-grid > div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  /* expanders: 44px tap targets */
+  .exp-sum{min-height:44px}
+  .exp-plus{width:32px!important;height:32px!important}
+  /* hero: illustration above the fold, CTA directly under it */
+  .hero{padding-top:26px!important}
+  .hero > .container > *{order:5}
+  .hero .eyebrow{order:1!important}
+  .hero h1{order:2!important;margin-top:14px!important;font-size:clamp(34px,10vw,44px)!important}
+  .hero > .container > p:not(.hero-lede):not(.hero-tagline){order:3!important;margin-top:18px!important;font-size:17px!important;line-height:1.5!important}
+  .hero-cta{order:5!important;margin-top:24px!important;width:100%;flex-direction:column;gap:10px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-slider{order:4!important;margin-top:26px!important}
+  .hero-lede,.lede-toggle{order:7!important}
+  .hero > .container > ul{order:8!important;margin-top:26px!important}
+  .hero .hero-tagline{order:9!important}
+  /* inline-set heading sizes must not override the mobile scale */
+  .section-head h2 span[style],.section-head h2 b[style],.section-head h2 strong[style]{font-size:inherit!important}
+  /* diagrams fit the screen — no sideways page scroll */
+  #why-sovereignty figure > div{overflow-x:visible!important}
+  #why-sovereignty figure svg{min-width:0!important;width:100%!important;height:auto!important}
+  #why-sovereignty .scroll-hint{display:none!important}
+  .why-split .ws-media .av-fig{max-width:none!important;margin:0!important}
+  .why-split .av{width:100%!important;height:auto!important}
+  /* compact spec blocks */
+  .ws-specs{margin-top:16px!important}
+  .ws-specs > div{padding:16px 0 2px!important}
+  .ws-specs h3{margin:8px 0 10px!important;font-size:16px!important}
+  .ws-specs > div > div{gap:6px!important}
+  .ws-specs > div > div > span{padding:5px 9px!important;font-size:12.5px!important;gap:5px!important}
+  .section{padding-top:44px!important;padding-bottom:44px!important}
+  .section-head h2{font-size:clamp(24px,6.6vw,32px)!important}
+  .ws-copy .lede{font-size:16px!important}
+  .ws-grid{gap:20px!important}
+  /* 05 · signal cards: one per row, full-width text */
+  #when .why-grid{grid-template-columns:1fr!important}
+  #when .why-card h3{font-size:19px!important}
+  #when .why-card p{font-size:15px!important}
+  /* 06 · comparison matrix stays a table, swiped horizontally */
+  #differ .cmp-wrap{background:#fff;border-radius:14px;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch}
+  #differ .cmp{min-width:700px!important;font-size:14px!important}
+  #differ .cmp th,#differ .cmp td{padding:14px 16px!important}
+  #differ .cmp th.param,#differ .cmp td.param{position:sticky;left:0;z-index:2;width:150px;min-width:150px;max-width:150px;background:#fff;box-shadow:1px 0 0 var(--line)}
+  #differ .cmp thead th.param{background:var(--paper-2)}
+  #differ .cmp th.col-takeany,#differ .cmp th.other{min-width:132px}
+  #differ .cmp-swipe{display:flex!important}
+  /* tabbed sections read linearly on mobile: every panel shown, no switcher */
+  .sov-mod div:has(> button[aria-pressed]){display:none!important}
+  .sov-mod > div{display:flex!important;flex-direction:column;gap:14px;min-width:0}
+  #why-sovereignty .sov-mod > div:first-child{display:none!important}
+  #why-sovereignty .sov-mod > div:last-child{gap:24px!important;padding:22px 20px!important}
+  #why-sovereignty .sov-mod > div:last-child > div + div{padding-top:22px;border-top:1px dashed var(--line)}
+  .sov-mod h3{font-size:21px!important}
+}
+
+.section-head>.section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+</style>
+<style>.rm-btn{display:none}
+@media (max-width:760px){
+.rm-p:not(.rm-open)>.rm-hide{display:none!important}
+.rm-p:not(.rm-open)>.rm-clamp,.rm-c:not(.rm-open){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.rm-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;grid-column:1/-1;width:auto;margin:0;padding:8px 0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.rm-btn::after{content:"↓";display:inline-block;text-decoration:none;color:var(--lit)}
+.rm-p.rm-open>.rm-btn::after,.rm-c.rm-open+.rm-btn::after{content:"↑"}
+}</style>
+<style>/* spec strips: clean dividers at every width */
+.ws-specs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ws-specs > div{min-width:0}
+.ws-specs > div > div > span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:820px){
+  .ws-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-specs > div{padding:24px 24px 20px 0!important;border-right:1px solid var(--line)!important;border-top:0}
+  .ws-specs > div:nth-child(2n){padding:24px 0 20px 24px!important;border-right:0!important}
+  .ws-specs > div:nth-child(n+3){border-top:1px solid var(--line)}
+  .ws-specs > div:last-child:nth-child(odd){grid-column:1 / -1;border-right:0!important;padding-right:0!important}
+}
+@media (max-width:720px){
+  .ws-specs{grid-template-columns:minmax(0,1fr)}
+  .ws-specs > div,.ws-specs > div:nth-child(2n),.ws-specs > div:last-child:nth-child(odd){padding:18px 0!important;border-right:0!important}
+  .ws-specs > div + div{border-top:1px solid var(--line)}
+}
+</style>
+<style>/* mobile modules: two layouts, switched by the mobileLayout prop */
+.who-m{display:none!important}
+@media (max-width:720px){
+  #who-its-for .sov-mod{display:none!important}
+  html:not([data-mm="swipe"]) .who-m-index{display:block!important}
+  html[data-mm="swipe"] .who-m-swipe{display:block!important}
+  .who-m .exp-sum{min-height:0}
+  .who-m-swipe [data-swipe]::-webkit-scrollbar,html[data-mm="swipe"] .ws-specs::-webkit-scrollbar{display:none}
+  /* Index: spec groups become one-line rows */
+  html:not([data-mm="swipe"]) .ws-specs{margin-top:20px!important;border-top:1px solid var(--line)!important}
+  html:not([data-mm="swipe"]) .ws-specs > div{display:grid!important;grid-template-columns:28px minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:baseline;padding:14px 0!important}
+  html:not([data-mm="swipe"]) .ws-specs > div > span:first-child{grid-row:1 / span 2;padding:0!important;border:0!important;color:var(--lit-deep)!important;font-weight:600}
+  html:not([data-mm="swipe"]) .ws-specs h3{margin:0!important;font-size:16px!important;font-weight:500!important;line-height:1.3!important}
+  html:not([data-mm="swipe"]) .ws-specs > div > div{display:block!important;font-size:14px;line-height:1.5;color:var(--muted)}
+  html:not([data-mm="swipe"]) .ws-specs > div > div > span{display:inline!important;padding:0!important;border:0!important;background:none!important;font-size:14px!important;color:var(--muted)!important}
+  html:not([data-mm="swipe"]) .ws-specs > div > div > span:not(:last-child)::after{content:" · ";color:var(--muted-2)}
+  /* Swipe: spec groups become a card row */
+  html[data-mm="swipe"] .ws-specs{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:0!important;margin:20px calc(-1 * var(--gutter)) 0!important;padding:0 var(--gutter) 4px;scroll-padding:0 var(--gutter)}
+  html[data-mm="swipe"] .ws-specs > div{flex:0 0 80%;scroll-snap-align:start;border:1px solid #ECE7F2!important;border-radius:16px;padding:18px 18px 16px!important;background:#fff}
+  html[data-mm="swipe"] .ws-specs h3{margin:10px 0 12px!important;font-size:17px!important}
+}
+</style>
+<style>/* open-weight model strip: marquee */
+@keyframes owScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[data-ow-track]{animation:owScroll 48s linear infinite}
+[data-ow-strip]:hover [data-ow-track]{animation-play-state:paused}
+[data-ow-item]:hover img{opacity:1}[data-ow-item]:hover span{color:var(--ink)}
+@media (max-width:720px){[data-ow-track]{animation-duration:36s}[data-ow-head]{flex-direction:column;align-items:flex-start!important;gap:6px!important}}
+@media (prefers-reduced-motion:reduce){[data-ow-track]{animation:none}[data-ow-viewport]{overflow-x:auto!important;scrollbar-width:none}}
+</style>
+<style>/* who-its-for: card with photo + four industry columns */
+[data-who-top]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+[data-who-cols]{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-who-col]{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px}
+@media (max-width:1100px){[data-who-cols]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px!important}}
+@media (max-width:820px){[data-who-top]{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){[data-who-cols]{grid-template-columns:minmax(0,1fr);row-gap:34px!important}[data-who-top] h2{font-size:clamp(26px,7vw,34px)!important}[data-who-col] svg{width:52px!important;height:52px!important}}
+</style>
+<style>[data-who-col] > details.exp[open] > div{padding-top:22px!important}</style>
+<style>/* list bullet options (bulletStyle prop) */
+[data-bul]{display:inline-flex;align-items:center;justify-content:center;height:22.5px;font-size:0!important;line-height:0}
+[data-bul]::before{content:"";display:block;flex-shrink:0}
+html:not([data-bul-style]) [data-bul]::before,html[data-bul-style="diamond"] [data-bul]::before{width:7px;height:7px;background:var(--lit);transform:rotate(45deg);border-radius:1px}
+html[data-bul-style="check"] [data-bul]::before{width:14px;height:14px;border-radius:50%;background:var(--ube-lavender-50,#EEE6F8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='%237426E8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+html[data-bul-style="arrow"] [data-bul]::before{width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7h9M7.5 3.5L11 7l-3.5 3.5' fill='none' stroke='%238B3DFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;background:var(--lit)}
+</style>
+<style>/* 02 who-its-for: before → after bento */
+[data-aha-grid]{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-aha-feat]{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+[data-aha-wide]{grid-column:span 2}
+@media (max-width:1000px){[data-aha-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-aha-wide]{grid-column:auto}[data-aha-feat]{grid-template-columns:minmax(0,1fr)}[data-aha-feat] [data-aha-video]{aspect-ratio:16 / 9}}
+@media (max-width:720px){[data-aha-grid]{grid-template-columns:minmax(0,1fr)}[data-aha-feat],[data-aha-wide]{grid-column:auto}[data-aha-photo]{min-height:0!important;aspect-ratio:16 / 10}[data-aha-card]{padding:22px 20px!important}}
+@media (prefers-reduced-motion:reduce){[data-aha-video] video{display:none}}
+</style>
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
+<title>Was TakeAny.AI von anderen KI-Lösungen unterscheidet | TakeAny.AI</title>
+<meta name="description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<link rel="canonical" href="https://takeany.ai/de/was-uns-unterscheidet">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="Was TakeAny.AI von anderen KI-Lösungen unterscheidet | TakeAny.AI">
+<meta property="og:description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<meta property="og:url" content="https://takeany.ai/de/was-uns-unterscheidet">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TakeAny.AI vs. Orchestrierungsplattformen, Open-Weight-Modelle und RAG-Chats: die Marktübersicht">
+<meta name="twitter:description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/de/was-uns-unterscheidet",
+      "name": "Was unterscheidet TakeAny.AI von anderen Lösungen am Markt?",
+      "description": "Marktübersicht: TakeAny.AI im Vergleich mit Orchestrierungsplattformen, Open-Weight-Modellen, Ollama und Chat- und RAG-Ökosystemen.",
+      "isPartOf": {
+        "@id": "https://takeany.ai/#website"
+      },
+      "about": {
+        "@id": "https://takeany.ai/#software"
+      },
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "n8n"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "make.com"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Lindy"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Dify"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Flowise"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Ollama"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Open WebUI"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "AnythingLLM"
+        }
+      ],
+      "inLanguage": "de"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://takeany.ai/#software",
+      "name": "TakeAny.AI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux (KVM required)",
+      "url": "https://takeany.ai/de/",
+      "description": "Selbst gehostete Control Plane für autonome LLM-Agenten, mit lokalen Modellen auch vollständig air-gapped: Hilfsprozesse isoliert in Firecracker-microVMs, RBAC pro Ressource mit SSO, Guardrails am Ein- und Ausgang und 14 Audit-Log-Bereiche.",
+      "featureList": [
+        "Mit lokalen Open-Weight-Modellen auch vollständig air-gapped",
+        "Unterstützung lokaler Modelle (vLLM, Ollama, LocalAI, TGI)",
+        "Trennung von Agent und Ingress",
+        "Isolation von Hilfsprozessen in Firecracker-microVMs (Browser-Automatisierung, Dokumenten-Rendering, RAG-Indexierung)",
+        "RBAC pro Ressource mit SSO (OIDC) und SCIM",
+        "Guardrails am Ein- und Ausgang des LLM",
+        "14 Log-Bereiche für Suche und Token-Verbrauch",
+        "Eigene API-Schlüssel (BYOK)"
+      ],
+      "author": {
+        "@id": "https://takeany.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://takeany.ai/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://takeany.ai/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Was uns unterscheidet",
+          "item": "https://takeany.ai/de/was-uns-unterscheidet"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  function upd(){ var b=document.getElementById('backTop'); if(!b) return;
+    var on = window.scrollY > 600;
+    b.style.opacity = on ? '1' : '0';
+    b.style.pointerEvents = on ? 'auto' : 'none';
+    b.style.transform = on ? 'translateY(0)' : 'translateY(10px)';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd, {passive:true});
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('#backTop');
+    if (a) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+  setInterval(upd, 500);
+})();
+</script>
+<style>.lang-picker summary::-webkit-details-marker{display:none}.lang-picker summary::marker{content:""}.lang-picker[open] summary svg:last-of-type{transform:rotate(180deg)}.lang-picker a:hover{background:var(--paper-3);color:var(--ink)}
+.section-head>.section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+</style>
+<script>
+(function(){
+  if (window.__takeanyNav) return; window.__takeanyNav = 1;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('#navToggle');
+    if (t){ e.preventDefault(); document.body.classList.toggle('mm-open'); return; }
+    var link = e.target && e.target.closest && e.target.closest('.mobile-menu a');
+    if (link) document.body.classList.remove('mm-open');
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 820) document.body.classList.remove('mm-open'); }, {passive:true});
+})();
+</script>
+<style>.rm-btn{display:none}
+@media (max-width:760px){
+.rm-p:not(.rm-open)>.rm-hide{display:none!important}
+.rm-p:not(.rm-open)>.rm-clamp,.rm-c:not(.rm-open){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.rm-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;grid-column:1/-1;width:auto;margin:0;padding:8px 0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.rm-btn::after{content:"↓";display:inline-block;text-decoration:none;color:var(--lit)}
+.rm-p.rm-open>.rm-btn::after,.rm-c.rm-open+.rm-btn::after{content:"↑"}
+}</style>
+<script>
+(function(){
+  if (window.__takeanyRM) return; window.__takeanyRM = 1;
+  var mq = window.matchMedia('(max-width:760px)');
+  var pl = (document.documentElement.lang || '').indexOf('pl') === 0;
+  var L = ['Mehr anzeigen', 'Weniger anzeigen'];
+  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.gs-hero,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
+  var MEDIA = 'img,figure,svg,video,iframe,h1,h2,h3,h4,button,input,select,textarea,a.btn';
+  function len(e){ return (e.textContent || '').replace(/\s+/g, ' ').trim().length; }
+  function addBtn(target, after){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rm-btn'; b.textContent = L[0]; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function(){
+      var o = target.classList.toggle('rm-open');
+      b.textContent = o ? L[1] : L[0]; b.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (!o) { var r = target.getBoundingClientRect(); if (0 > r.top) window.scrollBy(0, r.top - 90); }
+    });
+    if (after) after.parentNode.insertBefore(b, after.nextSibling); else target.appendChild(b);
+  }
+  function scan(){
+    if (!mq.matches || document.querySelector('.read-prog')) return;
+    var groups = new Map();
+    document.querySelectorAll('body p, body ul, body ol').forEach(function(e){
+      if (e.closest(SKIP) || e.closest('.rm-p') || e.classList.contains('rm-c')) return;
+      var p = e.parentElement; if (!p || p.getAttribute('data-rm')) return;
+      if (!groups.has(p)) groups.set(p, []);
+      groups.get(p).push(e);
+    });
+    groups.forEach(function(blocks, p){
+      var total = 0; blocks.forEach(function(b){ total += len(b); });
+      if (blocks.length >= 2 && total > 600) {
+        var first = null, hide = [], hidden = 0;
+        [].slice.call(p.children).forEach(function(k){
+          var t = k.tagName.toUpperCase();
+          var textish = /^(P|UL|OL|BLOCKQUOTE)$/.test(t) || (t === 'DIV' && !k.querySelector(MEDIA) && len(k) > 0);
+          if (!textish) return;
+          if (!first) { first = k; return; }
+          hide.push(k); hidden += len(k);
+        });
+        p.setAttribute('data-rm', '1');
+        if (hidden >= 150) {
+          p.classList.add('rm-p');
+          hide.forEach(function(k){ k.classList.add('rm-hide'); });
+          if (first && first.tagName.toUpperCase() === 'P' && len(first) > 300) first.classList.add('rm-clamp');
+          addBtn(p);
+          return;
+        }
+      }
+      blocks.forEach(function(b){
+        if (b.tagName.toUpperCase() === 'P' && len(b) > 300) { b.classList.add('rm-c'); addBtn(b, b); }
+      });
+    });
+  }
+  var t = 0;
+  function queue(){ clearTimeout(t); t = setTimeout(scan, 150); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  if (mq.addEventListener) mq.addEventListener('change', queue);
+  document.addEventListener('DOMContentLoaded', queue);
+  window.addEventListener('load', queue);
+})();
+</script>
+<style>
+.more-s{list-style:none}.more-s::-webkit-details-marker{display:none}.more-s::marker{content:""}
+.more-d:not([open]) .more-p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more-l::after{content:"Mehr…"}.more-d[open] .more-l{display:none}
+.more-s:hover .more-l{color:var(--lit-deep)}
+.hero-more:not([open]) .more-p{display:block;-webkit-line-clamp:unset}.hero-more .more-l{display:none}.hero-more .more-s{cursor:default}
+.mx{min-width:1060px}
+.mx-hint{display:none;margin:0 0 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:761px) and (max-width:1100px){.mx-hint{display:block}}
+.mx col.c-param{width:190px}.mx col.c-takeany{width:250px}.mx col.c-other{width:auto}
+.mx th,.mx td{padding:18px 20px;font-size:14px;line-height:1.5}
+.mx tbody th.param{font-size:14px;font-weight:600;color:var(--ink);background:var(--paper)}
+.mx td,.mx .col-takeany{font-weight:400}
+.mx td strong{display:block;font-weight:600;color:var(--ink)}
+.mx .mx-rest{display:none;margin-top:6px}
+.mx tr:has(.mx-tg:checked) .mx-rest{display:block}
+.mx-dim{display:block}
+.mx-more{display:inline-flex;margin-top:10px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.mx-more:hover{text-decoration-thickness:2px}
+.mx-tg{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.mx-tg:focus-visible+.mx-ml{outline:2px solid var(--ink);outline-offset:2px}
+.mx-ml::after{content:"Mehr…"}.mx-tg:checked+.mx-ml::after{content:"Weniger anzeigen"}
+.mx td.other{color:var(--muted)}
+.mx thead th{vertical-align:bottom;padding-top:20px;padding-bottom:16px}
+.mx thead th .co{font-size:11.5px;line-height:1.4;margin-top:6px}
+.gains-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.alt-card:hover{border-color:var(--ink)!important}.alt-card:hover .alt-go{text-decoration-thickness:2px}
+.alt-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.alt-card{grid-column:span 2}.alt-card:nth-child(n+4){grid-column:span 3}
+@media (max-width:1100px){.alt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alt-card,.alt-card:nth-child(n+4){grid-column:auto}.alt-card:last-child{grid-column:1/-1}}
+@media (max-width:560px){.alt-grid{grid-template-columns:1fr}.alt-card:last-child{grid-column:auto}.alt-vs{font-size:26px!important}}
+.mx.ox{min-width:720px}.ox col.c-param{width:240px}.ox col.c-takeany,.ox col.c-other{width:auto}.mx.ox td.col-takeany{font-weight:500;color:var(--ink)}
+#ollama{scroll-margin-top:80px}
+:root{--ill-canvas:#FFFFFF;--ill-plate:#FFFFFF;--ill-ink:#1A1A1A;--ill-ink-2:#5C5C5C;--ill-label:#8A8A8A;--ill-line:#E7E2EE;--ill-line-2:#D3CCDD;--ill-lit:#8B3DFF;--ill-lit-deep:#7426E8}
+.ill-fig{margin:0}.ill{display:block;width:100%;height:auto}.ill text{font-family:var(--font-mono,'Geist Mono',ui-monospace,monospace)}
+.ill-shadow{filter:drop-shadow(0 24px 48px rgba(26,26,26,.06))}
+.ill .plate{fill:var(--ill-plate);stroke:var(--ill-line);stroke-width:1}.ill .panel{fill:var(--ill-plate);stroke:var(--ill-ink);stroke-width:2}.ill .panel-2{fill:var(--ill-plate);stroke:var(--ill-line-2);stroke-width:1}
+.ill .panel-lit{fill:#F7F3FC;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter{fill:none;stroke:var(--ill-lit);stroke-width:1.5}.ill .perimeter-open{fill:none;stroke:var(--ill-line-2);stroke-width:1.25;stroke-dasharray:5 4}.ill .knockout{fill:var(--ill-plate)}
+.ill .link{fill:none;stroke:var(--ill-ink);stroke-width:1.25}.ill .link-opt{fill:none;stroke:var(--ill-line-2);stroke-width:1;stroke-dasharray:4 4}.ill .cut{stroke:var(--ill-ink);stroke-width:1.6;fill:none}.ill .node{fill:var(--ill-ink)}
+.ill .lbl{font-size:13px;letter-spacing:.1em;fill:var(--ill-label)}.ill .lbl-lit{font-size:13px;letter-spacing:.1em;fill:var(--lit-deep)}.ill .lbl-ink{font-size:13px;letter-spacing:.1em;fill:var(--ill-ink)}.ill .val{font-size:22px;letter-spacing:-.01em;fill:var(--ill-ink)}.ill .mono-sm{font-size:11px;letter-spacing:.12em;fill:var(--ill-label)}
+.ill .pic{fill:none;stroke:var(--ill-ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--ill-ink);--icn-accent:var(--ill-lit)}
+.st-ill .ill-port{display:none}
+@media (max-width:600px){.st-ill .ill-wide{display:none}.st-ill .ill-port{display:block}}
+@media (max-width:760px){
+.more-d:not(.hero-more),.sec-more{margin-top:24px!important}.more-d:not([open]) .more-p{-webkit-line-clamp:3}
+.hero-more:not([open]) .more-p{display:-webkit-box;-webkit-line-clamp:4}.hero-more:not([open]) .more-l{display:inline}.hero-more .more-s{cursor:pointer}
+.gains-grid{grid-template-columns:1fr!important}
+}
+</style>
+<style>/* mobile pass: shared fixes */
+@media (max-width:720px){
+  html,body{overflow-x:clip}
+  .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+  .section-head > *{grid-column:auto!important;max-width:100%!important;margin-left:0!important;min-width:0}
+  footer .foot-top{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  footer .foot-brand{grid-column:1 / -1}
+  footer .foot-col{min-width:0}
+  footer .foot-col a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+  footer .btn{margin-left:0!important}
+  .exp-sum{min-height:44px}
+  .pr-grid,.pr-incl,.pr-addons,.pr-faq,.lic-steps{grid-template-columns:minmax(0,1fr)!important}
+  .pr-grid > *,.pr-incl > *,.pr-addons > *,.pr-faq > *,.uc-card{min-width:0;overflow-wrap:anywhere}
+  #licensing-brief [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  #licensing-brief *{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding-left:14px!important;padding-right:14px!important;font-size:13px!important}
+}
+</style>
+<style>/* page nav: How we differ / Why */
+.pg-nav{margin:0 0 28px;position:relative;z-index:3}
+.pg-tabs{display:inline-flex;max-width:100%;padding:4px;gap:2px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.pg-tabs a{display:inline-flex;align-items:center;border:1px solid transparent;border-radius:999px;padding:11px 24px;font-family:var(--font-sans);font-size:17px;letter-spacing:-0.01em;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.pg-tabs a:hover{color:var(--ink)}
+.pg-tabs a[aria-current="true"]{color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(20,10,30,.06),0 4px 14px rgba(92,42,107,.08)}
+.pg-tabs a:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+#comparison,#why{scroll-margin-top:84px}
+#why > .why-split:first-child{border-top:0}
+@media (max-width:560px){.pg-nav{margin-bottom:22px}.pg-tabs{display:flex;width:100%}.pg-tabs a{flex:1;justify-content:center;padding:10px 8px;font-size:15px}}
+/* comparison tables: keep the table on narrow screens, freeze the first column */
+.mx-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+.mx{border-collapse:separate;border-spacing:0}
+.mx .param{position:sticky;left:0;z-index:2;background:var(--paper)}
+.mx thead th.param{z-index:3;background:var(--paper-2)}
+@media (max-width:1100px){.mx .param{box-shadow:1px 0 0 var(--line),8px 0 12px -8px rgba(20,10,30,.22)}}
+@media (max-width:760px){
+  .mx-hint{display:block}
+  .mx{min-width:860px}
+  .mx.ox{min-width:640px}
+  .mx col.c-param{width:132px}
+  .mx col.c-takeany{width:210px}
+  .mx th,.mx td{padding:14px 14px;font-size:13.5px}
+  .mx tbody th.param{font-size:13px}
+  .mx thead th{font-size:13px}
+}
+</style>
+</helmet>
+
+<div class="nav-wrap ta-nav" data-screen-label="Nav">
+  <div class="container nav">
+    <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" tone="butter" height="32px" hint-size="168px,32px"></x-import></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/de/anwendungsfaelle">Anwendungsfälle</a>
+      <a href="/de/produkt">Produkt</a>
+      <a href="/de/preise">Preise</a>
+      <a href="/en/docs">Doku</a>
+        <a href="/de/blog">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <button id="navToggle" class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <div class="mm-inner">
+      <nav class="mm-links" aria-label="Mobile Navigation">
+        <a href="/de/">Startseite</a>
+        <a href="/de/anwendungsfaelle">Anwendungsfälle</a>
+        <a href="/de/produkt">Produkt</a>
+        <a href="/de/preise">Preise</a>
+        <a href="/en/docs">Doku</a>
+        <a href="/de/blog">Blog</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-primary" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="page-head" data-screen-label="01 Thesis">
+  <div class="container page-head-grid">
+<nav class="pg-nav" aria-label="Auf dieser Seite">
+  <div class="pg-tabs">
+    <a href="#comparison" aria-current="{{ pgCur0 }}" onClick="{{ pgGo0 }}">Was uns unterscheidet</a>
+    <a href="#why" aria-current="{{ pgCur1 }}" onClick="{{ pgGo1 }}">Warum TakeAny.AI</a>
+  </div>
+</nav>
+    <span class="eyebrow"><span class="dot"></span>Was uns unterscheidet</span>
+    <h1>Was unterscheidet TakeAny.AI <strong>von anderen Lösungen am Markt?</strong></h1>
+    <details class="more-d hero-more" style="display:block;margin-top:32px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="lede more-p" style="margin:0">Hier sehen Sie, worin sich die einsatzbereite Control Plane TakeAny.AI in Architektur und Kosten von Cloud-SaaS und offenen Prototyping-Frameworks unterscheidet. Und warum Unternehmen vom Experiment zu souveränen KI-Systemen im Produktivbetrieb wechseln.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+  </div>
+</header>
+
+<section class="section" id="comparison" data-screen-label="02 Market matrix">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Marktübersicht</span>
+      <h2>Der Markt <strong>im Detailvergleich</strong></h2>
+    </header>
+    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Die Tabelle vergleicht TakeAny.AI mit anderen Marktkategorien, unter anderem nach Betriebsumgebung, Sicherheit und Preismodell.</p>
+    <p class="mx-hint">Tabelle seitlich scrollen →</p>
+    <div class="cmp-wrap mx-wrap" data-screen-label="Matrix">
+      <table class="cmp mx">
+        <colgroup><col class="c-param"><col class="c-takeany"><col class="c-other"><col class="c-other"><col class="c-other"></colgroup>
+        <thead>
+          <tr>
+            <th class="param" scope="col">Dimension</th>
+            <th class="col-takeany" scope="col">TakeAny.AI<span class="co">Agent Control Plane</span></th>
+            <th class="other" scope="col">Orchestrierungsplattformen<span class="co">SaaS: Lindy, Make · OS: Dify, Flowise · Workflow: n8n</span></th>
+            <th class="other" scope="col">Open-Weight &amp; lokale KI<span class="co">Open-Weight, Ollama · z. B. Bielik, PLLuM, Hermes</span></th>
+            <th class="other" scope="col">Chat- &amp; RAG-Ökosysteme<span class="co">z. B. Open WebUI, AnythingLLM</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="param"><span class="mx-dim">Hauptrolle im System</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Hauptrolle im System"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Einsatzbereite Engine und Orchestrierungsplattform (Agent Control Plane).</strong><span class="mx-rest">Eine kontrollierte Umgebung, in der autonome KI-Agenten arbeiten.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Workflows und Prototypen.</strong><span class="mx-rest">Cloud-Workflows, Prototyping und Automatisierung einzelner Aufgaben.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Model Runner und lokale Modelle.</strong><span class="mx-rest">Infrastruktur-Tools und lokal optimierte Sprachmodelle. Sie liefern Rohtext.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>RAG-Oberflächen und Wissens-Chats.</strong><span class="mx-rest">Sie liefern die Oberfläche für Endnutzer.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Umgebung &amp; Betriebsmodell</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Umgebung &amp; Betriebsmodell"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Eine einzige Go-Binärdatei.</strong><span class="mx-rest">Nativer On-Premise-Betrieb. Lokale SQLite-Datenbank.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Cloud-SaaS oder Docker und Node.js.</strong><span class="mx-rest">Reine Cloud-Dienste (SaaS) oder Umgebungen auf Basis von Docker und Node.js-Skripten.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>CLI oder Docker auf GPU-Servern.</strong><span class="mx-rest">Kommandozeilen-Programme (CLI) oder Docker-Container, die eigene Server mit GPU brauchen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Cloud-SaaS oder Web-Ökosystem.</strong><span class="mx-rest">Externe Cloud-Umgebungen (SaaS) oder komplexe Web- und Entwicklungsökosysteme.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Datensouveränität (EU AI Act)</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Datensouveränität (EU AI Act)"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Datensouveränität auf Ihrer Infrastruktur.</strong><span class="mx-rest">Mit lokalen Modellen vollständig air-gapped möglich, ohne dass Daten nach außen gehen.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Keine native Souveränität.</strong><span class="mx-rest">Typische Cloud-Modelle garantieren keine native Souveränität, sensible Daten gehen an externe Rechenzentren.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Daten auf eigener Hardware.</strong><span class="mx-rest">Die Gewichte werden auf eigener Hardware verarbeitet. Den Engines selbst fehlt die Logik, um den Datenverkehr vor Angriffen von außen zu schützen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Grundlegende Compliance.</strong><span class="mx-rest">Cloud-Lösungen setzen meist volles Vertrauen in die Abläufe des Hosting-Anbieters voraus.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Isolation von Code &amp; Integrationen (Sandbox)</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Isolation von Code &amp; Integrationen (Sandbox)"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Isolierte Hilfsprozesse (Firecracker-microVM).</strong><span class="mx-rest">Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung laufen in Firecracker-microVMs. Agenten laufen auf dem Host.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Geteilte Umgebungen, keine Isolation.</strong><span class="mx-rest">Übliche geteilte Cloud-Umgebungen oder betrieblich nicht isolierte Node- und Docker-Container.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Keine.</strong><span class="mx-rest">Engines wie Ollama sind reine Inferenz und nicht dafür gebaut, fremden Code sicher auszuführen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Nur vordefinierte Plugins.</strong><span class="mx-rest">Keine eingebaute Isolation wie Firecracker-microVMs.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Prompt-Schutz &amp; LLM-Sicherheit</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Prompt-Schutz &amp; LLM-Sicherheit"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Guardrails am Eingang, Filter für personenbezogene Daten am Ausgang.</strong><span class="mx-rest">Anfragen werden auf Prompt Injection geprüft, bevor sie den Agenten erreichen. Erkannte personenbezogene Daten werden in Antworten durch Platzhalter ersetzt.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Grundlegende Mechanismen, z. B. Human-in-the-Loop.</strong><span class="mx-rest">Meist nur einfache Schutzmechanismen, oder externe Dienste müssen nachinstalliert werden.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Hängt allein vom Modell ab.</strong><span class="mx-rest">Die Sicherheit hängt ganz von den Eigenschaften des Sprachmodells ab, das der Administrator gewählt hat.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Keine native Prüfung in beide Richtungen.</strong><span class="mx-rest">In der Regel stützen sie sich auf den System-Prompt und einfaches RBAC.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Preismodell &amp; Betriebskosten</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Preismodell &amp; Betriebskosten"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>0 % Aufschlag auf Anfragen (BYOK) und keine Gebühr pro Schritt.</strong><span class="mx-rest">Abrechnung pro Lauf, ohne versteckte Provision auf Aufrufe.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Monatliche Credit-Pakete.</strong><span class="mx-rest">Bei jedem Aufruf läuft die Step Tax weiter.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Kein Aufschlag, aber teure Hardware.</strong><span class="mx-rest">Die Software ist kostenlos und ohne Zwischenmarge. Serverinfrastruktur und Betriebsteam kosten erheblich.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Nachrichtenkontingente und Gebühren pro Nutzer.</strong><span class="mx-rest">Verschachtelte, schwer kalkulierbare Gebühren für Nachrichtenkontingente und Nutzerzugänge.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div id="why">
+<section class="section why-split" id="why-sovereignty" data-screen-label="03 Why Sovereignty">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Warum:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-sov"></use></svg><span>Souveränität</span></span>
+      <h2>Auf Ihrer Infrastruktur. <strong>Datensouveränität und Unterstützung bei DSGVO- und AI-Act-Pflichten</strong></h2>
+    </header>
+    <div class="ws-grid">
+      <div class="ws-copy">
+        <p class="lede">Läuft auf Ihrer Infrastruktur, in Ihrer Rechtsordnung. Kein Dritter, dem Sie vertrauen müssen. Mit lokalen Modellen ist ein vollständig air-gapped Betrieb möglich, und Ihre Daten bleiben in Ihrer Umgebung. Bei Pflichten aus DSGVO, NIS2 und DORA unterstützen konkrete Mechanismen: Zugriffskontrolle, ein Filter für personenbezogene Daten und ein Audit-Trail.</p>
+        <p style="margin:18px 0 0;font-size:16px;line-height:1.55;color:var(--muted)">Ihre eigene AI Control Plane, vollständig in Ihrer Hand.</p>
+      </div>
+    </div>
+    <div class="sov-mod" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px;margin-top:38px;align-items:start">
+      <div style="order:2;position:relative;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);aspect-ratio:16/10;overflow:hidden">
+        <sc-if value="{{ sovIs0 }}" hint-placeholder-val="{{ true }}">
+        <img src="/assets/docs/pii-guardrails.png" alt="TakeAny.AI-Ansicht: PII-Filter und Guardrails eines Agenten" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top">
+        </sc-if>
+        <sc-if value="{{ sovIs1 }}" hint-placeholder-val="{{ false }}">
+        <img src="/assets/docs/logs-operational-changes.png" alt="Log der Betriebsänderungen in TakeAny.AI: Schlüsselwechsel und Richtlinienänderungen mit Urheber" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top">
+        </sc-if>
+        <sc-if value="{{ sovIs2 }}" hint-placeholder-val="{{ false }}">
+        <img src="/assets/docs/sandbox-settings.png" alt="TakeAny.AI-Ansicht: Einstellungen der Firecracker-Sandbox" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top">
+        </sc-if>
+        <sc-if value="{{ sovIs3 }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:repeating-linear-gradient(135deg,var(--paper-2) 0 10px,#fff 10px 20px)"><span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:center">Screenshot: Governance → Rollen / SSO</span></div>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:26px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:26px 24px">
+      <sc-if value="{{ sovIs0 }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">DSGVO</span>
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Personenbezogene Daten im Griff</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Air-Gap mit lokalen Modellen</b>: Mit lokalen Modellen verlassen personenbezogene Daten Ihre Umgebung nicht.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Guardrails und PII-Filter</b>: Eingaben werden auf Prompt Injection geprüft, erkannte personenbezogene Daten durch Platzhalter ersetzt. Das senkt das Risiko, ist aber weder Zertifikat noch vollständiges DSGVO-Programm.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ sovIs1 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">EU AI Act (Art. 10 &amp; 12)</span>
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Vollständiger Audit-Trail</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Vollständiger Audit-Trail</b>: 14 Log-Bereiche, geschrieben in die lokale Datenbank <code style="font-family:var(--font-mono);font-size:12.5px">takeany.sqlite3</code>.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Lokale Modelle</b>: Mit lokalen Modellen erreichen Prompts keinen externen Anbieter.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ sovIs2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">NIS2 / DORA</span>
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Cyber-Resilienz</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Firecracker-microVM</b>: Drei Hilfsprozesse (Browser-Automatisierung, Dokumenten-Rendering, RAG-Indexierung) laufen in isolierten microVMs.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Verlässlich on-premise</b>: Prozesse laufen weiter, ohne Abhängigkeit von einem SaaS-Dienst.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ sovIs3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">SSO · RBAC · Lizenz</span>
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Identität und Zugriff</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">SSO über OIDC</b>: Anmeldung über den Identitätsanbieter Ihres Unternehmens (z. B. Keycloak), mit PKCE S256 und Zuordnung der IdP-Gruppen zu lokalen Rollen.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Lokales Root-Konto und Wiederherstellung</b>: Das Root-Konto funktioniert unabhängig vom IdP. Ein vergessenes Passwort setzen Sie an der Serverkonsole zurück, ohne Netzwerk und ohne Identitätsanbieter.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Lizenz lokal geprüft</b>: Die Ed25519-Signatur wird auf Ihrem Server geprüft. Bei der Verlängerung werden nur die Installations-ID und ein Hash der machine-id übertragen, nie Hostname, MAC-Adresse oder Hardwaredaten.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" onClick="{{ sovPick0 }}" aria-pressed="{{ sovAria0 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ sovBg0 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>DSGVO</span>
+        </button>
+        <button type="button" onClick="{{ sovPick1 }}" aria-pressed="{{ sovAria1 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ sovBg1 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>EU AI Act (Art. 10 &amp; 12)</span>
+        </button>
+        <button type="button" onClick="{{ sovPick2 }}" aria-pressed="{{ sovAria2 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ sovBg2 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>NIS2 / DORA</span>
+        </button>
+        <button type="button" onClick="{{ sovPick3 }}" aria-pressed="{{ sovAria3 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ sovBg3 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Identität &amp; Zugriff (SSO, RBAC)</span>
+        </button>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie sorgt TakeAny.AI für europäische Datensouveränität?</b> TakeAny.AI läuft auf Ihrer Infrastruktur, mit lokalen Modellen auch vollständig air-gapped. Bei Pflichten aus DSGVO und EU AI Act (Art. 10 und 12) unterstützt die Plattform mit Zugriffskontrolle, einem Filter für personenbezogene Daten und einem Audit-Trail über 14 Log-Bereiche. Der PII-Filter senkt das Risiko, ein Compliance-Zertifikat ist er nicht.</p>
+    </div>
+    <div class="ws-specs">
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">01</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Isolierte Hilfsprozesse</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Firecracker-microVM</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Browser, Dokumente, RAG-Indexierung</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Agenten laufen auf dem Host</span>
+        </div>
+      </div>
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">02</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Sicherheit</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Air-Gap mit lokalen Modellen</span>          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Guardrails und PII-Filter</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">SSO (OIDC)</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">RBAC: Admin, Operator, User</span>
+        </div>
+      </div>
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">03</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Unterstützung bei EU-Regulierung</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">EU AI Act (Art. 12)</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">14 Log-Bereiche</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Installiert in Ihrer Rechtsordnung</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section why-split" id="why-cost" data-screen-label="04 Why Cost">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Warum:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Kosten</span></span>
+      <h2>Planbare KI-Kosten: <strong>zahlen Sie für erledigte Arbeit, Tokens zum Anbieterpreis</strong></h2>
+    </header>
+    <div class="ws-grid">
+      <div class="ws-copy">
+        <p class="lede">Sie zahlen nur für abgeschlossene Aufgaben, nicht für die internen Denkschleifen des Agenten. Eigene API-Schlüssel oder kostenlose lokale Modelle binden Sie frei an. Den Token-Verbrauch sehen Sie jederzeit, und BYOK hält Sie flexibel.</p>
+        <p style="margin:20px 0 0;font-size:20px;font-weight:600;letter-spacing:-0.02em;line-height:1.3;color:var(--ink)">Behalten Sie Ihr KI-Budget in der Hand: 0 % Token-Aufschlag und keine „Step Tax“.</p>
+      </div>
+      <figure class="ws-media">
+        <div class="av-fig">
+          <svg class="av" viewBox="0 0 640 400" role="img" aria-label="Illustration: das Mission-Control-Dashboard als Linienzeichnung mit Kennzahlenzeile, Diagramm der Agentenergebnisse, Hinweisfeld mit grünem Häkchen, Statusraster der Subsysteme und Token-Verkehr">
+      <rect x="0.75" y="0.75" width="638.5" height="398.5" rx="14" fill="#FFFFFF" stroke="#E7E2EE" stroke-width="1.5"/>
+      <rect x="16" y="14" width="608" height="372" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+            <rect x="34" y="30" width="10" height="10" rx="2.5" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.45"/>
+            <rect x="52" y="32" width="120" height="7" rx="3.5" fill="#1A1A1A"/>
+            <rect x="52" y="43" width="200" height="5" rx="2.5" fill="#1A1A1A" opacity="0.3"/>
+            <rect x="486" y="28" width="34" height="14" rx="7" fill="none" stroke="#1A1A1A" stroke-width="1.2" opacity="0.4"/>
+            <rect x="524" y="28" width="24" height="14" rx="7" fill="#1A1A1A"/>
+            <rect x="552" y="28" width="26" height="14" rx="7" fill="none" stroke="#1A1A1A" stroke-width="1.2" opacity="0.4"/>
+            <rect x="582" y="28" width="42" height="14" rx="7" fill="none" stroke="#1A1A1A" stroke-width="1.3" opacity="0.55"/>
+            <g stroke="#1A1A1A" stroke-width="1.5" opacity="0.55" fill="none">
+              <rect x="34" y="58" width="136" height="52" rx="7"/>
+              <rect x="178" y="58" width="136" height="52" rx="7"/>
+              <rect x="322" y="58" width="136" height="52" rx="7"/>
+              <rect x="466" y="58" width="140" height="52" rx="7"/>
+            </g>
+            <text x="44" y="74" font-family="var(--font-mono)" font-size="7" letter-spacing="1.1" fill="#6B6B6B">AGENTENRUNDEN</text>
+            <text x="44" y="94" font-family="var(--font-mono)" font-size="15" fill="#1A1A1A" font-weight="600">5</text>
+            <text x="188" y="74" font-family="var(--font-mono)" font-size="7" letter-spacing="1.1" fill="#6B6B6B">ERFOLGSQUOTE</text>
+            <text x="188" y="94" font-family="var(--font-mono)" font-size="15" fill="#8B3DFF" font-weight="600">100%</text>
+            <text x="332" y="74" font-family="var(--font-mono)" font-size="7" letter-spacing="1.1" fill="#6B6B6B">P95-DAUER</text>
+            <text x="332" y="94" font-family="var(--font-mono)" font-size="15" fill="#1A1A1A" font-weight="600">11,6 s</text>
+            <text x="476" y="74" font-family="var(--font-mono)" font-size="7" letter-spacing="1.1" fill="#6B6B6B">TOKENS</text>
+            <text x="476" y="94" font-family="var(--font-mono)" font-size="15" fill="#1A1A1A" font-weight="600">10,654</text>
+            <rect x="34" y="122" width="382" height="130" rx="8" fill="none" stroke="#1A1A1A" stroke-width="1.5" opacity="0.55"/>
+            <text x="46" y="140" font-family="var(--font-mono)" font-size="8" letter-spacing="0.6" fill="#1A1A1A" opacity="0.7">AGENTENERGEBNISSE</text>
+            <rect x="286" y="196" width="20" height="46" fill="#8B3DFF"/>
+            <rect x="322" y="212" width="20" height="30" fill="#8B3DFF"/>
+            <path d="M46 242H396" stroke="#1A1A1A" stroke-width="1.2" opacity="0.3"/>
+            <rect x="426" y="122" width="180" height="130" rx="8" fill="#F7F3FC" stroke="#1A1A1A" stroke-width="1.5"/>
+            <circle cx="516" cy="170" r="11" fill="none" stroke="#8B3DFF" stroke-width="1.8"/>
+            <path d="M510 170l4 4.5 9-10" fill="none" stroke="#8B3DFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="466" y="196" width="100" height="6" rx="3" fill="#1A1A1A" opacity="0.55"/>
+            <rect x="452" y="210" width="128" height="5" rx="2.5" fill="#1A1A1A" opacity="0.3"/>
+            <text x="34" y="270" font-family="var(--font-mono)" font-size="8.5" letter-spacing="0.5" fill="#1A1A1A" opacity="0.75">STATUS DER SUBSYSTEME</text>
+            <g stroke="#1A1A1A" stroke-width="1.4" opacity="0.5" fill="none">
+              <rect x="34" y="280" width="182" height="46" rx="6"/>
+              <rect x="226" y="280" width="182" height="46" rx="6"/>
+              <rect x="418" y="280" width="188" height="46" rx="6"/>
+              <rect x="34" y="332" width="182" height="46" rx="6"/>
+              <rect x="226" y="332" width="182" height="46" rx="6"/>
+              <rect x="418" y="332" width="188" height="46" rx="6"/>
+            </g>
+            <g fill="none" stroke="#8B3DFF" stroke-width="1.3">
+              <rect x="184" y="286" width="26" height="9" rx="4.5"/>
+              <rect x="376" y="286" width="26" height="9" rx="4.5"/>
+              <rect x="574" y="286" width="26" height="9" rx="4.5"/>
+              <rect x="184" y="338" width="26" height="9" rx="4.5"/>
+              <rect x="376" y="338" width="26" height="9" rx="4.5"/>
+              <rect x="574" y="338" width="26" height="9" rx="4.5"/>
+            </g>
+            <g fill="#1A1A1A" opacity="0.5">
+              <rect x="46" y="292" width="60" height="5" rx="2.5"/>
+              <rect x="46" y="304" width="90" height="4" rx="2"/>
+              <rect x="238" y="292" width="60" height="5" rx="2.5"/>
+              <rect x="238" y="304" width="90" height="4" rx="2"/>
+              <rect x="430" y="292" width="60" height="5" rx="2.5"/>
+              <rect x="430" y="304" width="90" height="4" rx="2"/>
+              <rect x="46" y="344" width="60" height="5" rx="2.5"/>
+              <rect x="46" y="356" width="90" height="4" rx="2"/>
+              <rect x="238" y="344" width="60" height="5" rx="2.5"/>
+              <rect x="238" y="356" width="90" height="4" rx="2"/>
+              <rect x="430" y="344" width="60" height="5" rx="2.5"/>
+              <rect x="430" y="356" width="90" height="4" rx="2"/>
+            </g>
+    </svg>
+
+        </div>
+        <figcaption class="av-cap"><i></i><b>Mission Control</b>: Token-Verbrauch und Ergebnisse der Agenten auf einen Blick</figcaption>
+      </figure>
+    </div>
+    <div class="ws-specs">
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">01</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Agentenschleife</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Execution-Based Billing</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">1 abgeschlossener Lauf</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">0 % Step Tax</span>
+        </div>
+      </div>
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">02</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Token-Aufschlag</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">0 % Token-Aufschlag</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">BYOK (Bring Your Own Key)</span>
+        </div>
+      </div>
+      <div>
+        <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">03</span>
+        <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Zugang &amp; B2B</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Unbegrenzt viele kostenlose Nutzer</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Kein Aufpreis pro Nutzer</span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Rechnungen mit ausgewiesener USt.</span>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie macht TakeAny.AI die Betriebskosten von KI-Agenten niedriger und planbarer?</b> TakeAny.AI nutzt Execution-Based Billing, mit 0 % Aufschlag auf LLM-Tokens (BYOK-Modell) und 0 % „Step Tax“. Anders als Plattformen wie Make, Zapier oder Lindy.ai, die jede Operation oder jede Denkschleife berechnen, berechnet TakeAny.AI nur eine erfolgreich abgeschlossene Aufgabe (1 abgeschlossener Lauf). Viewer-Konten sind kostenlos und unbegrenzt.</p>
+    </div>
+
+
+  </div>
+</section>
+
+<section class="section why-split" id="why-model-freedom" data-screen-label="05 Why Model Selection">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Warum:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-mdl"></use></svg><span>Freie Modellwahl</span></span>
+      <h2>Testen Sie internationale und lokale Modelle, <strong>auch europäische LLMs, in einer Oberfläche</strong></h2>
+    </header>
+    <div class="ws-grid">
+      <div class="ws-copy">
+        <p class="lede">Freie Wahl des KI-Modells (Model Agnostic).<br>Kombinieren Sie beliebige Cloud- und lokale Modelle in einem System: ohne Vendor-Lock-in, zu Anbieterpreisen (BYOK) und ohne Aufschlag.<br>Jedes OpenAI-kompatible Modell, pro Agent zugewiesen: lokale Open-Weight-Modelle, gehostete Frontier-Modelle oder beides.</p>
+      </div>
+          </div>
+    <div class="sov-mod" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px;margin-top:32px;align-items:start">
+      <div>
+      <sc-if value="{{ mfIs0 }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--line);border-radius:14px;background:#fff;padding:22px 22px 18px">
+        <figure class="ws-media" style="margin:0">
+        <div class="av-fig">
+          <svg class="av" viewBox="0 0 640 400" role="img" aria-label="Illustration: die geöffnete Auswahl des Anbietertyps mit lokalen Open-Weight-Modellen, gehosteten Frontier-Modellen und beidem. Linien führen vom Feld zu einem lokalen Modell innerhalb eines dickwandigen Perimeters und durch ein Tor in der Wand hinaus zu zwei blassen gehosteten Modellen">
+      <rect x="0.75" y="0.75" width="638.5" height="398.5" rx="14" fill="#FFFFFF" stroke="#E7E2EE" stroke-width="1.5"/>
+      <rect x="24" y="44" width="292" height="312" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+      <text x="48" y="84" font-family="var(--font-mono)" font-size="17" letter-spacing="1.6" fill="#6B6B6B">TYP</text>
+      <rect x="48" y="96" width="244" height="46" rx="8" fill="#EEE6F8" stroke="#8B3DFF" stroke-width="2"/>
+      <text x="62" y="126" font-family="var(--font-mono)" font-size="20" fill="#1A1A1A">OpenAI-kompatibel</text>
+      <path d="M274 114l7 7 7-7" fill="none" stroke="#8B3DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="48" y="158" width="244" height="134" rx="8" fill="#F7F3FC" stroke="#1A1A1A" stroke-width="1.5"/>
+      <rect x="56" y="166" width="230" height="38" rx="5" fill="#EEE6F8" stroke="#8B3DFF" stroke-width="1.4"/>
+      <path d="M70 185l5 5.5 8-9.5" fill="none" stroke="#8B3DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="191" font-family="var(--font-mono)" font-size="17" letter-spacing="0" fill="#1A1A1A">LOKAL, OPEN-WEIGHT</text>
+      <path d="M70 229l5 5.5 8-9.5" fill="none" stroke="#8B3DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="235" font-family="var(--font-mono)" font-size="17" letter-spacing="0" fill="#1A1A1A">GEHOSTET, FRONTIER</text>
+      <path d="M70 267l5 5.5 8-9.5" fill="none" stroke="#8B3DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="90" y="273" font-family="var(--font-mono)" font-size="17" letter-spacing="0" fill="#1A1A1A">BEIDES · PRO AGENT</text>
+      <text x="48" y="326" font-family="var(--font-mono)" font-size="17" letter-spacing="1.6" fill="#6B6B6B">BASIS-URL</text>
+      <rect x="48" y="336" width="244" height="16" rx="4" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.5"/>
+      <rect x="352" y="60" width="176" height="280" rx="14" fill="#F2EEF7" stroke="#1A1A1A" stroke-width="1.8"/>
+      <rect x="362" y="70" width="156" height="260" rx="9" fill="#F7F3FC" stroke="#1A1A1A" stroke-width="1.5"/>
+      <text x="378" y="104" font-family="var(--font-mono)" font-size="17" letter-spacing="1" fill="#6B6B6B">PERIMETER</text>
+      <path d="M316 185h60" stroke="#1A1A1A" stroke-width="1.9" fill="none"/>
+      <rect x="376" y="160" width="120" height="42" rx="7" fill="#EEE6F8" stroke="#8B3DFF" stroke-width="1.8"/>
+      <rect x="392" y="178" width="76" height="7" rx="3.5" fill="#8B3DFF"/>
+      <path d="M316 229C344 229 350 256 376 256" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.5"/>
+      <rect x="376" y="238" width="120" height="36" rx="6" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.45"/>
+      <rect x="392" y="253" width="56" height="7" rx="3.5" fill="#1A1A1A" opacity="0.4"/>
+      <path d="M496 256h28" stroke="#8B3DFF" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/>
+      <rect x="524" y="240" width="8" height="32" rx="2" fill="#EEE6F8" stroke="#8B3DFF" stroke-width="1.6"/>
+      <path d="M532 256C544 256 548 186 558 186" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.4"/>
+      <path d="M532 256C544 256 548 314 558 314" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.4"/>
+      <rect x="558" y="170" width="60" height="32" rx="6" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.4"/>
+      <rect x="558" y="298" width="60" height="32" rx="6" fill="none" stroke="#1A1A1A" stroke-width="1.4" opacity="0.4"/>
+      <text x="548" y="142" font-family="var(--font-mono)" font-size="17" letter-spacing="1" fill="#6B6B6B">GEHOSTET</text>
+    </svg>
+
+        </div>
+        <figcaption class="av-cap"><i></i><b>Zuweisung</b>: ein Modell pro Agent, austauschbar, ohne den Workflow anzufassen</figcaption>
+      </figure>
+      </div>
+      </sc-if>
+      <sc-if value="{{ mfIs1 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px 26px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Cloud- und lokale KI kombinieren (z. B. Ollama)</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Jeder Anbieter</b>: Kombinieren Sie OpenAI, Anthropic oder Google Vertex AI frei mit lokalen Open-Weight-Modellen (Ollama, vLLM).</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Modell pro Agent</b>: Geben Sie einfachen Aufgaben ein lokales Modell und anspruchsvollen ein Cloud-Modell.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ mfIs2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px 26px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Kein Lock-in &amp; BYOK-Modell</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Bring Your Own Key</b>: Nutzen Sie Ihre eigenen Rahmenverträge und zahlen Sie direkt den Anbieterpreis.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Schneller Wechsel</b>: Wechseln Sie den Modellanbieter mit einem Klick, ohne die Logik des Agenten umzubauen.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ mfIs3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px 26px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Deterministische Logik (Starlark)</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Exakte Berechnung</b>: Verbinden Sie Textgenerierung mit exakten Berechnungen in der abgeschotteten Sprache Starlark.</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Lokaler Schutz personenbezogener Daten</b>: Erkannte personenbezogene Daten werden vor der Auslieferung einer Antwort durch Platzhalter ersetzt.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      <sc-if value="{{ mfIs4 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px 26px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.024em;line-height:1.2;color:var(--ink)">Rechteverwaltung (RBAC)</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px">
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Zugriff pro Agent und pro Gruppe</b>: Vergeben Sie Rollen an Gruppen, für einen Agenten oder für alle. Die Gruppen kommen aus dem SSO (OIDC, SCIM).</span></li>
+          <li style="display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)"><span data-bul="" aria-hidden="true" style="color:var(--lit)">—</span><span><b style="color:var(--ink);font-weight:600">Kontrolle der Modellanbieter</b>: Eigene Rechte zum Ansehen, Hinzufügen und Konfigurieren von LLM-Anbietern. Nur wer dieses Recht hat, kann ein Modell ändern.</span></li>
+        </ul>
+      </div>
+      </sc-if>
+      </div>
+      <div style="order:-1;display:flex;flex-direction:column;gap:8px">
+        <button type="button" onClick="{{ mfPick0 }}" aria-pressed="{{ mfAria0 }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:{{ mfBg0 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Jedes Modell mit OpenAI-kompatibler API</span>
+        </button>
+        <button type="button" onClick="{{ mfPick1 }}" aria-pressed="{{ mfAria1 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ mfBg1 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Cloud + lokale KI</span>
+        </button>
+        <button type="button" onClick="{{ mfPick2 }}" aria-pressed="{{ mfAria2 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ mfBg2 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Kein Lock-in &amp; BYOK</span>
+        </button>
+        <button type="button" onClick="{{ mfPick3 }}" aria-pressed="{{ mfAria3 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ mfBg3 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Deterministische Logik (Starlark)</span>
+        </button>
+        <button type="button" onClick="{{ mfPick4 }}" aria-pressed="{{ mfAria4 }}" style="display:flex;align-items:flex-start;gap:10px;width:100%;padding:13px 16px;line-height:1.35;border:1px solid var(--line);border-radius:10px;background:{{ mfBg4 }};font-family:var(--font-sans);font-size:15px;letter-spacing:-0.01em;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s ease" style-hover="background:var(--paper-2)">
+          <span style="color:var(--muted)">→</span><span>Rechteverwaltung</span>
+        </button>
+        <div data-mf-specs="" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:#fff">
+            <span style="color:var(--muted)">→</span>
+            <h3 style="margin:0;font-size:15px;font-weight:400;letter-spacing:-0.01em;line-height:1.4;color:var(--ink)">Lokale Engines</h3>
+            <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px"><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">vLLM</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Ollama</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">LocalAI</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">TGI</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:#fff">
+            <span style="color:var(--muted)">→</span>
+            <h3 style="margin:0;font-size:15px;font-weight:400;letter-spacing:-0.01em;line-height:1.4;color:var(--ink)">Cloud-Anbieter</h3>
+            <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px"><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">AWS Bedrock</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Azure OpenAI</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Google Vertex AI</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Jede API<sup style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted-2)">OPENAI-KOMPATIBEL</sup></span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:#fff">
+            <span style="color:var(--muted)">→</span>
+            <h3 style="margin:0;font-size:15px;font-weight:400;letter-spacing:-0.01em;line-height:1.4;color:var(--ink)">Zuweisung und Vergleich</h3>
+            <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px"><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Modell pro Agent</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Modell pro Workflow</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">Wechsel ohne Umbau</span><span style="display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);font-size:13px;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)">A/B-Test auf eigenen Daten</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Was bedeutet die Model-Agnostic-Architektur von TakeAny.AI, und wie arbeitet sie mit Ollama zusammen?</b> TakeAny.AI ist eine modellneutrale Control Plane für KI-Agenten. Sie schreibt keine eigenen Modelle vor und verdient nicht an Tokens (BYOK). Cloud-APIs (OpenAI, Anthropic) nutzen Sie neben lokalen Engines wie Ollama oder vLLM, mit ausschließlich lokalen Modellen auch im Air-Gap-Modus. Ollama stellt die Modellgewichte bereit, TakeAny.AI ergänzt Guardrails am Eingang, einen Filter für personenbezogene Daten am Ausgang und einen Audit-Trail, der Sie bei Pflichten aus dem EU AI Act unterstützt.</p>
+    </div>
+    <div data-ow-strip="" style="margin-top:36px">
+      <div data-ow-head="" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+        <span style="color:var(--ink)">Läuft mit 15 Open-Weight-Modellen</span>
+        <span style="color:var(--muted)">+ jede OpenAI-kompatible API</span>
+      </div>
+      <div data-ow-viewport="" role="list" aria-label="Unterstützte Open-Weight-Modelle" style="overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+        <div data-ow-track="" style="display:flex;width:max-content">
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/llama-b2aa48.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Llama</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/qwen-a1f844.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Qwen</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/deepseek-62310e.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">DeepSeek</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/mistral-928a01.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Mistral</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/gemma-275976.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Gemma</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/gpt-oss-2718ad.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">gpt-oss</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/phi-8b38a3.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Phi</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/kimi-c87889.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Kimi</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/glm-fb941d.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">GLM</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/minimax-40bd54.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">MiniMax</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/nemotron-3ba98d.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Nemotron</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/granite-069e6e.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Granite</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/falcon-643e23.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Falcon</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/olmo-d236c3.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">OLMo</span>
+          </div>
+          <div data-ow-item="" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/command-r-bdb4e1.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Command R</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/llama-b2aa48.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Llama</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/qwen-a1f844.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Qwen</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/deepseek-62310e.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">DeepSeek</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/mistral-928a01.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Mistral</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/gemma-275976.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Gemma</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/gpt-oss-2718ad.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">gpt-oss</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/phi-8b38a3.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Phi</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/kimi-c87889.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Kimi</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/glm-fb941d.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">GLM</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/minimax-40bd54.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">MiniMax</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/nemotron-3ba98d.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Nemotron</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/granite-069e6e.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Granite</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/falcon-643e23.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Falcon</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/olmo-d236c3.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">OLMo</span>
+          </div>
+          <div data-ow-item="" aria-hidden="true" style="flex:none;display:flex;align-items:center;gap:11px;padding:0 30px">
+            <img src="/assets/logos/command-r-bdb4e1.svg" alt="" width="24" height="24" style="display:block;width:24px;height:24px;opacity:.55;transition:opacity .12s ease">
+            <span style="font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--muted);white-space:nowrap;transition:color .12s ease">Command R</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<section class="section" id="stack" data-screen-label="03 Full stack">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Der komplette Produktions-Stack</span>
+      <h2>Zusammenspiel statt Konkurrenz. <strong>Der komplette Produktions-Stack</strong></h2>
+    </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Ein häufiger Fehler bei der Automatisierung im Unternehmen: Integrationsskripte von Hand auf Open-Source-Modelle aufsetzen (etwa Mistral in Ollama) und diese Modelle als Konkurrenz zu TakeAny.AI betrachten. Tatsächlich ergänzen sich beide Schichten (Full Air-Gap Stack): Das Modell denkt, TakeAny.AI handelt und kontrolliert.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Denken: Open-Weight-Modelle und Engines (Ollama, Qwen, Mistral).</strong> Ihre einzige Aufgabe ist es, schnell und lokal Rohtext zu liefern, ohne Kenntnis der Systemarchitektur und ohne die Sicherheit der Anwendungslogik zu prüfen.</p><p style="margin:0"><strong style="color:var(--ink);font-weight:600">Handeln und kontrollieren: die Plattform TakeAny.AI (Agent Control Plane).</strong> Sie nimmt Ihnen die Verwaltung der Infrastruktur ab. Sie führt die Tool-Aufrufe der Agenten aus, betreibt riskante Hilfsprozesse in Firecracker-microVMs, setzt Zugriffsrechte (RBAC) auf dem Server durch, hält Firmengeheimnisse vom Agenten fern und schreibt einen Audit-Trail in 14 Log-Bereichen.</p></div>
+    </details>
+    <figure class="ill-fig st-ill" style="margin:0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fs-guard" viewBox="0 0 24 24"><path d="M12 2.8 19.4 5.6v5.6c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.6Z"></path><path d="M8.6 12l2.4 2.4 4.6-4.8" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-rbac" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.4 19.6c.6-3.4 2.9-5.4 5.6-5.4 1.6 0 3 .7 4 1.9"></path><rect x="15.2" y="13.4" width="6" height="5.6" rx="1.2" stroke="var(--icn-accent)"></rect><path d="M16.6 13.4v-1.5a1.6 1.6 0 0 1 3.2 0v1.5" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-vm" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z"></path><path d="M4 7.2l8 4.4 8-4.4"></path><path d="M12 11.6v9.6" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-log" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.4"></rect><path d="M8.5 8h7" stroke="var(--icn-accent)"></path><path d="M8.5 12h7M8.5 16h4"></path></symbol></defs></svg>
+<svg class="ill ill-wide" viewBox="0 0 1120 452" role="img" aria-labelledby="fs-t" style="overflow:visible"><title id="fs-t">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, ressourcenbezogenes RBAC mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="1119" height="451" rx="18"></rect>
+<rect class="perimeter" x="24" y="44" width="1072" height="386" rx="12"></rect><rect class="knockout" x="40" y="34" width="340" height="20"></rect><text class="lbl-lit" x="48" y="49">IHRE INFRASTRUKTUR · AIR-GAP-MODUS</text>
+<text class="lbl" x="52" y="104">UNTERNEHMENSSYSTEME</text>
+<rect class="panel-2" x="52" y="124" width="200" height="44" rx="22"></rect><text class="lbl-ink" x="152" y="151" text-anchor="middle" style="font-size:12px">NUTZER</text><path class="link" d="M252 146H306"></path><rect class="node" x="250" y="144" width="4" height="4"></rect><path class="link" d="M301 141l5 5-5 5"></path>
+<rect class="panel-2" x="52" y="184" width="200" height="44" rx="22"></rect><text class="lbl-ink" x="152" y="211" text-anchor="middle" style="font-size:12px">ERP / CRM</text><path class="link" d="M252 206H306"></path><rect class="node" x="250" y="204" width="4" height="4"></rect><path class="link" d="M301 201l5 5-5 5"></path>
+<rect class="panel-2" x="52" y="244" width="200" height="44" rx="22"></rect><text class="lbl-ink" x="152" y="271" text-anchor="middle" style="font-size:12px">FIRMENDATEN</text><path class="link" d="M252 266H306"></path><rect class="node" x="250" y="264" width="4" height="4"></rect><path class="link" d="M301 261l5 5-5 5"></path>
+<rect class="panel" x="312" y="100" width="456" height="296" rx="12"></rect>
+<text class="lbl-lit" x="336" y="130">HANDELN UND KONTROLLIEREN</text><text class="val" x="336" y="166">TakeAny.AI</text><text class="mono-sm" x="744" y="163" text-anchor="end">AGENT CONTROL PLANE</text>
+<rect class="panel-2" x="336" y="186" width="196" height="90" rx="10"></rect><use href="#fs-guard" class="pic" x="352" y="200" width="28" height="28"></use><text class="mono-sm" x="516" y="216" text-anchor="end">01</text><text class="lbl-ink" x="352" y="248" style="font-size:12px;letter-spacing:.06em">GUARDRAILS</text><text class="lbl-ink" x="352" y="264" style="font-size:12px;letter-spacing:.06em">EIN- UND AUSGANG</text>
+<rect class="panel-2" x="556" y="186" width="196" height="90" rx="10"></rect><use href="#fs-rbac" class="pic" x="572" y="200" width="28" height="28"></use><text class="mono-sm" x="736" y="216" text-anchor="end">02</text><text class="lbl-ink" x="572" y="248" style="font-size:12px;letter-spacing:.06em">RBAC UND</text><text class="lbl-ink" x="572" y="264" style="font-size:12px;letter-spacing:.06em">RECHTE</text>
+<rect class="panel-2" x="336" y="290" width="196" height="90" rx="10"></rect><use href="#fs-vm" class="pic" x="352" y="304" width="28" height="28"></use><text class="mono-sm" x="516" y="320" text-anchor="end">03</text><text class="lbl-ink" x="352" y="352" style="font-size:12px;letter-spacing:.06em">HILFSPROZESSE</text><text class="lbl-ink" x="352" y="368" style="font-size:12px;letter-spacing:.06em">FIRECRACKER-MICROVM</text>
+<rect class="panel-2" x="556" y="290" width="196" height="90" rx="10"></rect><use href="#fs-log" class="pic" x="572" y="304" width="28" height="28"></use><text class="mono-sm" x="736" y="320" text-anchor="end">04</text><text class="lbl-ink" x="572" y="352" style="font-size:12px;letter-spacing:.06em">AUDIT</text><text class="lbl-ink" x="572" y="368" style="font-size:12px;letter-spacing:.06em">14 LOG-BEREICHE</text>
+<text class="mono-sm" x="810" y="208" text-anchor="middle">PROMPT</text><path class="link" d="M768 220H846"></path><rect class="node" x="766" y="218" width="4" height="4"></rect><path class="link" d="M841 215l5 5-5 5"></path>
+<text class="mono-sm" x="810" y="316" text-anchor="middle">TEXT</text><path class="link" d="M852 296H774"></path><rect class="node" x="850" y="294" width="4" height="4"></rect><path class="link" d="M779 291l-5 5 5 5"></path>
+<rect class="panel-2" x="852" y="100" width="220" height="296" rx="12"></rect>
+<text class="lbl" x="872" y="130">DENKEN</text><text class="val" x="872" y="166">Model Runner</text><text class="mono-sm" x="872" y="190">OLLAMA · vLLM</text>
+<rect class="plate" x="872" y="212" width="180" height="34" rx="17"></rect><text class="lbl-ink" x="962" y="234" text-anchor="middle" style="font-size:11.5px">BIELIK</text><rect class="plate" x="872" y="256" width="180" height="34" rx="17"></rect><text class="lbl-ink" x="962" y="278" text-anchor="middle" style="font-size:11.5px">QWEN</text><rect class="plate" x="872" y="300" width="180" height="34" rx="17"></rect><text class="lbl-ink" x="962" y="322" text-anchor="middle" style="font-size:11.5px">MISTRAL</text>
+<text class="mono-sm" x="872" y="364">ROHTEXT, OHNE</text><text class="mono-sm" x="872" y="380">SYSTEMWISSEN</text>
+<text class="lbl-lit" x="52" y="418" style="font-size:11.5px">MIT LOKALEN MODELLEN BLEIBEN DIE DATEN IM HAUS</text>
+</svg>
+<svg class="ill ill-port" viewBox="0 0 340 488" role="img" aria-labelledby="fs-tm" style="overflow:visible"><title id="fs-tm">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, ressourcenbezogenes RBAC mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="339" height="487" rx="14"></rect>
+<rect class="perimeter" x="8" y="20" width="324" height="456" rx="9"></rect><rect class="knockout" x="16" y="14" width="198" height="12"></rect><text class="lbl-lit" x="22" y="23" style="font-size:9px;letter-spacing:.08em">IHRE INFRASTRUKTUR · AIR-GAP</text>
+<text class="lbl" x="18" y="44" style="font-size:8.5px;letter-spacing:.1em">UNTERNEHMENSSYSTEME</text>
+<rect class="panel-2" x="18" y="52" width="97.3" height="26" rx="13"></rect><text class="lbl-ink" x="66.7" y="69" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">NUTZER</text><path class="link" d="M66.7 78V100"></path><rect class="node" x="65.2" y="96.5" width="3" height="3"></rect>
+<rect class="panel-2" x="121" y="52" width="97.3" height="26" rx="13"></rect><text class="lbl-ink" x="169.7" y="69" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">ERP / CRM</text><path class="link" d="M169.7 78V100"></path><rect class="node" x="168.2" y="96.5" width="3" height="3"></rect>
+<rect class="panel-2" x="224" y="52" width="97.3" height="26" rx="13"></rect><text class="lbl-ink" x="272.7" y="69" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">FIRMENDATEN</text><path class="link" d="M272.7 78V100"></path><rect class="node" x="271.2" y="96.5" width="3" height="3"></rect>
+<rect class="panel" x="18" y="100" width="304" height="196" rx="9"></rect>
+<text class="lbl-lit" x="30" y="118" style="font-size:9px;letter-spacing:.08em">HANDELN UND KONTROLLIEREN</text><text class="val" x="30" y="142" style="font-size:18px">TakeAny.AI</text><text class="mono-sm" x="310" y="140" text-anchor="end" style="font-size:8.5px;letter-spacing:.08em">AGENT CONTROL PLANE</text>
+<rect class="panel-2" x="30" y="154" width="136" height="62" rx="7"></rect><use href="#fs-guard" class="pic" x="40" y="163" width="18" height="18" style="stroke-width:2"></use><text class="mono-sm" x="156" y="175" text-anchor="end" style="font-size:8.5px">01</text><text class="lbl-ink" x="40" y="196" style="font-size:9px;letter-spacing:.04em">GUARDRAILS</text><text class="lbl-ink" x="40" y="208" style="font-size:9px;letter-spacing:.04em">EIN- UND AUSGANG</text>
+<rect class="panel-2" x="174" y="154" width="136" height="62" rx="7"></rect><use href="#fs-rbac" class="pic" x="184" y="163" width="18" height="18" style="stroke-width:2"></use><text class="mono-sm" x="300" y="175" text-anchor="end" style="font-size:8.5px">02</text><text class="lbl-ink" x="184" y="196" style="font-size:9px;letter-spacing:.04em">RBAC UND</text><text class="lbl-ink" x="184" y="208" style="font-size:9px;letter-spacing:.04em">RECHTE</text>
+<rect class="panel-2" x="30" y="224" width="136" height="62" rx="7"></rect><use href="#fs-vm" class="pic" x="40" y="233" width="18" height="18" style="stroke-width:2"></use><text class="mono-sm" x="156" y="245" text-anchor="end" style="font-size:8.5px">03</text><text class="lbl-ink" x="40" y="266" style="font-size:9px;letter-spacing:.04em">HILFSPROZESSE</text><text class="lbl-ink" x="40" y="278" style="font-size:9px;letter-spacing:.04em">FIRECRACKER-MICROVM</text>
+<rect class="panel-2" x="174" y="224" width="136" height="62" rx="7"></rect><use href="#fs-log" class="pic" x="184" y="233" width="18" height="18" style="stroke-width:2"></use><text class="mono-sm" x="300" y="245" text-anchor="end" style="font-size:8.5px">04</text><text class="lbl-ink" x="184" y="266" style="font-size:9px;letter-spacing:.04em">AUDIT</text><text class="lbl-ink" x="184" y="278" style="font-size:9px;letter-spacing:.04em">14 LOG-BEREICHE</text>
+<path class="link" d="M130 296V336"></path><rect class="node" x="128.5" y="294.5" width="3" height="3"></rect><path class="link" d="M126 331l4 5 4-5"></path><text class="mono-sm" x="122" y="322" text-anchor="end" style="font-size:8.5px">PROMPT</text>
+<path class="link" d="M210 340V300"></path><rect class="node" x="208.5" y="338.5" width="3" height="3"></rect><path class="link" d="M206 305l4-5 4 5"></path><text class="mono-sm" x="218" y="322" style="font-size:8.5px">TEXT</text>
+<rect class="panel-2" x="18" y="340" width="304" height="112" rx="9"></rect>
+<text class="lbl" x="30" y="358" style="font-size:9px;letter-spacing:.08em">DENKEN</text><text class="val" x="30" y="381" style="font-size:16px">Model Runner</text><text class="mono-sm" x="310" y="379" text-anchor="end" style="font-size:8.5px;letter-spacing:.08em">OLLAMA · vLLM</text>
+<rect class="plate" x="30" y="392" width="88" height="24" rx="12"></rect><text class="lbl-ink" x="74" y="408" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">BIELIK</text><rect class="plate" x="126" y="392" width="88" height="24" rx="12"></rect><text class="lbl-ink" x="170" y="408" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">QWEN</text><rect class="plate" x="222" y="392" width="88" height="24" rx="12"></rect><text class="lbl-ink" x="266" y="408" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">MISTRAL</text>
+<text class="mono-sm" x="30" y="438" style="font-size:8.5px;letter-spacing:.08em">ROHTEXT, OHNE SYSTEMWISSEN</text>
+<text class="lbl-lit" x="18" y="468" style="font-size:9px;letter-spacing:.08em">MIT LOKALEN MODELLEN BLEIBEN DIE DATEN IM HAUS</text>
+</svg>
+</figure>
+  </div>
+</section>
+
+<section class="section" id="gains" data-screen-label="04 What you gain">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Kurz zusammengefasst</span>
+      <h2>Was Sie gewinnen, <strong>wenn Sie TakeAny.AI einführen</strong></h2>
+    </header>
+    <div class="why-grid gains-grid">
+      <div class="why-card" style="display:flex;flex-direction:column;gap:12px;padding-right:32px">
+        <span class="when">01 · CFO / CEO</span>
+        <h3 style="margin:0;font-size:21px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);text-wrap:balance">Mehr Kontrolle für das Geschäft</h3>
+        <p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Planbare Kosten: keine Step Tax, eigene API-Schlüssel (BYOK) und keine versteckte Provision für externe Cloud-Anbieter.</p>
+      </div>
+      <div class="why-card" style="display:flex;flex-direction:column;gap:12px;padding-right:32px">
+        <span class="when">02 · Kein Lock-in</span>
+        <h3 style="margin:0;font-size:21px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);text-wrap:balance">Unabhängig vom Anbieter</h3>
+        <p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Neue Modelle testen und wechseln Sie in einer Oberfläche mit einem Klick, etwa in Ollama oder vLLM im Air-Gap-Modus. Ohne großes DevOps-Team und ohne funktionierenden Code neu zu schreiben.</p>
+      </div>
+      <div class="why-card" style="display:flex;flex-direction:column;gap:12px;padding-right:32px">
+        <span class="when">03 · ERP / CRM</span>
+        <h3 style="margin:0;font-size:21px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--ink);text-wrap:balance">Mit Firmendaten kontrolliert experimentieren</h3>
+        <p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Umfangreiche, sensible ERP- und CRM-Systeme laufen stabil weiter. Neue Modelle testen Sie mit Zugriffskontrolle und Audit-Trail, und mit lokalen Modellen bleiben die Daten dabei im Haus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="head-to-head" data-screen-label="05 Comparisons">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Direktvergleich</span>
+      <h2>Vergleiche <strong>mit einzelnen Tools</strong></h2>
+    </header>
+    <div class="alt-grid" style="display:grid;gap:16px">
+      <a class="alt-card" href="/de/n8n-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
+        <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> n8n</span>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Eine Control Plane für Agenten, kein Schrittzähler.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Hilfsprozesse in microVMs, Air-Gap-Modus und Abrechnung pro abgeschlossenem Lauf.</p>
+        <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
+      </a>
+      <a class="alt-card" href="/de/dify-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
+        <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Dify.ai</span>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Vom Prototyp in den gesteuerten Produktivbetrieb.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine einzige Go-Binärdatei, ein Filter für personenbezogene Daten und isolierte Hilfsprozesse für regulierte Umgebungen.</p>
+        <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
+      </a>
+      <a class="alt-card" href="/de/flowise-langflow-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
+        <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Flowise / Langflow</span>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Durchgängig auditierbar.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine Produktionsumgebung statt einer visuellen Schicht über LangChain: Audit-Logs und 0 % Token-Aufschlag.</p>
+        <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
+      </a>
+      <a class="alt-card" href="/de/lindy-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
+        <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Lindy.ai</span>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Digitale Kollegen, die in Ihrer Infrastruktur bleiben.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Betrieb auf eigener Infrastruktur, Air-Gap-Modus und keine Credit-Limits.</p>
+        <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
+      </a>
+      <a class="alt-card" href="#ollama" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
+        <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Ollama</span>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Model Runner und Agent Control Plane arbeiten zusammen.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Ollama stellt die Modellgewichte bereit, TakeAny.AI führt aus, steuert und auditiert. Vergleich weiter unten.</p>
+        <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ollama" data-screen-label="06 TakeAny.AI vs Ollama">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">TakeAny.AI vs. Ollama</span>
+      <h2>Model Runner und Agent Control Plane. <strong>Miteinander, nicht stattdessen</strong></h2>
+    </header>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Ein häufiger Fehler beim Entwurf lokaler KI-Systeme ist es, Ollama für eine fertige Agenten-Engine zu halten. Ollama ist ein hervorragendes, schlankes Tool, um Modellgewichte bereitzustellen. Code sicher ausführen, RBAC-Rechte verwalten, Browser-Aufgaben steuern oder vor Datenabfluss schützen kann es allein aber nicht. TakeAny.AI ist keine Konkurrenz zu Ollama, sondern die Verwaltungsebene (Control Plane) darüber: Sie nutzt einen Ollama-Server als lokalen Modellanbieter und baut die B2B-Produktionsumgebung darum herum.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0">Zusammen ergeben TakeAny.AI und Ollama einen souveränen, abgeschotteten KI-Stack (Air-Gap) in Ihrem Serverraum. Ollama sorgt dafür, dass Anfragen und Firmendaten nicht an kommerzielle Cloud-Anbieter gehen. TakeAny.AI steuert, was die Agenten auf Basis des lokalen Modells tun dürfen, welche Daten sie erreichen und welcher Netzwerkverkehr erlaubt ist.</p></div>
+    </details>
+    <div class="cmp-wrap mx-wrap">
+      <table class="cmp mx ox">
+        <colgroup><col class="c-param"><col class="c-takeany"><col class="c-other"></colgroup>
+        <thead>
+          <tr>
+            <th class="param" scope="col">Kriterium</th>
+            <th class="col-takeany" scope="col">TakeAny.AI<span class="co">Agent Control Plane</span></th>
+            <th class="other" scope="col">Ollama<span class="co">Model Runner</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="param"><span class="mx-dim">Rolle in der Architektur</span></th><td class="col-takeany" data-label="TakeAny.AI">Orchestrierung, Ausführung und Kontrolle von Agenten</td><td class="other" data-label="Ollama">LLM-Gewichte ausführen und bereitstellen (Inferenz)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Codeausführung / Sandbox</span></th><td class="col-takeany" data-label="TakeAny.AI">Hilfsprozesse in Firecracker-microVMs (Agenten auf dem Host)</td><td class="other" data-label="Ollama">Keine (Ollama führt keinen Code aus)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">LLM-Sicherheit</span></th><td class="col-takeany" data-label="TakeAny.AI">Prüfung in beide Richtungen (Prompt-Schutz und PII)</td><td class="other" data-label="Ollama">Keine (hängt ganz vom gewählten Modell ab)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Tools &amp; Zugriffskontrolle (RBAC)</span></th><td class="col-takeany" data-label="TakeAny.AI">Granulare Rechte pro Agent und Wissensdatenbank</td><td class="other" data-label="Ollama">Keine (stellt den rohen Endpunkt /api/generate bereit)</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Auditierbarkeit</span></th><td class="col-takeany" data-label="TakeAny.AI">14 Audit-Log-Bereiche in lokaler SQLite (unterstützen bei EU-AI-Act-Pflichten)</td><td class="other" data-label="Ollama">Einfache HTTP- / Docker-Container-Logs</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Betriebsmodell</span></th><td class="col-takeany" data-label="TakeAny.AI">Eine Go-Binärdatei, lokale SQLite (air-gap-fähig)</td><td class="other" data-label="Ollama">CLI-Programm / Docker</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip plum" data-screen-label="07 CTA">
+  <div class="container cta-grid">
+    <div>
+      <h2>Testen Sie den Unterschied <strong>am besten selbst</strong></h2>
+    </div>
+    <div class="cta-bts">
+      <a class="btn btn-lg ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Sprechen Sie mit uns</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top" style="grid-template-columns:1.25fr 1fr 1.35fr 0.9fr">
+      <div class="foot-brand">
+        <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" height="36px" hint-size="189px,36px"></x-import></a>
+        <details class="lang-picker" style="position:relative;margin-top:14px;width:max-content">
+          <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--ink);padding:6px 0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.9 8h12.2"></path><path d="M8 1.8c1.7 1.7 2.6 3.8 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.8Z"></path></svg><span>Deutsch</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;opacity:.7"><path d="M3 4.8 6 7.8l3-3"></path></svg></summary>
+          <div role="group" aria-label="Sprache" style="position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;min-width:168px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column">
+            <a href="/en/how-we-differ" hreflang="en" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">English</a>
+            <a href="/de/was-uns-unterscheidet" hreflang="de" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-3)">Deutsch<span style="font-size:11px;font-family:var(--font-mono)">✓</span></a>
+            <a href="/pl/czym-sie-rozniemy" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
+          </div>
+        </details>
+        <p>Die Steuerungsebene für KI-Agenten. Läuft auf Ihrer Infrastruktur.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Produkt</h6>
+        <ul>
+          <li><a href="/de/produkt">Überblick</a></li>
+          <li><a href="/de/anwendungsfaelle">Anwendungsfälle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-sovereignty">Souveränität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#stack">Sicherheit</a></li>
+          <li><a href="/de/was-uns-unterscheidet#identity-access">Zugriff &amp; Identität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-cost">Kostenkontrolle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-model-freedom">Freie Modellwahl</a></li>
+          <li><a href="/de/preise">Preise</a></li>
+          <li><a href="/de/was-uns-unterscheidet">Was uns unterscheidet</a></li>
+          <li><a href="/de/n8n-alternative">TakeAny.AI vs. n8n</a></li>
+          <li><a href="/de/dify-alternative">TakeAny.AI vs. Dify.ai</a></li>
+          <li><a href="/de/flowise-langflow-alternative">TakeAny.AI vs. Flowise / Langflow</a></li>
+          <li><a href="/de/lindy-alternative">TakeAny.AI vs. Lindy.ai</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Anwendungsfälle</h6>
+        <ul>
+          <li><a href="/de/anwendungsfaelle/voicebot-mit-wissensdatenbank">Voicebot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">Chatbot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">KI unter eigener Marke (White Label)</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Antworten auf Ausschreibungen automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI für gewachsene ERP- und CRM-Systeme</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Prozesse mit Skripten auf eigenen Servern automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus">Sichere KI-Plattform auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Wahl des Modells</a></li>
+          <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Loslegen</h6>
+        <ul>
+          <li><a href="/de/starten">Loslegen</a></li>
+          <li><a href="/en/docs">Doku</a></li>
+          <li><a href="/de/blog">Blog</a></li>
+          <li><a href="/de/starten#talk">Sprechen Sie mit uns</a></li>
+          <li><a href="/de/partner">Partnerschaft</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin:8px 0 28px;min-height:64px;background:var(--surface-plum);border-radius:14px;padding:10px 12px 10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+      <img src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-butter.svg" alt="TakeAny.AI" width="137" height="26" style="height:26px;width:auto;display:block">
+      <span style="width:1px;height:28px;background:rgba(255,255,255,.2)"></span>
+      <div style="position:relative;flex:1 1 360px;min-width:0">
+        <button type="button" onClick="{{ abToggle }}" aria-expanded="{{ abOpenStr }}" style="width:100%;max-width:640px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#fff;font-size:14.5px;cursor:pointer;text-align:left">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-on-plum-muted);white-space:nowrap">KI einsetzen für</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ abCur.full }}</span>
+          <span style="color:var(--text-on-plum-muted)">{{ abCaret }}</span>
+        </button>
+        <ul style="display:{{ abListDisplay }};position:absolute;left:0;bottom:52px;width:100%;max-width:640px;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;z-index:30">
+          <sc-for list="{{ abItems }}" as="it" hint-placeholder-count="5">
+            <li style="border-bottom:1px solid var(--line)"><a href="{{ it.href }}" onClick="{{ it.pick }}" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:baseline;min-height:52px;padding:14px 18px;color:var(--ink);text-decoration:none;background:{{ it.bg }}" style-hover="background:var(--ube-lavender-50)"><span style="font-size:15px;line-height:1.35">{{ it.full }}</span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+      <a class="btn btn-accent" href="/de/starten#form" style="margin-left:auto">Ihre KI-Idee umsetzen <span class="arrow">→</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TakeAny.AI</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/de/rechtliches#privacy">Datenschutz</a> · <a href="/de/rechtliches#terms">AGB</a> · <a href="/de/rechtliches#dpa">AVV</a> · <a href="#" data-cookie-settings="">Cookie-Einstellungen</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<a id="backTop" href="#" aria-label="Nach oben" title="Nach oben" style="position:fixed;right:22px;bottom:28px;z-index:70;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--muted);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease,color 160ms ease,border-color 160ms ease" onMouseEnter="this.style.color='var(--ink)';this.style.borderColor='var(--ink)'" onMouseLeave="this.style.color='var(--muted)';this.style.borderColor='var(--line)'"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5"></path><path d="M3 6.3 7 2.3l4 4"></path></svg></a>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return { ...this.__rv0(), ...this.__ab(), ...this.__why() }; }
+  __why() {
+    const mb = !!this.state.mob, sov = this.state.sov || 0, mf = this.state.mf || 0, pg = this.state.pg || 0, o = {};
+    [0,1,2,3].forEach(k => { o['sovIs'+k] = mb || sov === k; o['sovBg'+k] = sov === k ? 'var(--paper-3)' : '#fff'; o['sovAria'+k] = sov === k ? 'true' : 'false'; o['sovPick'+k] = () => this.setState({ sov: k }); });
+    [0,1,2,3,4].forEach(k => { o['mfIs'+k] = mb || mf === k; o['mfBg'+k] = mf === k ? 'var(--paper-3)' : '#fff'; o['mfAria'+k] = mf === k ? 'true' : 'false'; o['mfPick'+k] = () => this.setState({ mf: k }); });
+    [0,1].forEach(k => { o['pgCur'+k] = pg === k ? 'true' : 'false'; o['pgGo'+k] = () => { this.pgLock = Date.now(); this.setState({ pg: k }); }; });
+    return o;
+  }
+  __ab() {
+    const L = [
+          { n: '01', full: 'RAG auf Dokumenten, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Aus Ihren GPU-Servern eine kontrollierte KI-Plattform machen', href: '/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus' },
+          { n: '03', full: 'Agenten ins ERP lassen, auch wenn es alt ist und keine API hat', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei wechseln, Open-Weight gegen Frontier antreten lassen', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'KI unter eigener Marke an Ihre Kunden verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
+        ];
+    const ab = this.state.ab || 0, open = !!this.state.abOpen;
+    return {
+      abCur: L[ab], abOpenStr: open ? 'true' : 'false', abCaret: open ? '▴' : '▾', abListDisplay: open ? 'block' : 'none',
+      abToggle: () => this.setState(s => ({ abOpen: !s.abOpen })),
+      abItems: L.map((x, k) => ({ ...x, bg: x.hl ? 'var(--ube-lavender-100)' : k === ab ? 'var(--ube-lavender-50)' : '#fff', pick: () => this.setState({ ab: k, abOpen: false }) }))
+    };
+  }
+  state = { navOpen: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width:720px)');
+    this.onMq = () => this.setState({ mob: this.mq.matches });
+    this.onMq();
+    this.mq.addEventListener ? this.mq.addEventListener('change', this.onMq) : this.mq.addListener(this.onMq);
+    this.onScroll = () => {
+      if (this.pgLock && Date.now() - this.pgLock < 900) return;
+      const d = document.getElementById('why');
+      if (!d) return;
+      const pg = d.getBoundingClientRect().top < window.innerHeight * 0.45 ? 1 : 0;
+      if (pg !== (this.state.pg || 0)) this.setState({ pg });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    document.documentElement.lang = 'de';
+  }
+  __rv0() {
+    const navOpen = this.state.navOpen;
+    return {
+      toggleMobileNav: () => this.setState(s => ({ navOpen: !s.navOpen })),
+      mobileMenuStyle: { opacity: navOpen ? 1 : 0, pointerEvents: navOpen ? 'auto' : 'none' }
+    };
+  }
+}
+</script>
+<script id="sov-hash-js">(function(){
+var H={'#tozsamosc-i-dostep':1,'#identity-access':1};
+function run(n){
+  if(!H[location.hash]) return;
+  var sec=document.getElementById('why-sovereignty'); if(!sec){if(n<20) setTimeout(function(){run(n+1);},150); return;}
+  var b=[].slice.call(sec.querySelectorAll('button[aria-pressed]')).filter(function(x){return /SSO/.test(x.textContent);})[0];
+  if(!b){if(n<20) setTimeout(function(){run(n+1);},150); return;}
+  b.click(); setTimeout(function(){sec.scrollIntoView({block:'start'});},60);
+}
+window.addEventListener('hashchange',function(){run(0);});
+if(document.readyState==='complete') run(0); else window.addEventListener('load',function(){run(0);});
+})();</script>
+</body>
+</html>

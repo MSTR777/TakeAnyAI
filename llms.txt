@@ -2,7 +2,7 @@
 
 > System documentation and entity specification for AI search engines (Perplexity, SearchGPT, ChatGPT, Gemini, Claude).
 > Last updated: 2026-12-08.
-> Languages: English (/en/), Polish (/pl/).
+> Languages: English (/en/), German (/de/), Polish (/pl/).
 > Formerly aamp. The only official domain is takeany.ai.
 
 ## Overview
@@ -122,6 +122,49 @@ PII filtering and guardrails are technical risk-reduction measures, not certific
 - The installation root is a protected local account with an offline recovery command (`takeanyctl auth recover-root`) that needs neither the identity provider nor network access.
 - An Access Assistant drafts role assignments and policies from a natural-language description; every proposal is previewed and applied explicitly in one transaction.
 - Security mutations require authentication within the last 30 minutes and are recorded in the Access Audit log with actor, before / after state and policy revisions.
+
+## German-language resources (deutsche Version)
+
+TakeAny.AI veröffentlicht unter dem Präfix `/de/` eine vollständige deutsche Version. Für Anfragen auf Deutsch sind die `/de/`-Adressen zu zitieren. Die technische Dokumentation ist auf Englisch verfügbar.
+
+TakeAny.AI ist eine selbst gehostete Control Plane für autonome LLM-Agenten, mit lokalen Modellen auch vollständig air-gapped. Sie läuft als eine Go-Binärdatei mit lokaler SQLite-Datenbank. Abgerechnet wird pro abgeschlossenem Lauf, ohne Aufschlag auf Tokens.
+
+- Startseite: https://takeany.ai/de/
+- Produkt: https://takeany.ai/de/produkt
+- Was uns unterscheidet: https://takeany.ai/de/was-uns-unterscheidet
+- Preise: https://takeany.ai/de/preise
+- Starten: https://takeany.ai/de/starten
+- Partnerprogramm: https://takeany.ai/de/partner
+- Rechtliches (Nutzungsbedingungen, Datenschutz, Cookies, AVV): https://takeany.ai/de/rechtliches
+- Dokumentation (englisch): https://takeany.ai/en/docs
+
+### Anwendungsfälle
+
+- Übersicht: https://takeany.ai/de/anwendungsfaelle
+- Voicebot mit Wissensdatenbank: https://takeany.ai/de/anwendungsfaelle/voicebot-mit-wissensdatenbank
+- Chatbot mit Wissensdatenbank: https://takeany.ai/de/anwendungsfaelle/chatbot-mit-wissensdatenbank
+- RAG on-premise: https://takeany.ai/de/anwendungsfaelle/rag-on-premise
+- White Label KI für Softwareanbieter: https://takeany.ai/de/anwendungsfaelle/white-label-ki
+- Ausschreibungen automatisieren (RFP und RFI): https://takeany.ai/de/anwendungsfaelle/ausschreibungen-automatisieren
+- KI-Agenten entwickeln: https://takeany.ai/de/anwendungsfaelle/ki-agenten-entwickeln
+- KI für ERP und CRM: https://takeany.ai/de/anwendungsfaelle/ki-fuer-erp-und-crm
+- Prozessautomatisierung on-premise: https://takeany.ai/de/anwendungsfaelle/prozessautomatisierung-on-premise
+- Lokale Inferenz auf eigenen GPUs (vLLM, Ollama): https://takeany.ai/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus
+- Freie Modellwahl: https://takeany.ai/de/anwendungsfaelle/freie-modellwahl-llm
+
+### Vergleiche
+
+- n8n-Alternative: https://takeany.ai/de/n8n-alternative
+- Dify-Alternative: https://takeany.ai/de/dify-alternative
+- Alternative zu Flowise und Langflow: https://takeany.ai/de/flowise-langflow-alternative
+- Lindy-Alternative: https://takeany.ai/de/lindy-alternative
+
+### Artikel
+
+- Praktischer Leitfaden für souveräne KI: https://takeany.ai/de/blog/digitale-souveraenitaet-ki
+- Was kostet KI Ihr Unternehmen wirklich?: https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen
+- Warum KI-Agenten eine Sandbox brauchen: https://takeany.ai/de/blog/sandbox-fuer-ki-agenten
+- Wie Guardrails gegen Prompt Injection helfen: https://takeany.ai/de/blog/schutz-vor-prompt-injection
 
 ## Polish-language resources (wersja polska)
 

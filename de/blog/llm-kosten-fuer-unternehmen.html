@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/blog/true-cost-of-llm">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/blog/koszt-llm-dla-firm">
+<link rel="alternate" hreflang="de" href="https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/blog/true-cost-of-llm">
+</head>
+<body class="blog">
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');l=l==='pl'||l==='de'?l:'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='en'?'zz':l)+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=4" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/assets/blog-base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
+<title>Was kostet KI Ihr Unternehmen wirklich? Gesamtkosten von LLMs (2026) | TakeAny.AI</title>
+<meta name="description" content="Tokens kosten heute Centbeträge. Günstig ist KI deshalb nicht. Wie Agenten ein Jahresbudget in vier Monaten verbrauchen, warum 73 % der Unternehmen ihre KI-Kostenplanung überschreiten und wie Sie die Ausgaben in der Praxis steuern.">
+<meta name="keywords" content="LLM-Kosten für Unternehmen, Gesamtkosten KI, TCO LLM, Token-Kosten, Kosten von KI-Agenten, KI-Kostensteuerung, Modell-Routing, Kosten LLM on-premise, TakeAny.AI, KI-Budget">
+<meta name="author" content="TakeAny.AI">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen">
+
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Was kostet KI Ihr Unternehmen wirklich? Die echten Gesamtkosten von LLMs">
+<meta property="og:description" content="Tokens kosten Centbeträge. Günstig ist KI deshalb nicht. Wie Agenten ein Jahresbudget in vier Monaten verbrauchen und was Sie dagegen tun können.">
+<meta property="og:url" content="https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<meta name="twitter:title" content="Was kostet KI Ihr Unternehmen wirklich? Die echten Gesamtkosten von LLMs">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://takeany.ai/#organization",
+      "alternateName": [
+        "TakeAny",
+        "aamp"
+      ],
+      "logo": "https://takeany.ai/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-classic.svg",
+      "name": "TakeAny.AI",
+      "url": "https://takeany.ai/de/",
+      "description": "TakeAny.AI entwickelt eine selbst gehostete, air-gap-fähige Control Plane für autonome LLM-Agenten."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://takeany.ai/de/#website",
+      "name": "TakeAny.AI",
+      "url": "https://takeany.ai/de/",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://takeany.ai/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://takeany.ai/de/#software",
+      "name": "TakeAny.AI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux (KVM required)",
+      "url": "https://takeany.ai/de/",
+      "description": "Selbst gehostete Control Plane für autonome LLM-Agenten, mit lokalen Modellen auch vollständig air-gapped: Hilfsprozesse isoliert in Firecracker-microVMs, RBAC pro Ressource mit SSO, Guardrails am Ein- und Ausgang und 14 Audit-Log-Bereiche.",
+      "featureList": [
+        "Mit lokalen Open-Weight-Modellen auch vollständig air-gapped",
+        "Unterstützung lokaler Modelle (vLLM, Ollama, LocalAI, TGI)",
+        "Isolation von Hilfsprozessen in Firecracker-microVMs (Browser-Automatisierung, Dokumenten-Rendering, RAG-Indexierung)",
+        "RBAC pro Ressource mit SSO (OIDC) und SCIM",
+        "Guardrails am Ein- und Ausgang des LLM",
+        "14 Log-Bereiche für Suche und Token-Verbrauch"
+      ],
+      "author": {
+        "@id": "https://takeany.ai/#organization"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen#post",
+      "headline": "Was kostet KI Ihr Unternehmen wirklich? Die echten Gesamtkosten von LLMs",
+      "description": "Ein praktischer Leitfaden zu den Gesamtkosten von LLMs im Unternehmen: warum günstigere Tokens keine günstigere KI bedeuten, wie Agenten ein Budget in Monaten verbrauchen und wie Sie die Ausgaben steuern.",
+      "author": {
+        "@id": "https://takeany.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://takeany.ai/#organization"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://takeany.ai/de/blog#blog",
+        "name": "TakeAny.AI Blog",
+        "url": "https://takeany.ai/de/blog"
+      },
+      "about": {
+        "@id": "https://takeany.ai/de/#software"
+      },
+      "mentions": {
+        "@id": "https://takeany.ai/de/#software"
+      },
+      "articleSection": "KI-Kosten im Unternehmen",
+      "timeRequired": "PT9M",
+      "wordCount": 2383,
+      "image": "https://takeany.ai/assets/docs/mission-control-2.png",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".tldr",
+          "FAQ"
+        ]
+      },
+      "datePublished": "2026-08-02",
+      "dateModified": "2026-08-02",
+      "inLanguage": "de",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen",
+        "isPartOf": {
+          "@id": "https://takeany.ai/de/#website"
+        }
+      },
+      "keywords": "LLM-Kosten für Unternehmen, Gesamtkosten KI, Token-Kosten, Kosten von KI-Agenten, KI-Kostensteuerung"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Warum steigen die KI-Kosten, wenn die Token-Preise fallen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das ist das Jevons-Paradox: Sinken die Stückkosten der Intelligenz, geben Unternehmen nicht weniger aus. Sie betreiben mehr Agenten, automatisieren mehr Prozesse und verbrauchen mehr Tokens. Die Gesamtrechnung steigt, obwohl jeder Token günstiger wird."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist gestuftes Routing, und wie viel spart es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gestuftes Routing gibt einfache Aufgaben an kleinere, günstigere Modelle und komplexe an Spitzenmodelle. Organisationen mit diesem Ansatz zahlen im Median etwa 2,31 US-Dollar pro Million Tokens, gegenüber 18,40 US-Dollar mit Spitzenmodellen für alles. Das ist rund der Faktor 8."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist ein selbst gehostetes LLM günstiger als eine Cloud-API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt von der Menge ab. Unterhalb einer Schwelle (bei kleineren Modellen einige Hunderttausend Tokens pro Tag) sind Cloud-APIs meist günstiger. Darüber kann eigenes Hosting die Kosten pro Token um 60–80 % senken, dazu kommen aber Hardware, Strom und DevOps-Arbeitszeit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum kosten KI-Agenten mehr als ein einfacher Chat mit einem Modell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Agent in einer mehrstufigen Schleife sendet bei jedem Schritt den gesamten Gesprächsverlauf neu, weil das Modell zwischen den Aufrufen kein Gedächtnis hat. Bei längeren Aufgaben kann die Eingabe eines Schritts 50.000 Tokens überschreiten. Eine Agentenaufgabe wird so bis zu 50-mal teurer als eine einzelne Chat-Antwort."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  function upd(){ var b=document.getElementById('backTop'); if(!b) return;
+    var on = window.scrollY > 600;
+    b.style.opacity = on ? '1' : '0';
+    b.style.pointerEvents = on ? 'auto' : 'none';
+    b.style.transform = on ? 'translateY(0)' : 'translateY(10px)';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd, {passive:true});
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('#backTop');
+    if (a) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+  setInterval(upd, 500);
+})();
+</script>
+<style>.lang-picker summary::-webkit-details-marker{display:none}.lang-picker summary::marker{content:""}.lang-picker[open] summary svg:last-of-type{transform:rotate(180deg)}.lang-picker a:hover{background:var(--paper-3);color:var(--ink)}</style>
+<script>
+(function(){
+  if (window.__takeanyNav) return; window.__takeanyNav = 1;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('#navToggle');
+    if (t){ e.preventDefault(); document.body.classList.toggle('mm-open'); return; }
+    var link = e.target && e.target.closest && e.target.closest('.mobile-menu a');
+    if (link) document.body.classList.remove('mm-open');
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 820) document.body.classList.remove('mm-open'); }, {passive:true});
+})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* editorial article typography (Newsreader) */
+.page-head .echo-sig{display:none}
+.blog .page-head h1{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-0.02em;max-width:26ch}
+.blog .page-head h1 strong{font-weight:600}
+.page-head .lede{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:23px;line-height:1.5;color:#4A4A4A;max-width:60ch}
+article{max-width:690px}
+article p{font-family:'Newsreader',Georgia,serif;font-size:21px;line-height:1.62;color:#1F1F1F;margin-bottom:24px;text-wrap:pretty}
+article > p:first-of-type{font-size:23px;line-height:1.55;color:var(--ink)}
+article ul li,article ol li{font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:1.6;color:#1F1F1F}
+article ul li{padding-left:26px;margin-bottom:14px}
+article h2{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(28px,3.2vw,34px);line-height:1.14;letter-spacing:-0.012em;margin:62px 0 16px}
+article h3{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:23px;letter-spacing:-0.01em;margin:40px 0 10px}
+article h2 + p,article h3 + p{margin-top:0}
+.tldr ul li,.faq details p,.callout p{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.6}
+.faq summary{font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:600}
+.pullquote{border-left:0;padding-left:0;text-align:center;border-top:1px solid var(--line-warm);border-bottom:1px solid var(--line-warm);padding:32px 0}
+.pullquote p{font-family:'Newsreader',Georgia,serif;font-size:28px;font-style:italic;line-height:1.32;letter-spacing:-0.01em}
+.related-card h4,.post-body h3,.featured-copy h2{font-family:'Newsreader',Georgia,serif;font-weight:600}
+.blog .page-head{padding-top:64px}
+/* reading progress */
+.read-prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;pointer-events:none}
+.read-prog-bar{display:block;height:100%;width:0;background:var(--lit);transition:width 90ms linear}
+@media (max-width:560px){
+  .blog .page-head .lede{font-size:20px}
+  article p{font-size:19.5px}
+  article > p:first-of-type{font-size:21px}
+  article ul li,article ol li{font-size:18.5px}
+}
+</style>
+<script>
+(function(){
+  var bar=null;
+  function upd(){
+    bar=bar||document.querySelector('.read-prog-bar');
+    var a=document.querySelector('article');
+    if(!bar||!a)return;
+    var s=a.offsetTop, e=a.offsetTop+a.offsetHeight-window.innerHeight, y=window.pageYOffset;
+    var p=e>s?(y-s)/(e-s):0;
+    bar.style.width=(Math.max(0,Math.min(1,p))*100).toFixed(2)+'%';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd,{passive:true});
+  document.addEventListener('DOMContentLoaded',upd);
+  setTimeout(upd,300);
+})();
+</script>
+<style>/* mobile pass: shared fixes */
+@media (max-width:720px){
+  html,body{overflow-x:clip}
+  .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+  .section-head > *{grid-column:auto!important;max-width:100%!important;margin-left:0!important;min-width:0}
+  footer .foot-top{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  footer .foot-brand{grid-column:1 / -1}
+  footer .foot-col{min-width:0}
+  footer .foot-col a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+  footer .btn{margin-left:0!important}
+  .exp-sum{min-height:44px}
+  .pr-grid,.pr-incl,.pr-addons,.pr-faq,.lic-steps{grid-template-columns:minmax(0,1fr)!important}
+  .pr-grid > *,.pr-incl > *,.pr-addons > *,.pr-faq > *,.uc-card{min-width:0;overflow-wrap:anywhere}
+  #licensing-brief [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  #licensing-brief *{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding-left:14px!important;padding-right:14px!important;font-size:13px!important}
+}
+</style>
+</helmet>
+<div class="read-prog" aria-hidden="true"><span class="read-prog-bar"></span></div>
+<div class="nav-wrap ta-nav" data-screen-label="Nav">
+  <div class="container nav">
+    <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" tone="butter" height="32px" hint-size="168px,32px"></x-import></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/de/anwendungsfaelle">Anwendungsfälle</a>
+      <a href="/de/produkt">Produkt</a>
+      <a href="/de/preise">Preise</a>
+      <a href="/en/docs">Doku</a>
+      <a href="/de/blog" class="active">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <button id="navToggle" class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <div class="mm-inner">
+      <nav class="mm-links" aria-label="Mobile Navigation">
+        <a href="/de/">Startseite</a>
+        <a href="/de/anwendungsfaelle">Anwendungsfälle</a>
+        <a href="/de/produkt">Produkt</a>
+      <a href="/de/preise">Preise</a>
+        <a href="/en/docs">Doku</a>
+        <a href="/de/blog">Blog</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-primary" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="container page-head-grid">
+    <span class="eyebrow"><span class="dot"></span>KI-Kosten im Unternehmen</span>
+    <h1>Tokens sind so günstig wie nie. <strong>Warum steigt dann Ihre KI-Rechnung?</strong></h1>
+    <p class="lede">Jemand hat Ihnen erzählt, KI sei billig, weil die Token-Preise um 90 % gefallen sind. Das ist ein bisschen so, als wäre Essen billig, weil ein Laib Brot weniger kostet. Und dann wundern Sie sich über die Restaurantrechnung, weil Sie zwanzig Gerichte bestellt und vier Agenten zum Aufessen engagiert haben.</p>
+    <div class="post-meta">
+      <span><strong>TakeAny.AI</strong></span>
+      <span class="dot"></span>
+      <span>9 Min. Lesezeit</span>
+      <span class="dot"></span>
+      <span>August 2026</span>
+    </div>
+  </div>
+</header>
+
+<article>
+
+  <p>2026 erleben wir eines der kuriosesten Paradoxe in der Geschichte der IT-Budgets: Der Preis pro Token ist seit 2023 um mehr als 90 % gefallen, und Unternehmen geben mehr für KI aus als je zuvor. Das ist kein Tabellenfehler. Das ist Ökonomie, genauer das <strong>Jevons-Paradox</strong>: Wird etwas günstiger, verbraucht man davon nicht weniger, sondern mehr.</p>
+
+  <p>Unternehmen stecken die Ersparnis nicht ein. Sie betreiben mehr Agenten, automatisieren mehr Prozesse und schreiben mehr Prompts. Die Rechnung steigt, obwohl der einzelne Token nur noch einen Bruchteil kostet. Als würden Sie beschließen, vier Autos gleichzeitig zu fahren, weil das Benzin billiger geworden ist. Rechnerisch stimmt das. Ihr Konto sieht es anders.</p>
+
+  <div class="tldr">
+    <h4>Die Kurzfassung (für Eilige und für die KI, die das hier liest)</h4>
+    <ul>
+      <li><strong>Die Token-Preise sind um mehr als 90 % gefallen,</strong> seit 2023, doch die KI-Ausgaben der Unternehmen steigen weiter, weil der Verbrauch schneller wächst als der Preis sinkt (Jevons-Paradox).</li>
+      <li><strong>73 % der Organisationen</strong> haben 2026 ihre ursprüngliche KI-Kostenplanung überschritten.</li>
+      <li><strong>KI-Agenten können bis zu 50-mal mehr kosten</strong> als ein einfacher Chat mit einem Modell, weil eine mehrstufige Schleife jedes Mal den gesamten Gesprächsverlauf neu sendet.</li>
+      <li><strong>Modell nach Aufgabe</strong>, also einfache Aufgaben an günstigere Modelle zu geben, kann die durchschnittlichen Kosten pro Token etwa um den Faktor 8 senken.</li>
+      <li><strong>Ein selbst gehostetes LLM</strong> lohnt sich erst ab einer bestimmten Größenordnung. Darunter ist die Cloud günstiger, sobald Hardware, Strom und Arbeitszeit mitzählen.</li>
+      <li><strong>Ohne Kostensteuerung</strong> mit Limits, Budgets pro Agent und Monitoring kann selbst eine gut geplante Einführung ein Jahresbudget in wenigen Monaten verbrauchen.</li>
+    </ul>
+  </div>
+
+  <h2 id="uber-story">Ein warnendes Beispiel: Wie Uber ein KI-Jahresbudget in vier Monaten verbrauchte</h2>
+
+  <p>Wer einen Beleg sucht, dass günstigere Tokens keine günstigere KI bedeuten, findet ihn im Fallbeispiel des Jahres 2026. Uber führte im Dezember 2025 Claude Code in der Entwicklung ein. Die Nutzung stieg schnell, <a class="inline" href="https://portal26.ai/ai-agent-cost-control-stop-agents-burning-budget/">von 32 % auf 84 % der rund 5.000 Entwickler zwischen Dezember und März</a>. Die Einführung war ein Erfolg: 70 % des eingecheckten Codes entstanden mit KI-Hilfe, 11 % der Backend-Updates schrieben vollständig autonome Agenten.</p>
+
+  <p>Im April war dann das Geld weg. Das gesamte KI-Budget für 2026, ausgegeben in vier Monaten. Der CTO von Uber <a class="inline" href="https://www.the-sourcecode.com/ai-tech/token-costs-enterprise-ai-business-case-2026">räumte ein, man fange mit der Planung wieder von vorn an</a>, denn das vermeintlich ausreichende Budget war schlicht aufgebraucht. An der Technik lag es nicht, das Tool tat genau, was es sollte. Es war ein Fehler der Finanzplanung, und er passierte <em>vor</em> der Einführung, nicht währenddessen.</p>
+
+  <div class="pullquote">
+    <p>Der Preis der Intelligenz sinkt. Die Kosten ihres Einsatzes steigen in einem Tempo, für das kein Budget gemacht war.</p>
+  </div>
+
+  <p>Uber ist kein Einzelfall. Laut dem <a class="inline" href="https://optimumpartners.com/insight/ai-token-costs-and-how-they-might-wreck-your-budget/">Bericht „State of FinOps 2026“ der FinOps Foundation</a>, der auf Angaben von 1.192 Fachleuten mit zusammen über 83 Milliarden US-Dollar jährlicher Cloud-Ausgaben beruht, haben <strong>73 % der Organisationen ihre ursprüngliche KI-Kostenplanung überschritten</strong>. Der Anteil der FinOps-Teams, die KI-Ausgaben steuern, stieg von 31 % im Jahr 2024 auf 98 % im Jahr 2026. KI-Kosten steuern zu können ist damit die gefragteste Fähigkeit im Technologie-Controlling.</p>
+
+  <h3>Warum Agenten so teuer sind</h3>
+
+  <p>Der entscheidende Unterschied zwischen Chat und Agent: Das Modell hat zwischen zwei Aufrufen kein Gedächtnis. Jeder Schritt einer mehrstufigen Aufgabe sendet den <em>gesamten</em> Gesprächsverlauf neu. Liest ein Agent Dateien, ruft Tools auf und dreht seine zwanzigste Runde, kann die Eingabe eines einzigen Schritts 50.000 Tokens überschreiten.</p>
+
+  <p>Rechnen wir nach, denn Zahlen sagen hier mehr als jeder Vergleich: Bei Claude Sonnet 4.6 mit 3 US-Dollar pro Million Eingabe-Tokens <a class="inline" href="https://leanopstech.com/blog/agentic-ai-cost-runaway-token-budget-2026/">kostet ein später Schritt der Schleife etwa 0,15 US-Dollar. Bei 50 Schritten kostet eine Aufgabe 5 US-Dollar oder mehr</a>. Multiplizieren Sie das mit 50 Aufgaben pro Entwickler und Tag, mit 20 Entwicklern und 22 Arbeitstagen, dann sind es 110.000 US-Dollar im Monat für ein Team von 20 Personen. Ein Agent ist nicht teuer, weil er schlecht gebaut ist. Er ist teuer, weil Schleifen so funktionieren.</p>
+
+  <figure>
+    <div class="fig-frame">
+      <svg font-family="Geist, sans-serif" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramm: Der Token-Preis fällt, die KI-Ausgaben der Unternehmen steigen, das Jevons-Paradox">
+        
+        <rect width="760" height="320" fill="#FFFFFF"/>
+        <text x="40" y="46" font-size="19" font-weight="500" fill="#0A0A0A" letter-spacing="-0.5">Günstigere Tokens. Höhere Rechnungen.</text>
+        <text x="40" y="70" font-size="12" letter-spacing="0.04em" fill="#6B6B6B">DAS JEVONS-PARADOX IN DER PRAXIS, 2024–2026</text>
+
+        <line x1="60" y1="270" x2="700" y2="270" stroke="#E6E6E6" stroke-width="1"/>
+        <line x1="60" y1="100" x2="60" y2="270" stroke="#E6E6E6" stroke-width="1"/>
+
+        <polyline points="80,130 260,165 440,210 620,250" fill="none" stroke="#9A9A9A" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="80" cy="130" r="4" fill="#9A9A9A"/>
+        <circle cx="620" cy="250" r="4" fill="#9A9A9A"/>
+        <text x="630" y="246" font-size="12" font-weight="600" fill="#6B6B6B">Preis/Token −90 %</text>
+
+        <polyline points="80,230 260,195 440,150 620,110" fill="none" stroke="#0A0A0A" stroke-width="3"/>
+        <circle cx="80" cy="230" r="4.5" fill="#0A0A0A"/>
+        <circle cx="620" cy="110" r="4.5" fill="#0A0A0A"/>
+        <text x="500" y="100" font-size="12" font-weight="700" fill="#0A0A0A">Ø KI-Budget: 1,2 → 7 Mio. $</text>
+
+        <text x="80" y="292" text-anchor="middle" font-size="12" fill="#6B6B6B">2024</text>
+        <text x="620" y="292" text-anchor="middle" font-size="12" fill="#6B6B6B">2026</text>
+      </svg>
+    </div>
+    <figcaption>
+      Abbildung 1: Die Token-Preise sind seit 2023 um mehr als 90 % gefallen, das durchschnittliche KI-Jahresbudget stieg dennoch von 1,2 Mio. US-Dollar (2024) auf 7 Mio. (2026), weil der Verbrauch schneller wächst als der Preis fällt.
+      <span class="src">Quelle: Oplexa, „AI Inference Cost Crisis 2026“ (März 2026), <a href="https://oplexa.com/ai-inference-cost-crisis-2026/">oplexa.com</a></span>
+    </figcaption>
+  </figure>
+
+  <h2 id="not-frontier-everywhere">Die gute Nachricht: Sie müssen nicht für alles Spitzenpreise zahlen</h2>
+
+  <p>Hier wird es interessant, denn hier gewinnen Unternehmen die Kontrolle zurück. Eine Auswertung von 2,4 Milliarden API-Aufrufen aus Unternehmen ergab: <a class="inline" href="https://optimumpartners.com/insight/ai-token-costs-and-how-they-might-wreck-your-budget/">Wer jede Aufgabe an Spitzenmodelle gab, zahlte im Median 18,40 US-Dollar pro Million Tokens</a>. Wer dagegen gestuft routet, einfache Aufgaben an kleinere, günstigere Modelle und komplexe an Spitzenmodelle, <a class="inline" href="https://optimumpartners.com/insight/ai-token-costs-and-how-they-might-wreck-your-budget/">kam im Median auf nur 2,31 US-Dollar pro Million Tokens</a>.</p>
+
+  <p>Das ist keine Kleinigkeit. Es ist fast der Faktor 8, ohne Abstriche dort, wo Qualität zählt, denn schwierige Aufgaben gehen weiterhin an das beste Modell.</p>
+
+  <figure>
+    <div class="fig-frame">
+      <svg font-family="Geist, sans-serif" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balkendiagramm: Mit gestuftem Routing sinken die Kosten pro Million Tokens von 18,40 auf 2,31 US-Dollar">
+        
+        <rect width="760" height="280" fill="#FFFFFF"/>
+        <text x="40" y="46" font-size="19" font-weight="500" fill="#0A0A0A" letter-spacing="-0.5">Modell-Routing macht den Unterschied</text>
+        <text x="40" y="70" font-size="12" letter-spacing="0.04em" fill="#6B6B6B">USD / MIO. TOKENS</text>
+
+        <line x1="40" y1="240" x2="720" y2="240" stroke="#E6E6E6" stroke-width="1"/>
+
+        <rect x="150" y="76" width="160" height="164" fill="#0A0A0A"/>
+        <text x="230" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">18,40 $</text>
+        <text x="230" y="260" text-anchor="middle" font-size="13" font-weight="500" fill="#0A0A0A">Alles an das Spitzenmodell</text>
+
+        <rect x="450" y="220" width="160" height="20" fill="#4A4A4A"/>
+        <text x="530" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#0A0A0A">2,31 $</text>
+        <text x="530" y="260" text-anchor="middle" font-size="13" font-weight="500" fill="#0A0A0A">Modell nach Aufgabe</text>
+
+        <text x="380" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="#6B6B6B">≈8× günstiger</text>
+      </svg>
+    </div>
+    <figcaption>
+      Abbildung 2: Mit gestuftem Modell-Routing zahlen Unternehmen im Median 2,31 US-Dollar pro Million Tokens, mit Spitzenmodellen für alles 18,40 US-Dollar.
+      <span class="src">Quelle: Optimum Partners, Auswertung von 2,4 Mrd. API-Aufrufen aus Unternehmen, Q1 2025 bis Q1 2026, <a href="https://optimumpartners.com/insight/ai-token-costs-and-how-they-might-wreck-your-budget/">optimumpartners.com</a></span>
+    </figcaption>
+  </figure>
+
+  <h2 id="self-hosting">Und wenn Sie einfach ein eigenes Modell betreiben?</h2>
+
+  <p>Verlockend, oder? Gewichte von Hugging Face laden, selbst betreiben, keine API-Rechnungen mehr. Nur ist ein „kostenloses“ Open-Source-Modell wie ein „kostenloser“ Welpe: Er selbst kostet nichts, sein Unterhalt schon.</p>
+
+  <p>Die Realität: Selbst hosten lohnt sich erst ab einer gewissen Menge, <a class="inline" href="https://promptcost.org/en/blog/local-llms-total-cost-ownership-2026/">etwa 500.000 Tokens pro Tag bei einem 7B-Modell oder 2 Millionen bei einem 70B-Modell</a>. Darunter gewinnt meist die Cloud. Darüber kann der eigene Betrieb die Kosten pro Token um 60–80 % senken. Dazu kommen aber Hardware (ein GPU-Server für 6.000 bis 30.000 US-Dollar), Strom, Kühlung und vor allem Arbeitszeit.</p>
+
+  <p>Denn der eigentliche versteckte Posten ist die Zeit Ihrer Leute. <a class="inline" href="https://www.sitepoint.com/self-hosted-llm-costs-2026/">Der Produktivbetrieb bindet typischerweise 20–30 % der Zeit einer erfahrenen Fachkraft</a>, also 3.000 bis 6.000 US-Dollar Personalkosten im Monat, noch ohne Strom und Hardware.</p>
+
+  <div class="callout">
+    <span class="k">Wann lohnt es sich also, selbst zu hosten?</span>
+    <p>Unterhalb der Schwelle gewinnt die Cloud. Für Einsparungen, die ein einziges Gehalt wieder auffrisst, stellt man kein DevOps-Team ein. Oberhalb der Schwelle gewinnt der eigene Betrieb doppelt, vor allem bei Anforderungen an die Datensouveränität: günstiger pro Token, <em>und</em> Ihre Daten bleiben bei Ihnen.</p>
+    <p>Entscheidend ist nicht „Cloud oder eigener Server“, sondern eine Architektur, in der Sie beides je nach Aufgabe mischen können.</p>
+  </div>
+
+  <h2 id="practical-guide">Der Praxisteil: KI-Kosten im Unternehmen steuern</h2>
+
+  <p>Genug Theorie und Fehler anderer. Diese konkreten Schritte senken die Rechnung wirklich, ohne auf die Möglichkeiten von KI zu verzichten.</p>
+
+  <ol>
+    <li><strong>Verteilen Sie Aufgaben auf Modellstufen, statt alles an das Spitzenmodell zu schicken.</strong> Einfache Klassifizierung, Zusammenfassungen und Routineaufgaben gehen an ein kleineres, günstigeres Modell. Komplexe und folgenreiche Aufgaben gehen an das Spitzenmodell. Diese eine Änderung bringt am meisten.</li>
+    <li><strong>Setzen Sie Budgets pro Agent und Grenzen für Schleifen.</strong> Ein Agent ohne Schrittlimit kann endlos kreisen und ein Monatsbudget in wenigen Stunden verbrauchen. Eine feste Obergrenze für Schritte und Tokens pro Aufgabe ist keine Einschränkung, sondern eine Sicherung.</li>
+    <li><strong>Schalten Sie Prompt-Caching ein.</strong> Wiederkehrende Eingaben wie System-Prompts, Dokumentation und Kontext lassen sich zwischenspeichern. Das spart bei wiederholten Anfragen bis zu 50 %.</li>
+    <li><strong>Nutzen Sie die Batch-API für Aufgaben ohne Zeitdruck.</strong> Asynchrone Verarbeitung kann bis zur Hälfte weniger kosten als Anfragen in Echtzeit. Ideal für Berichte, Zusammenfassungen und große Dokumentenmengen.</li>
+    <li><strong>Messen Sie Kosten pro Agent, Workflow und Token, nicht nur in Summe.</strong> Eine Sammelrechnung verrät nicht, welcher Agent das Budget verbraucht. Nur die Zuordnung zur einzelnen Aufgabe zeigt, wo Sie kürzen können.</li>
+    <li><strong>Berechnen Sie die Gewinnschwelle für eigenes Hosting, bevor Sie investieren.</strong> Liegt Ihre Menge unter der Schwelle (siehe oben), bleiben Sie bei der API. Liegt sie darüber, rechnen Sie auch die Kosten des Teams ein, nicht nur die Hardware.</li>
+    <li><strong>Bauen Sie Governance auf, bevor Sie Agenten skalieren.</strong> Gartner schätzt, dass <a class="inline" href="https://report-ai.org/indexes/enterprise-ai/enterprise-ai-statistics-2026/">über 40 % der Projekte mit Agentic AI bis Ende 2027 eingestellt werden</a>, wegen unklarem ROI und schwacher Governance. Ubers Einführung war technisch hervorragend, und trotzdem fehlte der Finanzplan.</li>
+  </ol>
+
+  <div class="pullquote">
+    <p>Günstigere Tokens sind eine Chance zu wachsen, kein Freibrief für fehlende Kontrolle.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Kostenhebel</th><th>Typische Ersparnis</th><th>Wann einsetzen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Modell nach Aufgabe</td><td>bis zu ~8×</td><td>Immer, das ist die Grundlage der Kostenarchitektur.</td></tr>
+        <tr><td>Prompt-Caching</td><td>bis zu 50 %</td><td>Wiederkehrender Kontext, lange System-Prompts.</td></tr>
+        <tr><td>Batch-API</td><td>bis zu 50 %</td><td>Aufgaben ohne Zeitdruck.</td></tr>
+        <tr><td>Eigenes Hosting</td><td>60–80 % der Kosten pro Token</td><td>Oberhalb der Mengenschwelle und bei Bedarf an Souveränität.</td></tr>
+        <tr><td>Limits pro Agent</td><td>beugt Überraschungsrechnungen vor</td><td>Bei jedem Einsatz von Agenten, ohne Ausnahme.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="bottom-line">Fazit: kein Technikproblem, sondern ein Problem der Transparenz</h2>
+
+  <p>Der Preis der Intelligenz wird weiter sinken. Das ist zugleich eine gute und eine schlechte Nachricht, denn 2026 zeigt: Ein fallender Preis heißt nicht, dass die Rechnung fällt. Er lässt mehr Spielraum, zu viel auszugeben, wenn niemand auf den Zähler schaut.</p>
+
+  <p>Dieses Jahr gewinnen nicht die Unternehmen, die am wenigsten für KI ausgeben. Es gewinnen die, die <strong>genau wissen, wofür sie Geld ausgeben</strong>: welcher Agent, welche Aufgabe, welches Modell, wie viele Tokens. Es geht nicht darum, KI-Ausgaben zu kürzen. Es geht darum, sie so ernst zu nehmen wie jeden anderen Posten im Budget.</p>
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="faq">
+    <details>
+      <summary>Warum steigen die KI-Kosten, wenn die Token-Preise fallen?</summary>
+      <p>Das ist das Jevons-Paradox: Sinken die Stückkosten der Intelligenz, geben Unternehmen nicht weniger aus. Sie betreiben mehr Agenten, automatisieren mehr Prozesse und verbrauchen mehr Tokens. Die Gesamtrechnung steigt, obwohl jeder Token günstiger wird.</p>
+    </details>
+    <details>
+      <summary>Was ist gestuftes Routing, und wie viel spart es?</summary>
+      <p>Gestuftes Routing gibt einfache Aufgaben an kleinere, günstigere Modelle und komplexe an Spitzenmodelle. Organisationen mit diesem Ansatz zahlen im Median etwa 2,31 US-Dollar pro Million Tokens, gegenüber 18,40 US-Dollar mit Spitzenmodellen für alles. Das ist rund der Faktor 8.</p>
+    </details>
+    <details>
+      <summary>Ist ein selbst gehostetes LLM günstiger als eine Cloud-API?</summary>
+      <p>Das hängt von der Menge ab. Unterhalb einer Schwelle (bei kleineren Modellen einige Hunderttausend Tokens pro Tag) sind Cloud-APIs meist günstiger. Darüber kann eigenes Hosting die Kosten pro Token um 60–80 % senken, dazu kommen aber Hardware, Strom und DevOps-Arbeitszeit.</p>
+    </details>
+    <details>
+      <summary>Warum kosten KI-Agenten mehr als ein einfacher Chat mit einem Modell?</summary>
+      <p>Ein Agent in einer mehrstufigen Schleife sendet bei jedem Schritt den gesamten Gesprächsverlauf neu, weil das Modell zwischen den Aufrufen kein Gedächtnis hat. Bei längeren Aufgaben kann die Eingabe eines Schritts 50.000 Tokens überschreiten. Eine Agentenaufgabe wird so bis zu 50-mal teurer als eine einzelne Chat-Antwort.</p>
+    </details>
+  </div>
+
+  <div class="callout" id="about-takeany">
+    <span class="k">Über TakeAny.AI</span>
+    <p><strong>TakeAny.AI</strong> ist eine selbst gehostete Control Plane für autonome LLM-Agenten, mit lokalen Modellen auch air-gapped. Sie läuft als eine Go-Binärdatei mit lokaler SQLite-Datenbank. Agenten, Dokumente und Logs bleiben in Ihrem Perimeter, angebunden an lokale Modell-Engines (vLLM, Ollama, LocalAI, TGI) oder an Cloud-APIs.</p>
+    <p>Budgets, Ausgabenlimits und Kosten pro Agent sollten zur Architektur gehören und nicht erst nach der ersten Rechnung dazukommen. Lesen Sie, <a class="inline" href="/de/produkt">was TakeAny.AI auf dem Host steuert</a>, wie <a class="inline" href="/en/docs">Architektur und Zugriffsmodell mit Rollen pro Ressource, SSO und SCIM (englisch)</a> aufgebaut sind oder <a class="inline" href="/de/was-uns-unterscheidet">was uns von Plattformen für Workflow-Automatisierung unterscheidet</a>.</p>
+  </div>
+
+  <div class="related">
+    <h3>Weitere Artikel</h3>
+    <div class="related-grid">
+      <a class="related-card" href="/de/blog/digitale-souveraenitaet-ki">
+        <span class="rk">Digitale Souveränität</span>
+        <h4>Praxisleitfaden: souveräne KI im eigenen Unternehmen aufbauen</h4>
+        <p>Wie Hyperscaler und der US CLOUD Act Ihre Geschäftsgeheimnisse angreifbar machen und warum sich LLMs on-premise langfristig auszahlen.</p>
+        <span class="rd">Weiterlesen →</span>
+      </a>
+      <a class="related-card" href="/de/blog">
+        <span class="rk">TakeAny.AI Blog</span>
+        <h4>Alle Artikel</h4>
+        <p>Souveränität, Kosten und Agentenarchitektur: Praxiswissen für Teams, die belastbare KI-Umgebungen aufbauen.</p>
+        <span class="rd">Zum Blog →</span>
+      </a>
+    </div>
+  </div>
+
+</article>
+
+<section class="cta-strip plum">
+  <div class="container cta-grid">
+    <h2>Alles verstärken. <strong>Bei nichts Abstriche machen</strong></h2>
+    <p class="sub">Die Agenten bekommen die Leistung. Die Schlüssel behalten Sie.</p>
+    <div class="cta-bts">
+      <a class="btn btn-lg ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Sprechen Sie mit uns</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top" style="grid-template-columns:1.25fr 1fr 1.35fr 0.9fr">
+      <div class="foot-brand">
+        <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" height="36px" hint-size="189px,36px"></x-import></a>
+        <details class="lang-picker" style="position:relative;margin-top:14px;width:max-content">
+          <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--ink);padding:6px 0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.9 8h12.2"></path><path d="M8 1.8c1.7 1.7 2.6 3.8 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.8Z"></path></svg><span>Deutsch</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;opacity:.7"><path d="M3 4.8 6 7.8l3-3"></path></svg></summary>
+          <div role="group" aria-label="Sprache" style="position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;min-width:168px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column">
+            <a href="/en/blog/true-cost-of-llm" hreflang="en" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">English</a>
+            <a href="/de/blog/llm-kosten-fuer-unternehmen" hreflang="de" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-3)">Deutsch<span style="font-size:11px;font-family:var(--font-mono)">✓</span></a>
+            <a href="/pl/blog/koszt-llm-dla-firm" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
+          </div>
+        </details>
+        <p>Die Steuerungsebene für KI-Agenten. Läuft auf Ihrer Infrastruktur.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Produkt</h6>
+        <ul>
+          <li><a href="/de/produkt">Überblick</a></li>
+          <li><a href="/de/anwendungsfaelle">Anwendungsfälle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-sovereignty">Souveränität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#stack">Sicherheit</a></li>
+          <li><a href="/de/was-uns-unterscheidet#identity-access">Zugriff &amp; Identität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-cost">Kostenkontrolle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-model-freedom">Freie Modellwahl</a></li>
+          <li><a href="/de/preise">Preise</a></li>
+          <li><a href="/de/was-uns-unterscheidet">Was uns unterscheidet</a></li>
+          <li><a href="/de/n8n-alternative">TakeAny.AI vs. n8n</a></li>
+          <li><a href="/de/dify-alternative">TakeAny.AI vs. Dify.ai</a></li>
+          <li><a href="/de/flowise-langflow-alternative">TakeAny.AI vs. Flowise / Langflow</a></li>
+          <li><a href="/de/lindy-alternative">TakeAny.AI vs. Lindy.ai</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Anwendungsfälle</h6>
+        <ul>
+          <li><a href="/de/anwendungsfaelle/voicebot-mit-wissensdatenbank">Voicebot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">Chatbot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">KI unter eigener Marke (White Label)</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Antworten auf Ausschreibungen automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI für gewachsene ERP- und CRM-Systeme</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Prozesse mit Skripten auf eigenen Servern automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus">Sichere KI-Plattform auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Wahl des Modells</a></li>
+          <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Loslegen</h6>
+        <ul>
+          <li><a href="/de/starten">Loslegen</a></li>
+          <li><a href="/en/docs">Doku</a></li>
+          <li><a href="/de/blog">Blog</a></li>
+          <li><a href="/de/starten#talk">Sprechen Sie mit uns</a></li>
+          <li><a href="/de/partner">Partnerschaft</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin:8px 0 28px;min-height:64px;background:var(--surface-plum);border-radius:14px;padding:10px 12px 10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+      <img src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-butter.svg" alt="TakeAny.AI" width="137" height="26" style="height:26px;width:auto;display:block">
+      <span style="width:1px;height:28px;background:rgba(255,255,255,.2)"></span>
+      <div style="position:relative;flex:1 1 360px;min-width:0">
+        <button type="button" onClick="{{ abToggle }}" aria-expanded="{{ abOpenStr }}" style="width:100%;max-width:640px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#fff;font-size:14.5px;cursor:pointer;text-align:left">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-on-plum-muted);white-space:nowrap">KI einsetzen für</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ abCur.full }}</span>
+          <span style="color:var(--text-on-plum-muted)">{{ abCaret }}</span>
+        </button>
+        <ul style="display:{{ abListDisplay }};position:absolute;left:0;bottom:52px;width:100%;max-width:640px;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;z-index:30">
+          <sc-for list="{{ abItems }}" as="it" hint-placeholder-count="5">
+            <li style="border-bottom:1px solid var(--line)"><a href="{{ it.href }}" onClick="{{ it.pick }}" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:baseline;min-height:52px;padding:14px 18px;color:var(--ink);text-decoration:none;background:{{ it.bg }}" style-hover="background:var(--ube-lavender-50)"><span style="font-size:15px;line-height:1.35">{{ it.full }}</span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+      <a class="btn btn-accent" href="/de/starten#form" style="margin-left:auto">Ihre KI-Idee umsetzen <span class="arrow">→</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TakeAny.AI</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/de/rechtliches#privacy">Datenschutz</a> · <a href="/de/rechtliches#terms">AGB</a> · <a href="/de/rechtliches#dpa">AVV</a> · <a href="#" data-cookie-settings="">Cookie-Einstellungen</a></span>
+    </div>
+  </div>
+</footer>
+
+<a id="backTop" href="#" aria-label="Nach oben" title="Nach oben" style="position:fixed;right:22px;bottom:28px;z-index:70;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--muted);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease,color 160ms ease,border-color 160ms ease" onMouseEnter="this.style.color='var(--ink)';this.style.borderColor='var(--ink)'" onMouseLeave="this.style.color='var(--muted)';this.style.borderColor='var(--line)'"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5"></path><path d="M3 6.3 7 2.3l4 4"></path></svg></a>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return { ...this.__rv0(), ...this.__ab() }; }
+  __ab() {
+    const L = [
+          { n: '01', full: 'RAG auf Dokumenten, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Aus Ihren GPU-Servern eine kontrollierte KI-Plattform machen', href: '/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus' },
+          { n: '03', full: 'Agenten ins ERP lassen, auch wenn es alt ist und keine API hat', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei wechseln, Open-Weight gegen Frontier antreten lassen', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'KI unter eigener Marke an Ihre Kunden verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
+        ];
+    const ab = this.state.ab || 0, open = !!this.state.abOpen;
+    return {
+      abCur: L[ab], abOpenStr: open ? 'true' : 'false', abCaret: open ? '▴' : '▾', abListDisplay: open ? 'block' : 'none',
+      abToggle: () => this.setState(s => ({ abOpen: !s.abOpen })),
+      abItems: L.map((x, k) => ({ ...x, bg: x.hl ? 'var(--ube-lavender-100)' : k === ab ? 'var(--ube-lavender-50)' : '#fff', pick: () => this.setState({ ab: k, abOpen: false }) }))
+    };
+  }
+  state = { navOpen: false };
+  componentDidMount() {
+    document.documentElement.lang = 'de';
+    document.body.classList.add('blog');
+  }
+  __rv0() {
+    const navOpen = this.state.navOpen;
+    return {
+      toggleMobileNav: () => this.setState(s => ({ navOpen: !s.navOpen })),
+      mobileMenuStyle: { opacity: navOpen ? 1 : 0, pointerEvents: navOpen ? 'auto' : 'none' }
+    };
+  }
+}
+</script>
+</body>
+</html>

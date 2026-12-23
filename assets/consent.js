@@ -8,6 +8,7 @@
 
   var KEY = 'takeany-consent-v1';
   var PL = (document.documentElement.lang || 'en').toLowerCase().indexOf('pl') === 0;
+  var DE = (document.documentElement.lang || 'en').toLowerCase().indexOf('de') === 0;
 
   var T = PL ? {
     badge: 'RODO',
@@ -26,6 +27,23 @@
     catNeedState: 'Zawsze aktywne',
     catStats: 'Analityczne',
     catStatsBody: 'Google Analytics 4 — zbiorcze statystyki odwiedzin. HubSpot — analityka i CRM: odwiedziny stron i powiązanie z formularzem kontaktowym. Domyślnie wyłączone.'
+  } : DE ? {
+    badge: 'DSGVO',
+    title: 'Ihre Privatsphäre ist uns wichtig',
+    body: 'Wir verwenden notwendige Cookies, damit die Website funktioniert. Mit Ihrer Einwilligung nutzen wir außerdem Analysedienste, um zu verstehen, wie die Website genutzt wird. Werbe- oder Tracking-Cookies setzen wir nicht ein.',
+    more: 'Cookie-Richtlinie',
+    moreHref: '/de/rechtliches#cookies',
+    reject: 'Optionale ablehnen',
+    accept: 'Alle akzeptieren',
+    settings: 'Einstellungen',
+    save: 'Auswahl speichern',
+    back: 'Zurück',
+    panelTitle: 'Cookie-Einstellungen',
+    catNeed: 'Notwendig',
+    catNeedBody: 'Sitzung, Anmeldung und Schutz vor CSRF. Für den Betrieb der Website erforderlich und nicht abschaltbar.',
+    catNeedState: 'Immer aktiv',
+    catStats: 'Analyse',
+    catStatsBody: 'Google Analytics 4: zusammengefasste Besuchsstatistik. HubSpot: Analyse und CRM, Seitenbesuche verknüpft mit Kontaktanfragen. Standardmäßig ausgeschaltet.'
   } : {
     badge: 'GDPR',
     title: 'We value your privacy',
@@ -203,7 +221,7 @@
   window.__takeanyEvents = 1;
   function ev(name, p) { if (typeof window.gtag === 'function') window.gtag('event', name, p || {}); }
   function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
-  var CONTACT = /\/(get-started|pl\/zacznij)(\b|#|$)/;
+  var CONTACT = /\/(get-started|pl\/zacznij|de\/starten)(\b|#|$)/;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
