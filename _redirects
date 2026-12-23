@@ -10,7 +10,7 @@
 /de/partner  /de/partner.html  200
 /de/rechtliches  /de/rechtliches.html  200
 /de/anwendungsfaelle  /de/anwendungsfaelle.html  200
-/de/anwendungsfaelle/voicebot-mit-wissensdatenbank  /de/anwendungsfaelle/voicebot-mit-wissensdatenbank.html  200
+/de/anwendungsfaelle/ki-telefonassistent  /de/anwendungsfaelle/ki-telefonassistent.html  200
 /de/anwendungsfaelle/chatbot-mit-wissensdatenbank  /de/anwendungsfaelle/chatbot-mit-wissensdatenbank.html  200
 /de/anwendungsfaelle/rag-on-premise  /de/anwendungsfaelle/rag-on-premise.html  200
 /de/anwendungsfaelle/white-label-ki  /de/anwendungsfaelle/white-label-ki.html  200
@@ -18,7 +18,7 @@
 /de/anwendungsfaelle/ki-agenten-entwickeln  /de/anwendungsfaelle/ki-agenten-entwickeln.html  200
 /de/anwendungsfaelle/ki-fuer-erp-und-crm  /de/anwendungsfaelle/ki-fuer-erp-und-crm.html  200
 /de/anwendungsfaelle/prozessautomatisierung-on-premise  /de/anwendungsfaelle/prozessautomatisierung-on-premise.html  200
-/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus  /de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus.html  200
+/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus  /de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus.html  200
 /de/anwendungsfaelle/freie-modellwahl-llm  /de/anwendungsfaelle/freie-modellwahl-llm.html  200
 /de/n8n-alternative  /de/n8n-alternative.html  200
 /de/dify-alternative  /de/dify-alternative.html  200

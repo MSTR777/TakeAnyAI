@@ -260,10 +260,10 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 
         <h3>§ 2. Servicemodell &amp; technische Architektur</h3>
         <ol class="lvl1">
-          <li>Die Software TakeAny.AI wird als SaaS, selbst gehostet oder air-gapped on-premise bereitgestellt (eine einzelne Go-Binärdatei mit lokaler Datenbank <code>takeany.sqlite3</code>).</li>
+          <li>Die Software TakeAny.AI wird als SaaS, selbst gehostet oder air-gapped on-premise bereitgestellt (eine einzelne Go-Binary mit lokaler Datenbank <code>takeany.sqlite3</code>).</li>
           <li>Abrechnungsmodell:
             <ul class="lvl2">
-              <li>Die Nutzung wird anhand abgeschlossener Agentenläufe gemessen und abgerechnet. Ein abgeschlossener Lauf zählt als 1 Ausführungseinheit, unabhängig von internen Denkschleifen oder Schritten der Tool-Ausführung.</li>
+              <li>Die Nutzung wird anhand abgeschlossener Agentenläufe gemessen und abgerechnet. Ein abgeschlossener Lauf zählt als 1 Ausführungseinheit, unabhängig von internen Reasoning-Schleifen oder Schritten der Tool-Ausführung.</li>
               <li>Die Software folgt strikt dem Modell Bring Your Own Key (BYOK) mit 0 % Token-Aufschlag. Kunden binden eigene LLM-API-Schlüssel (OpenAI, Anthropic) oder lokale Inferenz-Backends (vLLM, Ollama) an. Der Betreiber berechnet keinen Aufschlag auf LLM-Rechenleistung.</li>
             </ul>
           </li>
@@ -372,7 +372,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
             <a href="/pl/dokumenty-prawne" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
           </div>
         </details>
-        <p>Die Steuerungsebene für KI-Agenten. Läuft auf Ihrer Infrastruktur.</p>
+        <p>Die Control Plane für KI-Agenten. Auf Ihrer Infrastruktur.</p>
       </div>
       <div class="foot-col">
         <h6>Produkt</h6>
@@ -395,16 +395,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="foot-col">
         <h6>Anwendungsfälle</h6>
         <ul>
-          <li><a href="/de/anwendungsfaelle/voicebot-mit-wissensdatenbank">Voicebot mit Ihrer Wissensdatenbank</a></li>
-          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">Chatbot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-telefonassistent">KI-Telefonassistent und Voicebot</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">KI-Chatbot mit Wissensdatenbank</a></li>
           <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
-          <li><a href="/de/anwendungsfaelle/white-label-ki">KI unter eigener Marke (White Label)</a></li>
-          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Antworten auf Ausschreibungen automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">White-Label-KI unter Ihrer Marke</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Ausschreibungen mit KI bearbeiten</a></li>
           <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
-          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI für gewachsene ERP- und CRM-Systeme</a></li>
-          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Prozesse mit Skripten auf eigenen Servern automatisieren</a></li>
-          <li><a href="/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus">Sichere KI-Plattform auf eigenen GPUs</a></li>
-          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Wahl des Modells</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI-Agenten für ERP und CRM</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Workflow-Automatisierung auf eigenen Servern</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus">Lokale LLMs auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Modellwahl</a></li>
           <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
         </ul>
       </div>
@@ -414,7 +414,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <li><a href="/de/starten">Loslegen</a></li>
           <li><a href="/en/docs">Doku</a></li>
           <li><a href="/de/blog">Blog</a></li>
-          <li><a href="/de/starten#talk">Sprechen Sie mit uns</a></li>
+          <li><a href="/de/starten#talk">Kontakt aufnehmen</a></li>
           <li><a href="/de/partner">Partnerschaft</a></li>
         </ul>
       </div>
@@ -448,11 +448,11 @@ class Component extends DCLogic {
   renderVals() { return { ...this.__rv0(), ...this.__ab() }; }
   __ab() {
     const L = [
-          { n: '01', full: 'RAG auf Dokumenten, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
-          { n: '02', full: 'Aus Ihren GPU-Servern eine kontrollierte KI-Plattform machen', href: '/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus' },
-          { n: '03', full: 'Agenten ins ERP lassen, auch wenn es alt ist und keine API hat', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
-          { n: '04', full: 'LLMs frei wechseln, Open-Weight gegen Frontier antreten lassen', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
-          { n: '05', full: 'KI unter eigener Marke an Ihre Kunden verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '01', full: 'RAG für Dokumente, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Lokale LLMs auf Ihren GPU-Servern bereitstellen', href: '/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus' },
+          { n: '03', full: 'KI-Agenten ans ERP anbinden, auch ohne moderne API', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei kombinieren und wechseln, ohne Umbau', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'White-Label-KI unter Ihrer Marke verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
           { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
         ];
     const ab = this.state.ab || 0, open = !!this.state.abOpen;

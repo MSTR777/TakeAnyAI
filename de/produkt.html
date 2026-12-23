@@ -117,22 +117,22 @@ summary::-webkit-details-marker{display:none}
 .more-s:hover .more-l{color:var(--lit-deep)}
 @media (max-width:760px){.more-d,.sec-more{margin-top:24px!important}.more-d:not([open]) .more-p{-webkit-line-clamp:3}}
 </style>
-<title>TakeAny.AI Produkt: gesteuerte KI-Agenten auf Ihrer eigenen Infrastruktur</title>
-<meta name="description" content="So steuert TakeAny.AI LLM-Agenten auf dem Host: Rollen mit Freigaben pro Agent, Sicherheits-Firewalls in beide Richtungen, AES-256-GCM-Secrets, Firecracker-microVMs für Hilfsprozesse und 14 Audit-Log-Bereiche.">
+<title>KI-Agenten-Plattform: Funktionen &amp; Architektur | TakeAny.AI</title>
+<meta name="description" content="Architektur der KI-Agenten-Plattform TakeAny.AI: Orchestrierung, Guardrails, RBAC mit SSO und SCIM, verschlüsselte Secrets, microVMs und 14 Audit-Log-Bereiche.">
 <link rel="canonical" href="https://takeany.ai/de/produkt">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="TakeAny.AI Produkt: gesteuerte KI-Agenten auf Ihrer eigenen Infrastruktur">
-<meta property="og:description" content="So steuert TakeAny.AI LLM-Agenten auf dem Host: Rollen mit Freigaben pro Agent, Sicherheits-Firewalls in beide Richtungen, AES-256-GCM-Secrets, Firecracker-microVMs für Hilfsprozesse und 14 Audit-Log-Bereiche.">
+<meta property="og:title" content="KI-Agenten-Plattform: Funktionen &amp; Architektur | TakeAny.AI">
+<meta property="og:description" content="Architektur der KI-Agenten-Plattform TakeAny.AI: Orchestrierung, Guardrails, RBAC mit SSO und SCIM, verschlüsselte Secrets, microVMs und 14 Audit-Log-Bereiche.">
 <meta property="og:url" content="https://takeany.ai/de/produkt">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TakeAny.AI Produkt: gesteuerte KI-Agenten auf Ihrer eigenen Infrastruktur">
-<meta name="twitter:description" content="So steuert TakeAny.AI LLM-Agenten auf dem Host: Rollen mit Freigaben pro Agent, Sicherheits-Firewalls in beide Richtungen, AES-256-GCM-Secrets, Firecracker-microVMs für Hilfsprozesse und 14 Audit-Log-Bereiche.">
+<meta name="twitter:title" content="KI-Agenten-Plattform: Funktionen &amp; Architektur | TakeAny.AI">
+<meta name="twitter:description" content="Architektur der KI-Agenten-Plattform TakeAny.AI: Orchestrierung, Guardrails, RBAC mit SSO und SCIM, verschlüsselte Secrets, microVMs und 14 Audit-Log-Bereiche.">
 <meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
 <script type="application/ld+json">
 {
@@ -141,7 +141,7 @@ summary::-webkit-details-marker{display:none}
     {
       "@type": "WebPage",
       "url": "https://takeany.ai/de/produkt",
-      "name": "TakeAny.AI Produkt: gesteuerte KI-Agenten auf Ihrer eigenen Infrastruktur",
+      "name": "KI-Agenten-Plattform: Funktionen & Architektur | TakeAny.AI",
       "isPartOf": {
         "@id": "https://takeany.ai/#website"
       },
@@ -194,6 +194,53 @@ summary::-webkit-details-marker{display:none}
           "position": 2,
           "name": "Produkt",
           "item": "https://takeany.ai/de/produkt"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/de/produkt#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was gehört zu einer KI-Agenten-Plattform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fünf Bausteine: Orchestrierung der Agenten, kontrollierte Ausführung, Tools und Integrationen, Richtlinien mit Guardrails sowie Audit und Kostenkontrolle. TakeAny.AI bündelt sie in einer Konsole auf Ihrem eigenen Server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Systemvoraussetzungen hat TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Unterstützt TakeAny.AI Single Sign-on und Rollen aus Entra ID?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Die Anmeldung läuft über OpenID Connect, Konten und Gruppen kommen per SCIM 2.0 aus Entra ID oder einem anderen Verzeichnis. Welche Agenten, Daten und Dokumente eine Gruppe nutzen darf, legen Sie in TakeAny.AI fest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist MCP, und unterstützt TakeAny.AI das Protokoll?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Agenten Tools und Datenquellen ansprechen. TakeAny.AI bindet MCP-Server als Integrationen an. Für Aufrufe, die Daten ändern, können Sie eine Freigabe durch einen Menschen verlangen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Laufen Agenten in einer Sandbox?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Agenten selbst laufen auf dem Host, begrenzt durch Rechte, Guardrails und Limits. Drei riskante Hilfsprozesse laufen in isolierten Firecracker-microVMs: Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung."
+          }
         }
       ]
     }
@@ -413,11 +460,11 @@ summary::-webkit-details-marker{display:none}
 <header class="page-head has-ill" id="overview" data-screen-label="01 Overview">
   <div class="container page-head-grid">
     <span class="eyebrow"><span class="dot"></span>Produkt</span>
-    <h1>Eine fertige KI-Engine zum Einbauen <strong>in Ihre Software (100 % on-premise)</strong></h1>
-    <p class="lede">Sie bekommen die komplette TakeAny.AI-Engine (eine einzige Binärdatei) und binden sie per API in Ihre Plattform ein. So bringen Sie kostenpflichtige KI-Funktionen schneller zu Ihren Kunden, ohne Ihr bestehendes System umzubauen.</p>
+    <h1>Die KI-Engine für Ihre Software: <strong>per API integriert, <span style="white-space:nowrap">on-premise</span> betrieben</strong></h1>
+    <p class="lede">TakeAny.AI kommt als eine einzige Binary, die Sie per API in Ihre Plattform integrieren. So bringen Sie kostenpflichtige KI-Funktionen schneller zu Ihren Kunden, ohne Ihr bestehendes System umzubauen.</p>
     <div class="head-cta">
       <a class="btn btn-primary btn-lg" href="/en/docs">Doku öffnen <span class="arrow">→</span></a>
-      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Sprechen Sie mit uns</a>
+      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Kontakt aufnehmen</a>
     </div>
     <figure class="ill-fig hero-ill">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -442,7 +489,7 @@ summary::-webkit-details-marker{display:none}
       <text class="lbl-lit" x="44" y="129">IHR SERVER · LINUX + KVM</text>
       <rect class="panel" x="36" y="154" width="448" height="52" rx="10"></rect>
       <text class="val" x="56" y="188">TakeAny.AI</text>
-      <text class="mono-sm" x="464" y="185" text-anchor="end">EINE BINÄRDATEI · GO · SQLITE</text>
+      <text class="mono-sm" x="464" y="185" text-anchor="end">EINE BINARY · GO · SQLITE</text>
       <rect class="panel-2" x="36" y="222" width="140" height="88" rx="10"></rect>
       <use href="#pie-orch" class="pic" x="52" y="236" width="28" height="28"></use>
       <text class="mono-sm" x="52" y="284">01</text><text class="lbl-ink" x="52" y="300" style="font-size:12px">ORCHESTRIERUNG</text>
@@ -483,7 +530,7 @@ summary::-webkit-details-marker{display:none}
 <rect class="panel-2" x="16" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="65" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">CHAT</text><path class="link" d="M65 38V60"></path><rect class="node" x="63.5" y="58.5" width="3" height="3"></rect>
 <rect class="panel-2" x="121.33333333333333" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="170" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">WEBWIDGET</text><path class="link" d="M170 38V60"></path><rect class="node" x="168.5" y="58.5" width="3" height="3"></rect>
 <rect class="panel-2" x="226.66666666666666" y="12" width="97.33333333333333" height="26" rx="13"></rect><text class="lbl-ink" x="275" y="29" text-anchor="middle" style="font-size:9.5px;letter-spacing:.08em">API</text><path class="link" d="M275 38V60"></path><rect class="node" x="273.5" y="58.5" width="3" height="3"></rect>
-<rect class="panel" x="20" y="60" width="300" height="30" rx="8"></rect><text class="val" x="32" y="81" style="font-size:16px">TakeAny.AI</text><text class="mono-sm" x="308" y="79" text-anchor="end" style="font-size:8.5px;letter-spacing:.08em">EINE BINÄRDATEI · GO · SQLITE</text>
+<rect class="panel" x="20" y="60" width="300" height="30" rx="8"></rect><text class="val" x="32" y="81" style="font-size:16px">TakeAny.AI</text><text class="mono-sm" x="308" y="79" text-anchor="end" style="font-size:8.5px;letter-spacing:.08em">EINE BINARY · GO · SQLITE</text>
 <rect class="panel-2" x="20" y="98" width="146" height="30" rx="7"></rect><use href="#pie-orch" class="pic" x="28" y="105" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="52" y="116.5" style="font-size:9.5px;letter-spacing:.06em">ORCHESTRIERUNG</text>
 <rect class="panel-2" x="174" y="98" width="146" height="30" rx="7"></rect><use href="#pie-exec" class="pic" x="182" y="105" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="206" y="116.5" style="font-size:9.5px;letter-spacing:.06em">AUSFÜHRUNG</text>
 <rect class="panel-2" x="20" y="134" width="146" height="30" rx="7"></rect><use href="#pie-tools" class="pic" x="28" y="141" width="16" height="16" style="stroke-width:2"></use><text class="lbl-ink" x="52" y="152.5" style="font-size:9.5px;letter-spacing:.06em">TOOLS</text>
@@ -516,7 +563,7 @@ summary::-webkit-details-marker{display:none}
       <span class="section-num">Steuerungsebenen</span>
       <h2>Fünf Ebenen, <strong>eine Konsole</strong></h2>
     </header>
-    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Agenten, Schutzmechanismen und Logs verwalten Sie in einer Oberfläche. Jede Ebene hat ihren eigenen Bereich und ihr eigenes Ereignisprotokoll. So sehen Sie schnell, was passiert ist und warum.</p>
+    <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Agenten, Guardrails und Logs verwalten Sie in einer Oberfläche. Jede Ebene hat ihren eigenen Bereich und ihr eigenes Ereignisprotokoll. So sehen Sie schnell, was passiert ist und warum.</p>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ planesSet0 }}" aria-pressed="{{ planesActive0 }}" style="{{ planesBtn0 }}">
@@ -583,7 +630,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ planesActive2 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Ebene 03 · Tools</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tool-Profile und Integrationen unter Kontrolle des Hosts.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Tool-Profile und Integrationen, zentral kontrolliert.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Tools wie Websuche, Browsersteuerung oder das Lesen von Webseiten richten Sie einmal als Profil ein und weisen sie den gewünschten Agenten zu. Integrationen wie SSH werden von Skripten und Workflows genutzt. Ein Agent mit vielen Tools lädt nur die, die eine Anfrage braucht, gefunden nach Stichwort und Bedeutung, in jeder Sprache. Der Agent bekommt eine Beschreibung des Tools, kein Passwort und keinen Schlüssel. Wie weit sein Zugriff reicht, entscheiden also Sie.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
@@ -597,11 +644,11 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ planesActive3 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Ebene 04 · Richtlinien</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Netzwerkfilter, Firewall-Prüfung, Sandbox-Regeln.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Netzwerkfilter, Guardrails, Sandbox-Regeln.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Der gesamte Netzwerkverkehr der Gastsysteme läuft über einen vom Host kontrollierten Proxy. Domainregeln arbeiten mit Default-Allow oder Default-Deny, und <code>host.internal</code> stellt nur die Routen bereit, die Sie freigeben.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
-            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>LLM-Sicherheits-Firewalls in beide Richtungen</span></li>
+            <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Guardrails für Ein- und Ausgaben</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Ausgehender Verkehr per Default-Allow oder Default-Deny</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Temporäre, eng begrenzte Zugangsdaten für jeden Aufruf</span></li>
           </ul></div>
@@ -632,10 +679,10 @@ summary::-webkit-details-marker{display:none}
         <span class="when">01 · Runtime</span>
         <details class="exp" style="display:flex;flex-direction:column;gap:14px">
           <summary class="exp-sum" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;cursor:pointer;list-style:none">
-            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Eine Binärdatei, keine externen Dienste</h3>
+            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Eine Binary, keine externen Dienste</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine einzelne Go-Binärdatei ohne cgo, Message Broker oder externen Cache. Deployment auf einem Linux-Host mit <code>/dev/kvm</code>.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine einzelne Go-Binary ohne cgo, Message Broker oder externen Cache. Deployment auf einem Linux-Host mit <code>/dev/kvm</code>.</p>
         </details>
       </div>
       <div class="why-card" style="display:flex;flex-direction:column;gap:14px">
@@ -692,7 +739,7 @@ summary::-webkit-details-marker{display:none}
         <span class="when">07 · Governance</span>
         <details class="exp" style="display:flex;flex-direction:column;gap:14px">
           <summary class="exp-sum" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;cursor:pointer;list-style:none">
-            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Rollen, SSO-Gruppen und Schutzmechanismen an jeder Schnittstelle</h3>
+            <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">Rollen, SSO-Gruppen und Guardrails an jeder Schnittstelle</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
           <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">Rollen für konkrete Ressourcen, Gruppen aus Entra ID oder einem anderen OIDC-Anbieter, SCIM-Provisionierung, OPA-Richtlinien sowie Eingangs- und Ausgangsprüfung an jeder Schnittstelle.</p>
@@ -717,7 +764,7 @@ summary::-webkit-details-marker{display:none}
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-sec"></use></svg><span>Compliance und Sicherheit</span></span>
-      <h2>Handfeste Unterstützung <strong>bei DSGVO und EU AI Act</strong></h2>
+      <h2>Konkrete Mechanismen <strong>für DSGVO und EU AI Act</strong></h2>
     </header>
     <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Zwei Filter begleiten jedes Gespräch: Der Eingangsfilter stoppt Versuche, den Agenten zu kapern (Prompt Injection), bevor der Inhalt das Modell erreicht. Der Ausgangsfilter maskiert erkannte personenbezogene Daten wie Ausweis- oder Kontonummern. Rollen und Zugriffsrechte für einzelne Agenten und Wissensdatenbanken regeln, wer was nutzen darf. Schlüssel, Regeln und Logs bleiben auf Ihrem Server. Der Filter senkt das Risiko, eine Zertifizierung ist er nicht.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
@@ -761,7 +808,7 @@ summary::-webkit-details-marker{display:none}
               <div class="bar"><i></i><i></i><i></i><span class="u">guardrails · catalog</span></div>
               <img src="/assets/docs/guardrails-catalog.png" alt="Der Katalog der Schutzmechanismen in TakeAny.AI: ein Eingangsfilter und ein Filter für personenbezogene Daten am Ausgang" loading="lazy">
             </div>
-            <figcaption><span class="fc-tag">Schutzmechanismen</span><span>Eingangsfilter (Wolf Defender, LLM-Judge oder Klassifikator) und ein Filter für personenbezogene Daten am Ausgang. Einmal angelegt, weisen Sie sie den Kanälen des Agenten zu.</span></figcaption>
+            <figcaption><span class="fc-tag">Guardrails</span><span>Eingangsfilter (Wolf Defender, LLM-Judge oder Klassifikator) und ein Filter für personenbezogene Daten am Ausgang. Einmal angelegt, weisen Sie sie den Kanälen des Agenten zu.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Die Prüfung läuft, bevor die Nachricht das Modell des Agenten erreicht. Sichere Inhalte gehen durch, unsichere stoppen die Anfrage, und der Nutzer erhält die Ablehnung, die Sie formuliert haben. Eine fehlgeschlagene Prüfung wird nicht stillschweigend übergangen: Im Zweifel wird blockiert.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
@@ -776,7 +823,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ securityActive1 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Sicherheit 02</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Datenherkunft ohne eigenes Dokumentationsprojekt.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Nachvollziehbarkeit ohne eigenes Dokumentationsprojekt.</h3>
           <figure class="showcase" style="margin:8px 0 0">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">settings · access</span></div>
@@ -793,7 +840,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ securityActive2 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Sicherheit 03</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Alles Sensible bleibt auf dem Host.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Secrets bleiben auf Ihrem Server.</h3>
           <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>API-Schlüssel der Anbieter und Secrets der Integrationen bleiben auf dem Host</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Secrets verschlüsselt gespeichert und durch einen Master-Key geschützt</span></li>
@@ -830,7 +877,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ securityActive5 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Sicherheit 06</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Geschwärzt, bevor es beim Empfänger ankommt.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Geschwärzt, bevor die Antwort ausgeliefert wird.</h3>
           <figure class="showcase" style="margin:8px 0 0">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">agents · security</span></div>
@@ -1021,7 +1068,7 @@ summary::-webkit-details-marker{display:none}
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Kosten</span></span>
       <h2>Planbare Kosten <strong>ohne versteckte Gebühren (0 % Step Tax)</strong></h2>
     </header>
-    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Viele Plattformen berechnen jeden Schritt eines Agenten. Bei TakeAny.AI zahlen Sie für die erledigte Aufgabe, egal wie viele Schritte sie gebraucht hat. Modelle binden Sie mit eigenen API-Schlüsseln ohne Zwischenmarge an (BYOK) oder betreiben sie lokal.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Viele Plattformen berechnen jeden Schritt eines Agenten. Bei TakeAny.AI zahlen Sie pro abgeschlossenem Lauf, unabhängig von der Zahl der Schritte. Modelle binden Sie mit eigenen API-Schlüsseln ohne Aufschlag an (BYOK) oder betreiben sie lokal.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ costSet0 }}" aria-pressed="{{ costActive0 }}" style="{{ costBtn0 }}">
@@ -1057,7 +1104,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ costActive0 }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Kosten 01</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Wissen Sie es vor der Buchhaltung.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Kosten kennen, bevor die Rechnung kommt.</h3>
           <figure class="showcase" style="margin:0 0 8px">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">budget · llm token spent</span></div>
@@ -1111,7 +1158,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ costActive4 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Kosten 05</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">In Agentenschleifen verschwinden Budgets.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Begrenzte Agentenschleifen, begrenzte Kosten.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Jeder Agent hat ein Limit für die Runden zwischen Modell und Tool, danach stoppt er. Wird eine festgelegte Schwelle überschritten, wird der Kontext automatisch komprimiert. Ein langes Gespräch wächst so nicht endlos.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
@@ -1120,7 +1167,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ costActive5 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Kosten 06</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Limits setzen Sie selbst, statt sie auf der Rechnung zu entdecken.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Reasoning-Tokens von Anfang an begrenzen.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Reasoning-Tokens werden wie Ausgabe-Tokens abgerechnet. Pro Agent legen Sie die Reasoning-Stufe und die maximale Zahl der Antwort-Tokens fest, mit einem Standardwert für die ganze Installation.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
@@ -1135,9 +1182,9 @@ summary::-webkit-details-marker{display:none}
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-mdl"></use></svg><span>Modelle</span></span>
-      <h2>Jedes Modell. Lokal oder gehostet. <strong>Eine Zeile in der Konfiguration</strong></h2>
+      <h2>Jedes LLM. Lokal oder gehostet. <strong>Eine Zeile in der Konfiguration</strong></h2>
     </header>
-    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">TakeAny.AI arbeitet mit jedem OpenAI-kompatiblen Modell, in der Cloud und lokal, zum Beispiel über Ollama oder vLLM. Offene Modelle halten bei vielen Aufgaben mit geschlossenen mit. Daten im Haus zu behalten heißt also nicht, schlechtere Ergebnisse zu akzeptieren.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">TakeAny.AI arbeitet mit jedem OpenAI-kompatiblen Modell, in der Cloud und lokal, zum Beispiel über Ollama oder vLLM. Offene Modelle halten bei vielen Aufgaben mit geschlossenen mit. Lokale Modelle bedeuten also nicht automatisch schlechtere Ergebnisse.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
       <div class="tab-rail">
         <button type="button" onClick="{{ modelsSet0 }}" aria-pressed="{{ modelsActive0 }}" style="{{ modelsBtn0 }}">
@@ -1193,7 +1240,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ modelsActive2 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Modelle 03</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Vorher geplant, nicht nachts um zwei improvisiert.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Failover planen, nicht improvisieren.</h3>
           <p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Einen zweiten Anbieter richten Sie in Ruhe ein, bevor Sie ihn brauchen. Fällt der erste aus, weisen Sie dem Agenten das andere Modell zu, statt mitten in der Störung zu improvisieren.</p>
         </div>
       </sc-if>
@@ -1284,7 +1331,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ blocksActive0 }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Modul 01</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Mitarbeitende sprechen in einem Fenster mit den Agenten.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Ein Chat für alle freigegebenen Agenten.</h3>
           <figure class="showcase" style="margin:0 0 8px">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">chat · sessions</span></div>
@@ -1335,7 +1382,7 @@ summary::-webkit-details-marker{display:none}
       <sc-if value="{{ blocksActive3 }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Modul 04</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Der Agent liefert Ergebnisse und Hinweise von selbst.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Der Agent meldet sich, wenn es etwas gibt.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Fertige Berichte, Warnungen und Antworten landen im Posteingang des Empfängers, mit Zähler für Ungelesenes im Menü. Niemand muss beim Agenten nach dem Stand einer Aufgabe fragen.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
@@ -1551,7 +1598,7 @@ summary::-webkit-details-marker{display:none}
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Beobachtbarkeit</span></span>
-      <h2>Jedes Ereignis protokolliert, <strong>abfragbar pro Ressource</strong></h2>
+      <h2>Jedes Ereignis protokolliert, <strong>filterbar pro Ressource</strong></h2>
     </header>
     <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Die Logs sind in Bereiche gegliedert und lassen sich nach Datum, Agent, Sitzung und Status filtern. Der Token-Verbrauch wird gesondert im Bereich Budget ausgewertet.</p>
     <div class="tab-row">
@@ -1582,7 +1629,7 @@ summary::-webkit-details-marker{display:none}
         </button>
         <button type="button" onClick="{{ obsSet6 }}" aria-pressed="{{ obsActive6 }}" style="{{ obsBtn6 }}">
           <span style="{{ obsIco6 }}">07</span>
-          <span style="text-align:left">Schutzmechanismen</span>
+          <span style="text-align:left">Guardrails</span>
         </button>
         <button type="button" onClick="{{ obsSet7 }}" aria-pressed="{{ obsActive7 }}" style="{{ obsBtn7 }}">
           <span style="{{ obsIco7 }}">08</span>
@@ -1712,7 +1759,7 @@ summary::-webkit-details-marker{display:none}
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-prem"></use></svg><span>Deployment</span></span>
-      <h2>Eine Architektur, <strong>die Ihre IT nicht zusätzlich belastet</strong></h2>
+      <h2>Eine Architektur, <strong>die im Betrieb schlank bleibt</strong></h2>
     </header>
     <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">TakeAny.AI ist eine einzelne ausführbare Datei mit lokaler Datenbank auf einem Linux-Server. Ein Container-Cluster ist nicht nötig. Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung laufen in isolierten microVMs, und Installation und Updates sind offline aus einem signierten Paket möglich.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="sec-grid sec-grid-2" style="margin-top:0">
@@ -1756,7 +1803,7 @@ summary::-webkit-details-marker{display:none}
         </ul>
       </div>
     </div>
-    <p style="margin-top:24px;font-size:15px;color:var(--muted);max-width:60ch">Die Voraussetzungen nennen wir klar und vorab. Eine gescheiterte Installation ist ein verlorener Kunde, eine ehrliche Liste nicht.</p>
+    <p style="margin-top:24px;font-size:15px;color:var(--muted);max-width:60ch">Die Voraussetzungen nennen wir klar und vorab. So gibt es bei der Installation keine Überraschungen.</p>
   </div>
 </section>
 
@@ -1771,7 +1818,7 @@ summary::-webkit-details-marker{display:none}
         <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">01</span>
         <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Umgebung und Ausführung</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Einzelne Binärdatei<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">GO</sup></span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Einzelne Binary<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">GO</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Lokale Datenbank<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">SQLITE</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Isolation<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">FIRECRACKER</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Offline-Installation</span>
@@ -1809,12 +1856,36 @@ summary::-webkit-details-marker{display:none}
   </div>
 </section>
 
+<style id="faq-de-css">
+#faq-de .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-de details{border-bottom:1px solid var(--line)}
+#faq-de summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-de summary::-webkit-details-marker{display:none}
+#faq-de summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-de .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-de .pl::before,#faq-de .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-de .pl::after{transform:rotate(90deg)}
+#faq-de details[open] .pl::after{transform:rotate(0)}
+#faq-de details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+<section class="section" id="faq-de" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Häufige <strong>Fragen</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Was gehört zu einer KI-Agenten-Plattform?</h3><span class="pl" aria-hidden="true"></span></summary><p>Fünf Bausteine: Orchestrierung der Agenten, kontrollierte Ausführung, Tools und Integrationen, Richtlinien mit Guardrails sowie Audit und Kostenkontrolle. TakeAny.AI bündelt sie in einer Konsole auf Ihrem eigenen Server.</p></details>
+<details><summary><h3>Welche Systemvoraussetzungen hat TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben.</p></details>
+<details><summary><h3>Unterstützt TakeAny.AI Single Sign-on und Rollen aus Entra ID?</h3><span class="pl" aria-hidden="true"></span></summary><p>Ja. Die Anmeldung läuft über OpenID Connect, Konten und Gruppen kommen per SCIM 2.0 aus Entra ID oder einem anderen Verzeichnis. Welche Agenten, Daten und Dokumente eine Gruppe nutzen darf, legen Sie in TakeAny.AI fest.</p></details>
+<details><summary><h3>Was ist MCP, und unterstützt TakeAny.AI das Protokoll?</h3><span class="pl" aria-hidden="true"></span></summary><p>Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Agenten Tools und Datenquellen ansprechen. TakeAny.AI bindet MCP-Server als Integrationen an. Für Aufrufe, die Daten ändern, können Sie eine Freigabe durch einen Menschen verlangen.</p></details>
+<details><summary><h3>Laufen Agenten in einer Sandbox?</h3><span class="pl" aria-hidden="true"></span></summary><p>Die Agenten selbst laufen auf dem Host, begrenzt durch Rechte, Guardrails und Limits. Drei riskante Hilfsprozesse laufen in isolierten Firecracker-microVMs: Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="11 CTA">
   <div class="container cta-grid">
-    <div><h2>So fangen Sie an, <strong>Schritt für Schritt</strong></h2></div>
+    <div><h2>In wenigen Schritten <strong>zum ersten KI-Agenten</strong></h2></div>
     <div class="cta-bts">
       <a class="btn btn-lg ta-btn-light" href="/en/docs">Doku öffnen <span class="arrow">→</span></a>
-      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Sprechen Sie mit uns</a>
+      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Kontakt aufnehmen</a>
     </div>
   </div>
 </section>
@@ -1832,7 +1903,7 @@ summary::-webkit-details-marker{display:none}
             <a href="/pl/produkt" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
           </div>
         </details>
-        <p>Die Steuerungsebene für KI-Agenten. Läuft auf Ihrer Infrastruktur.</p>
+        <p>Die Control Plane für KI-Agenten. Auf Ihrer Infrastruktur.</p>
       </div>
       <div class="foot-col">
         <h6>Produkt</h6>
@@ -1855,16 +1926,16 @@ summary::-webkit-details-marker{display:none}
       <div class="foot-col">
         <h6>Anwendungsfälle</h6>
         <ul>
-          <li><a href="/de/anwendungsfaelle/voicebot-mit-wissensdatenbank">Voicebot mit Ihrer Wissensdatenbank</a></li>
-          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">Chatbot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-telefonassistent">KI-Telefonassistent und Voicebot</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">KI-Chatbot mit Wissensdatenbank</a></li>
           <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
-          <li><a href="/de/anwendungsfaelle/white-label-ki">KI unter eigener Marke (White Label)</a></li>
-          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Antworten auf Ausschreibungen automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">White-Label-KI unter Ihrer Marke</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Ausschreibungen mit KI bearbeiten</a></li>
           <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
-          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI für gewachsene ERP- und CRM-Systeme</a></li>
-          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Prozesse mit Skripten auf eigenen Servern automatisieren</a></li>
-          <li><a href="/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus">Sichere KI-Plattform auf eigenen GPUs</a></li>
-          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Wahl des Modells</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI-Agenten für ERP und CRM</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Workflow-Automatisierung auf eigenen Servern</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus">Lokale LLMs auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Modellwahl</a></li>
           <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
         </ul>
       </div>
@@ -1874,7 +1945,7 @@ summary::-webkit-details-marker{display:none}
           <li><a href="/de/starten">Loslegen</a></li>
           <li><a href="/en/docs">Doku</a></li>
           <li><a href="/de/blog">Blog</a></li>
-          <li><a href="/de/starten#talk">Sprechen Sie mit uns</a></li>
+          <li><a href="/de/starten#talk">Kontakt aufnehmen</a></li>
           <li><a href="/de/partner">Partnerschaft</a></li>
         </ul>
       </div>
@@ -1911,11 +1982,11 @@ class Component extends DCLogic {
   renderVals() { return { ...this.__rv0(), ...this.__ab() }; }
   __ab() {
     const L = [
-          { n: '01', full: 'RAG auf Dokumenten, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
-          { n: '02', full: 'Aus Ihren GPU-Servern eine kontrollierte KI-Plattform machen', href: '/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus' },
-          { n: '03', full: 'Agenten ins ERP lassen, auch wenn es alt ist und keine API hat', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
-          { n: '04', full: 'LLMs frei wechseln, Open-Weight gegen Frontier antreten lassen', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
-          { n: '05', full: 'KI unter eigener Marke an Ihre Kunden verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '01', full: 'RAG für Dokumente, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Lokale LLMs auf Ihren GPU-Servern bereitstellen', href: '/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus' },
+          { n: '03', full: 'KI-Agenten ans ERP anbinden, auch ohne moderne API', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei kombinieren und wechseln, ohne Umbau', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'White-Label-KI unter Ihrer Marke verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
           { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
         ];
     const ab = this.state.ab || 0, open = !!this.state.abOpen;

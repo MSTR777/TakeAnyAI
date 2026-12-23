@@ -387,14 +387,14 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 .page-head{border-bottom:0!important}
 .cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
 </style>
-<title>Was TakeAny.AI von anderen KI-Lösungen unterscheidet | TakeAny.AI</title>
-<meta name="description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<title>KI-Agenten-Plattformen im Vergleich | TakeAny.AI</title>
+<meta name="description" content="KI-Agenten-Plattformen im Vergleich: Lindy, Make, Dify, Flowise und n8n, lokale LLMs mit Ollama und RAG-Chats. Kriterien: Hosting, Sicherheit, Kosten.">
 <link rel="canonical" href="https://takeany.ai/de/was-uns-unterscheidet">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TakeAny.AI">
-<meta property="og:title" content="Was TakeAny.AI von anderen KI-Lösungen unterscheidet | TakeAny.AI">
-<meta property="og:description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<meta property="og:title" content="KI-Agenten-Plattformen im Vergleich | TakeAny.AI">
+<meta property="og:description" content="KI-Agenten-Plattformen im Vergleich: Lindy, Make, Dify, Flowise und n8n, lokale LLMs mit Ollama und RAG-Chats. Kriterien: Hosting, Sicherheit, Kosten.">
 <meta property="og:url" content="https://takeany.ai/de/was-uns-unterscheidet">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
@@ -402,7 +402,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TakeAny.AI vs. Orchestrierungsplattformen, Open-Weight-Modelle und RAG-Chats: die Marktübersicht">
-<meta name="twitter:description" content="TakeAny.AI im Vergleich mit Orchestrierungsplattformen (Lindy, Make, Dify, Flowise, n8n), Open-Weight-Modellen und Runnern (Ollama, Bielik, PLLuM) und Chat-/RAG-Ökosystemen: Hilfsprozesse in Firecracker-microVMs, Air-Gap-Modus und BYOK ohne Aufschlag.">
+<meta name="twitter:description" content="KI-Agenten-Plattformen im Vergleich: Lindy, Make, Dify, Flowise und n8n, lokale LLMs mit Ollama und RAG-Chats. Kriterien: Hosting, Sicherheit, Kosten.">
 <meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
 <script type="application/ld+json">
 {
@@ -494,6 +494,37 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           "position": 2,
           "name": "Was uns unterscheidet",
           "item": "https://takeany.ai/de/was-uns-unterscheidet"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/de/was-uns-unterscheidet#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Worauf sollte ich bei der Auswahl einer KI-Agenten-Plattform achten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auf sechs Punkte: Betriebsmodell (Cloud, Private Cloud oder on-premise), freie Modellwahl, Rechte und SSO, Guardrails, nachvollziehbare Protokolle und ein Preismodell, das bei langen Agentenläufen planbar bleibt. Prüfen Sie diese Punkte an einem echten Anwendungsfall, nicht an einer Demo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Self-Hosting, On-Premise und Air-Gap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Self-Hosting heißt, Sie betreiben die Software selbst, im eigenen Rechenzentrum oder bei einem Cloud-Anbieter. On-Premise heißt, sie läuft auf Hardware in Ihrem Haus. Air-Gap heißt, das System hat keine Verbindung zum Internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann TakeAny.AI air-gapped laufen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Mit lokalen Modellen, etwa über Ollama oder vLLM, läuft TakeAny.AI ohne Internet, und die Daten bleiben auf Ihrer Infrastruktur. Für vollständig air-gapped Installationen gibt es ein eigenes Offline-Lizenzverfahren."
+          }
         }
       ]
     }
@@ -742,7 +773,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 </nav>
     <span class="eyebrow"><span class="dot"></span>Was uns unterscheidet</span>
     <h1>Was unterscheidet TakeAny.AI <strong>von anderen Lösungen am Markt?</strong></h1>
-    <details class="more-d hero-more" style="display:block;margin-top:32px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="lede more-p" style="margin:0">Hier sehen Sie, worin sich die einsatzbereite Control Plane TakeAny.AI in Architektur und Kosten von Cloud-SaaS und offenen Prototyping-Frameworks unterscheidet. Und warum Unternehmen vom Experiment zu souveränen KI-Systemen im Produktivbetrieb wechseln.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
+    <details class="more-d hero-more" style="display:block;margin-top:32px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="lede more-p" style="margin:0">TakeAny.AI, Cloud-SaaS und offene Prototyping-Frameworks im Vergleich: Architektur, Sicherheit und Kosten. Und warum Unternehmen vom Experiment zu souveräner KI im Produktivbetrieb wechseln.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
   </div>
 </header>
 
@@ -768,7 +799,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         </thead>
         <tbody>
           <tr><th scope="row" class="param"><span class="mx-dim">Hauptrolle im System</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Hauptrolle im System"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Einsatzbereite Engine und Orchestrierungsplattform (Agent Control Plane).</strong><span class="mx-rest">Eine kontrollierte Umgebung, in der autonome KI-Agenten arbeiten.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Workflows und Prototypen.</strong><span class="mx-rest">Cloud-Workflows, Prototyping und Automatisierung einzelner Aufgaben.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Model Runner und lokale Modelle.</strong><span class="mx-rest">Infrastruktur-Tools und lokal optimierte Sprachmodelle. Sie liefern Rohtext.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>RAG-Oberflächen und Wissens-Chats.</strong><span class="mx-rest">Sie liefern die Oberfläche für Endnutzer.</span></td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Umgebung &amp; Betriebsmodell</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Umgebung &amp; Betriebsmodell"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Eine einzige Go-Binärdatei.</strong><span class="mx-rest">Nativer On-Premise-Betrieb. Lokale SQLite-Datenbank.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Cloud-SaaS oder Docker und Node.js.</strong><span class="mx-rest">Reine Cloud-Dienste (SaaS) oder Umgebungen auf Basis von Docker und Node.js-Skripten.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>CLI oder Docker auf GPU-Servern.</strong><span class="mx-rest">Kommandozeilen-Programme (CLI) oder Docker-Container, die eigene Server mit GPU brauchen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Cloud-SaaS oder Web-Ökosystem.</strong><span class="mx-rest">Externe Cloud-Umgebungen (SaaS) oder komplexe Web- und Entwicklungsökosysteme.</span></td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Umgebung &amp; Betriebsmodell</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Umgebung &amp; Betriebsmodell"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Eine einzige Go-Binary.</strong><span class="mx-rest">Nativer On-Premise-Betrieb. Lokale SQLite-Datenbank.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Cloud-SaaS oder Docker und Node.js.</strong><span class="mx-rest">Reine Cloud-Dienste (SaaS) oder Umgebungen auf Basis von Docker und Node.js-Skripten.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>CLI oder Docker auf GPU-Servern.</strong><span class="mx-rest">Kommandozeilen-Programme (CLI) oder Docker-Container, die eigene Server mit GPU brauchen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Cloud-SaaS oder Web-Ökosystem.</strong><span class="mx-rest">Externe Cloud-Umgebungen (SaaS) oder komplexe Web- und Entwicklungsökosysteme.</span></td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Datensouveränität (EU AI Act)</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Datensouveränität (EU AI Act)"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Datensouveränität auf Ihrer Infrastruktur.</strong><span class="mx-rest">Mit lokalen Modellen vollständig air-gapped möglich, ohne dass Daten nach außen gehen.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Keine native Souveränität.</strong><span class="mx-rest">Typische Cloud-Modelle garantieren keine native Souveränität, sensible Daten gehen an externe Rechenzentren.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Daten auf eigener Hardware.</strong><span class="mx-rest">Die Gewichte werden auf eigener Hardware verarbeitet. Den Engines selbst fehlt die Logik, um den Datenverkehr vor Angriffen von außen zu schützen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Grundlegende Compliance.</strong><span class="mx-rest">Cloud-Lösungen setzen meist volles Vertrauen in die Abläufe des Hosting-Anbieters voraus.</span></td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Isolation von Code &amp; Integrationen (Sandbox)</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Isolation von Code &amp; Integrationen (Sandbox)"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Isolierte Hilfsprozesse (Firecracker-microVM).</strong><span class="mx-rest">Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung laufen in Firecracker-microVMs. Agenten laufen auf dem Host.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Geteilte Umgebungen, keine Isolation.</strong><span class="mx-rest">Übliche geteilte Cloud-Umgebungen oder betrieblich nicht isolierte Node- und Docker-Container.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Keine.</strong><span class="mx-rest">Engines wie Ollama sind reine Inferenz und nicht dafür gebaut, fremden Code sicher auszuführen.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Nur vordefinierte Plugins.</strong><span class="mx-rest">Keine eingebaute Isolation wie Firecracker-microVMs.</span></td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Prompt-Schutz &amp; LLM-Sicherheit</span><label class="mx-more"><input type="checkbox" class="mx-tg" aria-label="Details anzeigen: Prompt-Schutz &amp; LLM-Sicherheit"><span class="mx-ml"></span></label></th><td class="col-takeany" data-label="TakeAny.AI"><strong>Guardrails am Eingang, Filter für personenbezogene Daten am Ausgang.</strong><span class="mx-rest">Anfragen werden auf Prompt Injection geprüft, bevor sie den Agenten erreichen. Erkannte personenbezogene Daten werden in Antworten durch Platzhalter ersetzt.</span></td><td class="other" data-label="Orchestrierungsplattformen"><strong>Grundlegende Mechanismen, z. B. Human-in-the-Loop.</strong><span class="mx-rest">Meist nur einfache Schutzmechanismen, oder externe Dienste müssen nachinstalliert werden.</span></td><td class="other" data-label="Open-Weight &amp; lokale KI"><strong>Hängt allein vom Modell ab.</strong><span class="mx-rest">Die Sicherheit hängt ganz von den Eigenschaften des Sprachmodells ab, das der Administrator gewählt hat.</span></td><td class="other" data-label="Chat- &amp; RAG-Ökosysteme"><strong>Keine native Prüfung in beide Richtungen.</strong><span class="mx-rest">In der Regel stützen sie sich auf den System-Prompt und einfaches RBAC.</span></td></tr>
@@ -866,7 +897,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie sorgt TakeAny.AI für europäische Datensouveränität?</b> TakeAny.AI läuft auf Ihrer Infrastruktur, mit lokalen Modellen auch vollständig air-gapped. Bei Pflichten aus DSGVO und EU AI Act (Art. 10 und 12) unterstützt die Plattform mit Zugriffskontrolle, einem Filter für personenbezogene Daten und einem Audit-Trail über 14 Log-Bereiche. Der PII-Filter senkt das Risiko, ein Compliance-Zertifikat ist er nicht.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie sorgt TakeAny.AI für Datensouveränität?</b> TakeAny.AI läuft auf Ihrer Infrastruktur, mit lokalen Modellen auch vollständig air-gapped. Bei Pflichten aus DSGVO und EU AI Act (Art. 10 und 12) unterstützt die Plattform mit Zugriffskontrolle, einem Filter für personenbezogene Daten und einem Audit-Trail über 14 Log-Bereiche. Der PII-Filter senkt das Risiko, ein Compliance-Zertifikat ist er nicht.</p>
     </div>
     <div class="ws-specs">
       <div>
@@ -905,11 +936,11 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Warum:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Kosten</span></span>
-      <h2>Planbare KI-Kosten: <strong>zahlen Sie für erledigte Arbeit, Tokens zum Anbieterpreis</strong></h2>
+      <h2>Planbare KI-Kosten: <strong>Abrechnung pro Lauf, Tokens zum Anbieterpreis</strong></h2>
     </header>
     <div class="ws-grid">
       <div class="ws-copy">
-        <p class="lede">Sie zahlen nur für abgeschlossene Aufgaben, nicht für die internen Denkschleifen des Agenten. Eigene API-Schlüssel oder kostenlose lokale Modelle binden Sie frei an. Den Token-Verbrauch sehen Sie jederzeit, und BYOK hält Sie flexibel.</p>
+        <p class="lede">Sie zahlen nur für abgeschlossene Läufe, nicht für die internen Reasoning-Schleifen des Agenten. Eigene API-Schlüssel oder kostenlose lokale Modelle binden Sie frei an. Den Token-Verbrauch sehen Sie jederzeit, und BYOK hält Sie flexibel.</p>
         <p style="margin:20px 0 0;font-size:20px;font-weight:600;letter-spacing:-0.02em;line-height:1.3;color:var(--ink)">Behalten Sie Ihr KI-Budget in der Hand: 0 % Token-Aufschlag und keine „Step Tax“.</p>
       </div>
       <figure class="ws-media">
@@ -1014,7 +1045,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie macht TakeAny.AI die Betriebskosten von KI-Agenten niedriger und planbarer?</b> TakeAny.AI nutzt Execution-Based Billing, mit 0 % Aufschlag auf LLM-Tokens (BYOK-Modell) und 0 % „Step Tax“. Anders als Plattformen wie Make, Zapier oder Lindy.ai, die jede Operation oder jede Denkschleife berechnen, berechnet TakeAny.AI nur eine erfolgreich abgeschlossene Aufgabe (1 abgeschlossener Lauf). Viewer-Konten sind kostenlos und unbegrenzt.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Wie macht TakeAny.AI die Kosten von KI-Agenten planbar?</b> TakeAny.AI nutzt Execution-Based Billing, mit 0 % Aufschlag auf LLM-Tokens (BYOK-Modell) und 0 % „Step Tax“. Anders als Plattformen wie Make, Zapier oder Lindy.ai, die jede Operation oder jede Reasoning-Schleife berechnen, berechnet TakeAny.AI nur eine erfolgreich abgeschlossene Aufgabe (1 abgeschlossener Lauf). Viewer-Konten sind kostenlos und unbegrenzt.</p>
     </div>
 
 
@@ -1025,7 +1056,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="width:auto;max-width:none;white-space:normal;display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><span>Warum:</span><svg class="icn icn-20" aria-hidden="true"><use href="#i-mdl"></use></svg><span>Freie Modellwahl</span></span>
-      <h2>Testen Sie internationale und lokale Modelle, <strong>auch europäische LLMs, in einer Oberfläche</strong></h2>
+      <h2>Internationale und europäische LLMs, <strong>lokal oder per API, in einer Oberfläche</strong></h2>
     </header>
     <div class="ws-grid">
       <div class="ws-copy">
@@ -1151,7 +1182,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </div>
     </div>
     <div style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
-      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Was bedeutet die Model-Agnostic-Architektur von TakeAny.AI, und wie arbeitet sie mit Ollama zusammen?</b> TakeAny.AI ist eine modellneutrale Control Plane für KI-Agenten. Sie schreibt keine eigenen Modelle vor und verdient nicht an Tokens (BYOK). Cloud-APIs (OpenAI, Anthropic) nutzen Sie neben lokalen Engines wie Ollama oder vLLM, mit ausschließlich lokalen Modellen auch im Air-Gap-Modus. Ollama stellt die Modellgewichte bereit, TakeAny.AI ergänzt Guardrails am Eingang, einen Filter für personenbezogene Daten am Ausgang und einen Audit-Trail, der Sie bei Pflichten aus dem EU AI Act unterstützt.</p>
+      <p style="margin:0"><b style="font-weight:600;color:var(--muted)">Ist TakeAny.AI modellunabhängig, und wie passt Ollama dazu?</b> TakeAny.AI ist eine modellneutrale Control Plane für KI-Agenten. Sie schreibt keine eigenen Modelle vor und verdient nicht an Tokens (BYOK). Cloud-APIs (OpenAI, Anthropic) nutzen Sie neben lokalen Engines wie Ollama oder vLLM, mit ausschließlich lokalen Modellen auch im Air-Gap-Modus. Ollama stellt die Modellgewichte bereit, TakeAny.AI ergänzt Guardrails am Eingang, einen Filter für personenbezogene Daten am Ausgang und einen Audit-Trail, der Sie bei Pflichten aus dem EU AI Act unterstützt.</p>
     </div>
     <div data-ow-strip="" style="margin-top:36px">
       <div data-ow-head="" style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase">
@@ -1299,7 +1330,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
     </details>
     <figure class="ill-fig st-ill" style="margin:0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fs-guard" viewBox="0 0 24 24"><path d="M12 2.8 19.4 5.6v5.6c0 4.6-3.1 8.4-7.4 10-4.3-1.6-7.4-5.4-7.4-10V5.6Z"></path><path d="M8.6 12l2.4 2.4 4.6-4.8" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-rbac" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.4 19.6c.6-3.4 2.9-5.4 5.6-5.4 1.6 0 3 .7 4 1.9"></path><rect x="15.2" y="13.4" width="6" height="5.6" rx="1.2" stroke="var(--icn-accent)"></rect><path d="M16.6 13.4v-1.5a1.6 1.6 0 0 1 3.2 0v1.5" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-vm" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2Z"></path><path d="M4 7.2l8 4.4 8-4.4"></path><path d="M12 11.6v9.6" stroke="var(--icn-accent)"></path></symbol><symbol id="fs-log" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.4"></rect><path d="M8.5 8h7" stroke="var(--icn-accent)"></path><path d="M8.5 12h7M8.5 16h4"></path></symbol></defs></svg>
-<svg class="ill ill-wide" viewBox="0 0 1120 452" role="img" aria-labelledby="fs-t" style="overflow:visible"><title id="fs-t">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, ressourcenbezogenes RBAC mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="1119" height="451" rx="18"></rect>
+<svg class="ill ill-wide" viewBox="0 0 1120 452" role="img" aria-labelledby="fs-t" style="overflow:visible"><title id="fs-t">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, RBAC pro Ressource mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="1119" height="451" rx="18"></rect>
 <rect class="perimeter" x="24" y="44" width="1072" height="386" rx="12"></rect><rect class="knockout" x="40" y="34" width="340" height="20"></rect><text class="lbl-lit" x="48" y="49">IHRE INFRASTRUKTUR · AIR-GAP-MODUS</text>
 <text class="lbl" x="52" y="104">UNTERNEHMENSSYSTEME</text>
 <rect class="panel-2" x="52" y="124" width="200" height="44" rx="22"></rect><text class="lbl-ink" x="152" y="151" text-anchor="middle" style="font-size:12px">NUTZER</text><path class="link" d="M252 146H306"></path><rect class="node" x="250" y="144" width="4" height="4"></rect><path class="link" d="M301 141l5 5-5 5"></path>
@@ -1319,7 +1350,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <text class="mono-sm" x="872" y="364">ROHTEXT, OHNE</text><text class="mono-sm" x="872" y="380">SYSTEMWISSEN</text>
 <text class="lbl-lit" x="52" y="418" style="font-size:11.5px">MIT LOKALEN MODELLEN BLEIBEN DIE DATEN IM HAUS</text>
 </svg>
-<svg class="ill ill-port" viewBox="0 0 340 488" role="img" aria-labelledby="fs-tm" style="overflow:visible"><title id="fs-tm">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, ressourcenbezogenes RBAC mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="339" height="487" rx="14"></rect>
+<svg class="ill ill-port" viewBox="0 0 340 488" role="img" aria-labelledby="fs-tm" style="overflow:visible"><title id="fs-tm">Unternehmenssysteme übergeben Aufgaben an TakeAny.AI. TakeAny.AI handelt und kontrolliert: Guardrails am Ein- und Ausgang, RBAC pro Ressource mit SSO, Hilfsprozesse in Firecracker-microVMs und ein Audit-Trail in 14 Log-Bereichen. Einen geprüften Prompt sendet TakeAny.AI an einen lokalen Model Runner (Ollama, vLLM) mit Bielik, Qwen oder Mistral, der mit Rohtext antwortet. Mit lokalen Modellen bleiben die Daten im Unternehmen.</title><rect class="plate ill-shadow" x="0.5" y="0.5" width="339" height="487" rx="14"></rect>
 <rect class="perimeter" x="8" y="20" width="324" height="456" rx="9"></rect><rect class="knockout" x="16" y="14" width="198" height="12"></rect><text class="lbl-lit" x="22" y="23" style="font-size:9px;letter-spacing:.08em">IHRE INFRASTRUKTUR · AIR-GAP</text>
 <text class="lbl" x="18" y="44" style="font-size:8.5px;letter-spacing:.1em">UNTERNEHMENSSYSTEME</text>
 <rect class="panel-2" x="18" y="52" width="97.3" height="26" rx="13"></rect><text class="lbl-ink" x="66.7" y="69" text-anchor="middle" style="font-size:9px;letter-spacing:.06em">NUTZER</text><path class="link" d="M66.7 78V100"></path><rect class="node" x="65.2" y="96.5" width="3" height="3"></rect>
@@ -1384,8 +1415,8 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </a>
       <a class="alt-card" href="/de/dify-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
         <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Dify.ai</span>
-        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Vom Prototyp in den gesteuerten Produktivbetrieb.</h3>
-        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine einzige Go-Binärdatei, ein Filter für personenbezogene Daten und isolierte Hilfsprozesse für regulierte Umgebungen.</p>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Vom Prototyp zu KI-Agenten in Produktion.</h3>
+        <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine einzige Go-Binary, ein Filter für personenbezogene Daten und isolierte Hilfsprozesse für regulierte Umgebungen.</p>
         <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
       </a>
       <a class="alt-card" href="/de/flowise-langflow-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
@@ -1396,7 +1427,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       </a>
       <a class="alt-card" href="/de/lindy-alternative" style="display:flex;flex-direction:column;gap:14px;padding:28px 28px 24px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color 160ms ease">
         <span class="alt-vs" style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;color:var(--ink);text-wrap:balance">TakeAny.AI <span style="font-weight:400;color:var(--lit-deep)">vs.</span> Lindy.ai</span>
-        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">Digitale Kollegen, die in Ihrer Infrastruktur bleiben.</h3>
+        <h3 style="margin:0;font-size:17px;font-weight:500;letter-spacing:-0.015em;line-height:1.3;color:var(--ink-2);text-wrap:balance">KI-Agenten, die auf Ihrer Infrastruktur bleiben.</h3>
         <p style="margin:0;flex:1;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Betrieb auf eigener Infrastruktur, Air-Gap-Modus und keine Credit-Limits.</p>
         <span class="alt-go" style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px">Zum Vergleich <span class="arrow">→</span></span>
       </a>
@@ -1414,7 +1445,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head">
       <span class="section-num">TakeAny.AI vs. Ollama</span>
-      <h2>Model Runner und Agent Control Plane. <strong>Miteinander, nicht stattdessen</strong></h2>
+      <h2>Model Runner und Agent Control Plane. <strong>Zwei Schichten, ein Stack</strong></h2>
     </header>
     <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="margin:0">Ein häufiger Fehler beim Entwurf lokaler KI-Systeme ist es, Ollama für eine fertige Agenten-Engine zu halten. Ollama ist ein hervorragendes, schlankes Tool, um Modellgewichte bereitzustellen. Code sicher ausführen, RBAC-Rechte verwalten, Browser-Aufgaben steuern oder vor Datenabfluss schützen kann es allein aber nicht. TakeAny.AI ist keine Konkurrenz zu Ollama, sondern die Verwaltungsebene (Control Plane) darüber: Sie nutzt einen Ollama-Server als lokalen Modellanbieter und baut die B2B-Produktionsumgebung darum herum.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
       <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;max-width:760px;font-size:16px;line-height:1.6;color:var(--ink-2)"><p style="margin:0">Zusammen ergeben TakeAny.AI und Ollama einen souveränen, abgeschotteten KI-Stack (Air-Gap) in Ihrem Serverraum. Ollama sorgt dafür, dass Anfragen und Firmendaten nicht an kommerzielle Cloud-Anbieter gehen. TakeAny.AI steuert, was die Agenten auf Basis des lokalen Modells tun dürfen, welche Daten sie erreichen und welcher Netzwerkverkehr erlaubt ist.</p></div>
@@ -1435,21 +1466,43 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <tr><th scope="row" class="param"><span class="mx-dim">LLM-Sicherheit</span></th><td class="col-takeany" data-label="TakeAny.AI">Prüfung in beide Richtungen (Prompt-Schutz und PII)</td><td class="other" data-label="Ollama">Keine (hängt ganz vom gewählten Modell ab)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Tools &amp; Zugriffskontrolle (RBAC)</span></th><td class="col-takeany" data-label="TakeAny.AI">Granulare Rechte pro Agent und Wissensdatenbank</td><td class="other" data-label="Ollama">Keine (stellt den rohen Endpunkt /api/generate bereit)</td></tr>
           <tr><th scope="row" class="param"><span class="mx-dim">Auditierbarkeit</span></th><td class="col-takeany" data-label="TakeAny.AI">14 Audit-Log-Bereiche in lokaler SQLite (unterstützen bei EU-AI-Act-Pflichten)</td><td class="other" data-label="Ollama">Einfache HTTP- / Docker-Container-Logs</td></tr>
-          <tr><th scope="row" class="param"><span class="mx-dim">Betriebsmodell</span></th><td class="col-takeany" data-label="TakeAny.AI">Eine Go-Binärdatei, lokale SQLite (air-gap-fähig)</td><td class="other" data-label="Ollama">CLI-Programm / Docker</td></tr>
+          <tr><th scope="row" class="param"><span class="mx-dim">Betriebsmodell</span></th><td class="col-takeany" data-label="TakeAny.AI">Eine Go-Binary, lokale SQLite (air-gap-fähig)</td><td class="other" data-label="Ollama">CLI-Programm / Docker</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
+<style id="faq-de-css">
+#faq-de .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-de details{border-bottom:1px solid var(--line)}
+#faq-de summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-de summary::-webkit-details-marker{display:none}
+#faq-de summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-de .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-de .pl::before,#faq-de .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-de .pl::after{transform:rotate(90deg)}
+#faq-de details[open] .pl::after{transform:rotate(0)}
+#faq-de details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+<section class="section" id="faq-de" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Häufige <strong>Fragen</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Worauf sollte ich bei der Auswahl einer KI-Agenten-Plattform achten?</h3><span class="pl" aria-hidden="true"></span></summary><p>Auf sechs Punkte: Betriebsmodell (Cloud, Private Cloud oder on-premise), freie Modellwahl, Rechte und SSO, Guardrails, nachvollziehbare Protokolle und ein Preismodell, das bei langen Agentenläufen planbar bleibt. Prüfen Sie diese Punkte an einem echten Anwendungsfall, nicht an einer Demo.</p></details>
+<details><summary><h3>Was ist der Unterschied zwischen Self-Hosting, On-Premise und Air-Gap?</h3><span class="pl" aria-hidden="true"></span></summary><p>Self-Hosting heißt, Sie betreiben die Software selbst, im eigenen Rechenzentrum oder bei einem Cloud-Anbieter. On-Premise heißt, sie läuft auf Hardware in Ihrem Haus. Air-Gap heißt, das System hat keine Verbindung zum Internet.</p></details>
+<details><summary><h3>Kann TakeAny.AI air-gapped laufen?</h3><span class="pl" aria-hidden="true"></span></summary><p>Ja. Mit lokalen Modellen, etwa über Ollama oder vLLM, läuft TakeAny.AI ohne Internet, und die Daten bleiben auf Ihrer Infrastruktur. Für vollständig air-gapped Installationen gibt es ein eigenes Offline-Lizenzverfahren.</p></details>
+    </div>
+  </div>
+</section>
 <section class="cta-strip plum" data-screen-label="07 CTA">
   <div class="container cta-grid">
     <div>
-      <h2>Testen Sie den Unterschied <strong>am besten selbst</strong></h2>
+      <h2>Überzeugen Sie sich <strong>in der Sandbox</strong></h2>
     </div>
     <div class="cta-bts">
       <a class="btn btn-lg ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
-      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Sprechen Sie mit uns</a>
+      <a class="cta-link" href="/de/starten#talk" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Kontakt aufnehmen</a>
     </div>
   </div>
 </section>
@@ -1467,7 +1520,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
             <a href="/pl/czym-sie-rozniemy" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
           </div>
         </details>
-        <p>Die Steuerungsebene für KI-Agenten. Läuft auf Ihrer Infrastruktur.</p>
+        <p>Die Control Plane für KI-Agenten. Auf Ihrer Infrastruktur.</p>
       </div>
       <div class="foot-col">
         <h6>Produkt</h6>
@@ -1490,16 +1543,16 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
       <div class="foot-col">
         <h6>Anwendungsfälle</h6>
         <ul>
-          <li><a href="/de/anwendungsfaelle/voicebot-mit-wissensdatenbank">Voicebot mit Ihrer Wissensdatenbank</a></li>
-          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">Chatbot mit Ihrer Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-telefonassistent">KI-Telefonassistent und Voicebot</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">KI-Chatbot mit Wissensdatenbank</a></li>
           <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
-          <li><a href="/de/anwendungsfaelle/white-label-ki">KI unter eigener Marke (White Label)</a></li>
-          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Antworten auf Ausschreibungen automatisieren</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">White-Label-KI unter Ihrer Marke</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Ausschreibungen mit KI bearbeiten</a></li>
           <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
-          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI für gewachsene ERP- und CRM-Systeme</a></li>
-          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Prozesse mit Skripten auf eigenen Servern automatisieren</a></li>
-          <li><a href="/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus">Sichere KI-Plattform auf eigenen GPUs</a></li>
-          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Wahl des Modells</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI-Agenten für ERP und CRM</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Workflow-Automatisierung auf eigenen Servern</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus">Lokale LLMs auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Modellwahl</a></li>
           <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
         </ul>
       </div>
@@ -1509,7 +1562,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <li><a href="/de/starten">Loslegen</a></li>
           <li><a href="/en/docs">Doku</a></li>
           <li><a href="/de/blog">Blog</a></li>
-          <li><a href="/de/starten#talk">Sprechen Sie mit uns</a></li>
+          <li><a href="/de/starten#talk">Kontakt aufnehmen</a></li>
           <li><a href="/de/partner">Partnerschaft</a></li>
         </ul>
       </div>
@@ -1553,11 +1606,11 @@ class Component extends DCLogic {
   }
   __ab() {
     const L = [
-          { n: '01', full: 'RAG auf Dokumenten, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
-          { n: '02', full: 'Aus Ihren GPU-Servern eine kontrollierte KI-Plattform machen', href: '/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus' },
-          { n: '03', full: 'Agenten ins ERP lassen, auch wenn es alt ist und keine API hat', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
-          { n: '04', full: 'LLMs frei wechseln, Open-Weight gegen Frontier antreten lassen', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
-          { n: '05', full: 'KI unter eigener Marke an Ihre Kunden verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '01', full: 'RAG für Dokumente, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Lokale LLMs auf Ihren GPU-Servern bereitstellen', href: '/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus' },
+          { n: '03', full: 'KI-Agenten ans ERP anbinden, auch ohne moderne API', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei kombinieren und wechseln, ohne Umbau', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'White-Label-KI unter Ihrer Marke verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
           { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
         ];
     const ab = this.state.ab || 0, open = !!this.state.abOpen;

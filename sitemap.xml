@@ -216,7 +216,7 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/voicebot-mit-wissensdatenbank"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/ki-telefonassistent"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -226,17 +226,17 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/voicebot-mit-wissensdatenbank"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/ki-telefonassistent"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://takeany.ai/de/anwendungsfaelle/voicebot-mit-wissensdatenbank</loc>
+    <loc>https://takeany.ai/de/anwendungsfaelle/ki-telefonassistent</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/voicebot-z-baza-wiedzy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/voicebot"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/voicebot-mit-wissensdatenbank"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/ki-telefonassistent"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/voicebot"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -246,7 +246,7 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -256,17 +256,17 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://takeany.ai/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus</loc>
+    <loc>https://takeany.ai/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/inferencja-na-wlasnych-gpu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-inferenz-auf-eigenen-gpus"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/local-gpu-inference"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
