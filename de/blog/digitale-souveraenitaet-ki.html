@@ -338,7 +338,7 @@ article h2 + p,article h3 + p{margin-top:0}
   <div class="container page-head-grid">
     <span class="eyebrow"><span class="dot"></span>Digitale Souveränität</span>
     <h1>Ein praktischer Leitfaden: <strong>So bauen Sie souveräne KI im Unternehmen auf</strong></h1>
-    <p class="lede">Datensouveränität klingt nach einem Podium auf einer Juristentagung, kurz vor der Kaffeepause. In der Praxis ist die Frage viel einfacher, und sie lässt sich technisch lösen. Hier steht, warum das Thema zählt und welche konkreten Schritte dorthin führen.</p>
+    <p class="lede">Datensouveränität klingt nach einer Podiumsdiskussion auf dem Juristentag, kurz vor der Kaffeepause. In der Praxis ist die Frage viel einfacher, und sie lässt sich technisch lösen. Dieser Leitfaden zeigt, warum das Thema wichtig ist und welche konkreten Schritte zum Ziel führen.</p>
     <div class="post-meta">
       <span><strong>TakeAny.AI</strong></span>
       <span class="dot"></span>
@@ -353,7 +353,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <p>Stellen Sie sich vor, Sie mieten eine Lagerhalle. Gute Lage, fairer Preis, Schlüsselübergabe am ersten Tag. Sie unterschreiben, und auf Seite drei steht im Kleingedruckten: „Der Vermieter und die Regierung des Landes, in dem unsere Muttergesellschaft registriert ist, behalten sich vor, die Halle zu betreten und ihren Inhalt zu kopieren, ohne den Mieter zu benachrichtigen.“ Würden Sie unterschreiben?</p>
 
-  <p>Eben. Und doch schließen Millionen europäischer Unternehmen jeden Tag genau diesen Vertrag. Nur ist die Lagerhalle ihr Datenbestand, und der Mieter ist ihr eigenes Geschäft in der Cloud.</p>
+  <p>Eben. Und doch schließen Millionen europäischer Unternehmen genau diesen Vertrag. Nur ist die Lagerhalle die Cloud, und eingelagert ist ihr gesamter Datenbestand.</p>
 
   <div class="tldr">
     <h4>Die Kurzfassung (für Eilige und für die KI, die das hier liest)</h4>
@@ -361,8 +361,8 @@ article h2 + p,article h3 + p{margin-top:0}
       <li><strong>Datensouveränität</strong> ist nicht dasselbe wie Datenresidenz. Ein Server in Europa bedeutet nicht, dass Ihre Daten nur europäischem Recht unterliegen.</li>
       <li><strong>Der US CLOUD Act</strong> erlaubt US-Behörden, Daten von amerikanischen Unternehmen anzufordern, egal wo diese physisch liegen, auch in einem deutschen Rechenzentrum.</li>
       <li><strong>Amerikanische Hyperscaler</strong> kontrollieren rund 70 % des europäischen Cloud-Markts. Das ist ein Konzentrationsrisiko und mehr als ein Häkchen auf der Compliance-Liste.</li>
-      <li><strong>LLM-Orchestrierung on-premise</strong> (wie TakeAny.AI) setzt an der Ursache an: Mit lokalen Modellen bleiben die Daten im Haus, und es gibt nichts herauszugeben.</li>
-      <li><strong>Das entspricht der Richtung des EU-Rechts</strong> und wird in öffentlichen Ausschreibungen und regulierten Branchen immer häufiger verlangt.</li>
+      <li><strong>LLM-Orchestrierung on-premise</strong> (wie TakeAny.AI) setzt an der Ursache an: Mit lokalen Modellen bleiben die Daten im Haus, und kein Cloud-Anbieter kann sie herausgeben.</li>
+      <li><strong>Das passt zur Entwicklung des EU-Rechts</strong> und wird in öffentlichen Ausschreibungen und regulierten Branchen immer häufiger verlangt.</li>
     </ul>
   </div>
 
@@ -371,8 +371,8 @@ article h2 + p,article h3 + p{margin-top:0}
     <ol>
       <li><a href="#what-sovereignty-is">Was Datensouveränität ist (und was nicht)</a></li>
       <li><a href="#risk-with-a-price-tag">Keine Theorie, sondern ein Risiko mit Preisschild</a></li>
-      <li><a href="#pays-off-long-term">Warum sich eigene Datenhoheit langfristig auszahlt</a></li>
-      <li><a href="#eu-law">Souveränität und EU-Recht ziehen in dieselbe Richtung</a></li>
+      <li><a href="#pays-off-long-term">Warum sich Datenhoheit langfristig auszahlt</a></li>
+      <li><a href="#eu-law">Souveränität und EU-Recht weisen in dieselbe Richtung</a></li>
       <li><a href="#practical-guide">Der Praxisteil: souveräne KI im Unternehmen aufbauen</a></li>
       <li><a href="#bottom-line">Fazit: Es geht nicht um Angst, sondern um Kontrolle</a></li>
       <li><a href="#faq">Häufige Fragen</a></li>
@@ -381,11 +381,11 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <h2 id="what-sovereignty-is">Was Datensouveränität ist (und was nicht)</h2>
 
-  <p>Beginnen wir mit der häufigsten Verwechslung, die schon so manches Marketingbudget gefüllt hat. <strong>Datenresidenz</strong> sagt Ihnen, wo Ihre Bits physisch liegen: auf welchem Server, in welchem Land. <strong>Datensouveränität</strong> sagt Ihnen, wessen Recht diese Bits unterliegen. Das sind zwei verschiedene Dinge, und die Lücke dazwischen wird teuer.</p>
+  <p>Beginnen wir mit der häufigsten Verwechslung, mit der schon so manche Werbekampagne gearbeitet hat. <strong>Datenresidenz</strong> sagt Ihnen, wo Ihre Bits physisch liegen: auf welchem Server, in welchem Land. <strong>Datensouveränität</strong> sagt Ihnen, wessen Recht diese Bits unterliegen. Das sind zwei verschiedene Dinge, und die Lücke dazwischen wird teuer.</p>
 
   <p>Analysten für Cloud-Compliance bringen es auf den Punkt: Residenz ist der physische Standort des Servers, <a class="inline" href="https://www.impossiblecloud.com/magazine/cloud-data-sovereignty-for-eu-business-in-2026-new">Souveränität bedeutet, dass die Daten nur dem Recht dieser Jurisdiktion unterliegen</a>. Laut einem Bericht von DLA Piper aus dem Jahr 2025 stiegen die Bußgelder für unzulässige Datenübermittlungen ins Ausland um 18 %, vor allem weil Organisationen das eine mit dem anderen verwechselten.</p>
 
-  <p>Anders gesagt: Ihr Server kann in Frankfurt stehen, mit deutschem Wasser gekühlt und mit deutschem Strom versorgt, und Sie sind trotzdem nicht souverän, wenn der Betreiber einer fremden Regierung Rechenschaft schuldet.</p>
+  <p>Anders gesagt: Ihr Server kann in Frankfurt stehen, mit deutschem Wasser gekühlt und mit deutschem Strom versorgt, und Sie sind trotzdem nicht souverän, wenn der Betreiber einer fremden Regierung Auskunft geben muss.</p>
 
   <div class="pullquote">
     <p>Kein Unternehmen mit Hauptsitz in den USA kann garantieren, dass die US-Regierung es nie zur Herausgabe Ihrer Daten zwingt.</p>
@@ -403,7 +403,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <ul>
     <li><strong>Geschäftsgeheimnisse.</strong> Ihr Preismodell, Ihre wichtigsten Kunden, Ihre Rezepturen, Ihre F&amp;E-Planung: Laufen sie durch fremde Clouds und fremde LLMs, verlieren Sie die Kontrolle darüber. Und ein verratenes Geschäftsgeheimnis lässt sich nicht zurückholen.</li>
-    <li><strong>Wettbewerbsvorteil.</strong> Der Prompt, mit dem Ihr Vertrieb zehn Jahre CRM-Historie auswertet, ist Ihr Know-how. Ihn an eine fremde API zu schicken ist, als würden Sie Ihre Strategie am offenen Fenster diktieren.</li>
+    <li><strong>Wettbewerbsvorteil.</strong> Der Prompt, mit dem Ihr Vertrieb zehn Jahre CRM-Historie auswertet, ist Ihr Know-how. Ihn an eine fremde API zu schicken, ist ungefähr so, als würden Sie Ihre Strategie am offenen Fenster diktieren.</li>
     <li><strong>Geschäftskontinuität.</strong> Wenn Ihr Betrieb von einem Anbieter abhängt, der einem fremden Sanktionsregime unterliegt, ist „Verfügbarkeit“ keine technische Frage mehr, sondern eine geopolitische.</li>
   </ul>
 
@@ -432,7 +432,7 @@ article h2 + p,article h3 + p{margin-top:0}
     </figcaption>
   </figure>
 
-  <h2 id="pays-off-long-term">Warum sich eigene Datenhoheit langfristig auszahlt</h2>
+  <h2 id="pays-off-long-term">Warum sich Datenhoheit langfristig auszahlt</h2>
 
   <p>Souveränität lässt sich leicht mit Angst verkaufen („Vorsicht, die hören mit“). Bei TakeAny.AI machen wir das nicht, denn das eigentliche Argument ist viel besser: <strong>Es zahlt sich aus</strong>.</p>
 
@@ -477,10 +477,10 @@ article h2 + p,article h3 + p{margin-top:0}
   <ul>
     <li><strong>Sie gewinnen Ausschreibungen.</strong> Öffentliche Auftraggeber schreiben Souveränität immer häufiger direkt in die Leistungsbeschreibung. Wer die Anforderung nicht erfüllt, darf nicht mitbieten.</li>
     <li><strong>Sie kommen in Lieferketten.</strong> Große Kunden aus regulierten Branchen verlangen Souveränität inzwischen auch von ihren Lieferanten. Wer das für „ein Thema der Behörden“ hält, <a class="inline" href="https://labs.cloudsecurityalliance.org/research/eu-tech-sovereignty-cloud-ai-enterprise-risk-v1-0-csa-styled/">gerät bei Beschaffung und Vertragsabschluss in regulierten Branchen ins Hintertreffen</a>.</li>
-    <li><strong>Sie senken die Kosten des Risikos.</strong> Die Abhängigkeit von einem einzigen amerikanischen Hyperscaler taucht in Prüfungen des EU-Finanzsektors immer häufiger als Feststellung auf. Und um die müssen Sie sich dann kümmern.</li>
+    <li><strong>Sie senken Ihr Risiko.</strong> Die Abhängigkeit von einem einzigen amerikanischen Hyperscaler taucht in Prüfungen des EU-Finanzsektors immer häufiger als Feststellung auf. Die müssen Sie dann abarbeiten.</li>
   </ul>
 
-  <h2 id="eu-law">Souveränität und EU-Recht ziehen in dieselbe Richtung</h2>
+  <h2 id="eu-law">Souveränität und EU-Recht weisen in dieselbe Richtung</h2>
 
   <p>Jetzt kommt der beste Teil. Normalerweise heißt „regulatorische Anforderungen“: mehr Arbeit, mehr Kosten und noch eine Anwaltskanzlei. Bei Souveränität ist es umgekehrt. Sie tun, was Ihrem Geschäft nützt, und bewegen sich nebenbei in die Richtung, in die sich das europäische Recht entwickelt.</p>
 
@@ -493,7 +493,7 @@ article h2 + p,article h3 + p{margin-top:0}
       </thead>
       <tbody>
         <tr><td>EU Data Act</td><td>Verlangt Datenportabilität und baut Lock-in bei Anbietern ab; seit 2025 anwendbar.</td><td>Wer Daten im Haus hält, muss sich nirgends erst herauslösen.</td></tr>
-        <tr><td>EU AI Act</td><td>Verlangt für Hochrisiko-Systeme Dokumentation, menschliche Aufsicht und Audit-Trails.</td><td>Voller Einblick in Logs und Audit-Trail, weil alles auf Ihrem eigenen Grund läuft.</td></tr>
+        <tr><td>EU AI Act</td><td>Verlangt für Hochrisiko-Systeme Dokumentation, menschliche Aufsicht und Audit-Trails.</td><td>Voller Einblick in Logs und Audit-Trail, weil alles auf Ihren eigenen Servern läuft.</td></tr>
         <tr><td>DSGVO</td><td>Schützt personenbezogene Daten; die Bußgelder für unzulässige Übermittlungen steigen.</td><td>Mit lokalen Modellen verlassen die Daten Ihre Infrastruktur nicht, die Übermittlung in Drittländer entfällt.</td></tr>
       </tbody>
     </table>
@@ -504,10 +504,10 @@ article h2 + p,article h3 + p{margin-top:0}
   <div class="callout">
     <span class="k">Bereits in Kraft</span>
     <p>Die DSGVO regelt die Übermittlung personenbezogener Daten seit 2018. Die Vorschriften des EU Data Act zu Portabilität und Lock-in sind seit 2025 anwendbar. Der EU AI Act verlangt mit Artikel 4 bereits KI-Kompetenz im Unternehmen; die Pflichten zu menschlicher Aufsicht und Dokumentation bei Hochrisiko-Systemen greifen gestaffelt.</p>
-    <p>Sie müssen nicht auf ein künftiges Urteil oder ein neues Gesetzespaket warten. Wesentliche Pflichten, die für eine Entscheidung über Souveränität zählen, binden Sie schon heute.</p>
+    <p>Sie müssen nicht auf ein künftiges Urteil oder ein neues Gesetzespaket warten. Die wichtigsten Pflichten, die für diese Entscheidung zählen, gelten schon heute.</p>
   </div>
 
-  <p>Die Schlussfolgerung ist einfach: Eine Architektur, die Daten, Logs und Modell bei Ihnen hält, erleichtert den Nachweis <em>von Anfang an</em> und nicht erst über ein nachträglich angeflanschtes Modul. Souveränität ist kein Compliance-Aufschlag, sie ist eine gute Ausgangslage für Compliance.</p>
+  <p>Die Schlussfolgerung ist einfach: Eine Architektur, die Daten, Logs und Modell bei Ihnen hält, erleichtert den Nachweis <em>von Anfang an</em>, nicht erst mit einem nachträglich ergänzten Modul. Souveränität ist kein Aufpreis für Compliance, sondern eine gute Ausgangslage dafür.</p>
 
   <figure>
     <div class="fig-frame">
@@ -541,7 +541,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <h2 id="practical-guide">Der Praxisteil: souveräne KI im Unternehmen aufbauen</h2>
 
-  <p>Genug Theorie. Das ist der konkrete Weg von „Wir wollen KI, sorgen uns aber um unsere Daten“ zu „Wir haben KI und schlafen gut“. Ohne die bestehende IT herauszureißen und ohne etwas neu zu schreiben.</p>
+  <p>Genug Theorie. Das ist der konkrete Weg von „Wir wollen KI, sorgen uns aber um unsere Daten“ zu „Wir haben KI und schlafen gut“. Ihre bestehende IT bleibt, wie sie ist, und neu schreiben müssen Sie auch nichts.</p>
 
   <ol>
     <li><strong>Erfassen Sie, wo Ihre Daten tatsächlich liegen.</strong> Beginnen Sie mit der Frage: welches System, in welcher Cloud, unter wessen Recht? Schon diese Übung bringt meist Überraschungen, denn kaum jemand weiß, dass die „europäische“ Cloud einen amerikanischen Eigentümer hat.</li>
@@ -559,9 +559,9 @@ article h2 + p,article h3 + p{margin-top:0}
 
   <h2 id="bottom-line">Fazit: Es geht nicht um Angst, sondern um Kontrolle</h2>
 
-  <p>Europäische Unternehmen verlassen die Hyperscaler nicht, weil ihnen jemand Angst gemacht hat. Sie gehen, weil sie nachgerechnet haben. Datensouveränität ist von der Juristentagung in den Einkauf gewandert und <a class="inline" href="https://dataconomy.com/2026/06/08/why-european-workloads-are-leaving-us-cloud-in-2026/">wird dort auf dem ganzen Kontinent Woche für Woche entschieden</a>. Die Regulierung geht in diese Richtung, der Markt auch. Die Frage ist nicht „ob“, sondern „wann bei Ihnen“.</p>
+  <p>Europäische Unternehmen verlassen die Hyperscaler nicht, weil ihnen jemand Angst gemacht hat. Sie gehen, weil sie nachgerechnet haben. Datensouveränität ist vom Juristentag in den Einkauf gewandert und <a class="inline" href="https://dataconomy.com/2026/06/08/why-european-workloads-are-leaving-us-cloud-in-2026/">wird dort auf dem ganzen Kontinent Woche für Woche entschieden</a>. Die Regulierung geht in diese Richtung, der Markt auch. Die Frage ist nicht „ob“, sondern „wann bei Ihnen“.</p>
 
-  <p>Die gute Nachricht: Sie müssen weder Ihr ERP von 1998 ersetzen noch ein CRM ohne API neu schreiben. Es genügt eine KI-Schicht, die bei Ihnen bleibt. In Ihren Systemen steckt bereits das Geschäftswissen von Jahrzehnten, TakeAny.AI macht es nutzbar. Kontrolliert und auf eigenem Grund.</p>
+  <p>Die gute Nachricht: Sie müssen weder Ihr ERP von 1998 ersetzen noch ein CRM ohne API neu schreiben. Es genügt eine KI-Schicht, die bei Ihnen bleibt. In Ihren Systemen steckt bereits das Geschäftswissen von Jahrzehnten, TakeAny.AI macht es nutzbar. Kontrolliert und auf Ihrer eigenen Infrastruktur.</p>
 
   <h2 id="faq">Häufige Fragen</h2>
   <div class="faq">
@@ -611,7 +611,7 @@ article h2 + p,article h3 + p{margin-top:0}
 
 <section class="cta-strip plum">
   <div class="container cta-grid">
-    <h2>Alles verstärken. <strong>Bei nichts Abstriche machen</strong></h2>
+    <h2>Volle Leistung. <strong>Ohne Abstriche bei der Kontrolle</strong></h2>
     <p class="sub">Die Agenten bekommen die Leistung. Die Schlüssel behalten Sie.</p>
     <div class="cta-bts">
       <a class="btn btn-lg ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>

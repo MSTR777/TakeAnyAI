@@ -604,7 +604,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
   <div class="container">
     <header class="section-head">
       <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Was Sie bekommen</span></span>
-      <h2>Ein Voicebot aus <strong>Inhalten, nicht aus Skripten</strong></h2>
+      <h2>Ein Voicebot auf Basis von <strong>Inhalten, nicht von Skripten</strong></h2>
     </header>
     <details class="more-d" style="display:block;margin:0 0 32px;max-width:860px"><summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p class="sub more-p" style="max-width:76ch" style="margin:0">Kein Sprachmenü, kein „Drücken Sie die 4 für Rechnungen“. Er antwortet aus derselben Wissensdatenbank wie Ihr Chat.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary></details>
     <div class="tab-row">
@@ -632,7 +632,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">System-Prompt</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Rolle, Ton und Themen, einmal festgelegt.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Der Prompt bestimmt Rolle, Themenbereich, Ton und die Regel, abzulehnen, wenn die Wissensdatenbank keine Antwort hat. Für Sprache kommt eine Zeile dazu: Fass dich kurz. Niemand will sich einen ganzen Absatz vorlesen lassen.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Im Prompt legen Sie Rolle, Themenbereich und Ton fest, und dass der Agent ablehnt, statt zu raten, wenn die Wissensdatenbank keine Antwort hergibt. Für Sprache kommt eine Zeile dazu: „Fass dich kurz.“ Niemand will sich einen ganzen Absatz vorlesen lassen.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         <figure class="uc-shot" style="margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff"><img src="/assets/platform/voicebot-agent-prompt.png" alt="TakeAny.AI-Konsole: Agent mit den Reitern Prompt, Tools, Data Sources und Security und einer Übersicht der Verbindungen" loading="lazy" style="display:block;width:100%;height:auto"></figure></div>
         </sc-if>
@@ -742,7 +742,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
         <sc-if value="{{ secActive3 }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:16px;padding:32px 32px 34px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)">
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Daten und Aufnahmen</span>
-          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Sie entscheiden, wohin der Ton geht.</h3>
+          <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Sie entscheiden, wohin die Audiodaten gehen.</h3>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin: 0px; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; cursor: pointer;" class="more-p">Ein externer Sprachanbieter erhält die Audiodaten. Antworten des Agenten werden ab dem ersten fertigen Satz gesprochen, der PII-Filter am Ausgang erfasst sie deshalb nicht. Berücksichtigen Sie das in Ihrer Datenschutzrichtlinie.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>

@@ -215,7 +215,7 @@ summary::-webkit-details-marker{display:none}
           "name": "Welche Systemvoraussetzungen hat TakeAny.AI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben."
+            "text": "TakeAny.AI braucht einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben."
           }
         },
         {
@@ -552,7 +552,7 @@ summary::-webkit-details-marker{display:none}
     <a href="#cost">Kosten</a>
     <a href="#models">Modelle</a>
     <a href="#blocks">Plattformmodule</a>
-    <a href="#observability">Beobachtbarkeit</a>
+    <a href="#observability">Observability</a>
     <a href="#deployment">Deployment</a>
   </div>
 </div>
@@ -660,7 +660,7 @@ summary::-webkit-details-marker{display:none}
           <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lit-deep)">Ebene 05 · Audit</span>
           <h3 style="margin:0;font-size:27px;font-weight:400;letter-spacing:-0.026em;line-height:1.2;color:var(--ink);text-wrap:pretty">Zentrale Logs und Verbrauchsdaten.</h3>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Vierzehn Log-Bereiche erfassen Token-Abrechnung, Firewall-Entscheidungen, Proxy-Verkehr und Abrufe auf Dokumentebene. Sie entstehen im laufenden Betrieb nebenbei, nicht in einem eigenen Integrationsprojekt.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Vierzehn Log-Bereiche erfassen Token-Abrechnung, Guardrail-Entscheidungen, Proxy-Verkehr und Abrufe auf Dokumentebene. Sie entstehen im laufenden Betrieb nebenbei, nicht in einem eigenen Integrationsprojekt.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Abfragbar pro Ressource</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Token-Verbrauch pro Agent und Modell</span></li>
@@ -752,7 +752,7 @@ summary::-webkit-details-marker{display:none}
             <h3 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--ink);text-wrap:pretty">14 Log-Bereiche, kein Extraprojekt</h3>
             <span class="exp-plus" aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:2px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:15px;line-height:1;color:var(--ink);transition:transform .18s ease">+</span>
           </summary>
-          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">14 Log-Bereiche: Token-Abrechnung, Firewall-Entscheidungen, Proxy-Verkehr und Abrufe auf Dokumentebene.</p>
+          <p style="margin:0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.55;color:var(--muted);text-wrap:pretty">14 Log-Bereiche: Token-Abrechnung, Guardrail-Entscheidungen, Proxy-Verkehr und Abrufe auf Dokumentebene.</p>
         </details>
       </div>
       </div>
@@ -806,13 +806,13 @@ summary::-webkit-details-marker{display:none}
           <figure class="showcase" style="margin:8px 0 0">
             <div class="frame">
               <div class="bar"><i></i><i></i><i></i><span class="u">guardrails · catalog</span></div>
-              <img src="/assets/docs/guardrails-catalog.png" alt="Der Katalog der Schutzmechanismen in TakeAny.AI: ein Eingangsfilter und ein Filter für personenbezogene Daten am Ausgang" loading="lazy">
+              <img src="/assets/docs/guardrails-catalog.png" alt="Der Guardrail-Katalog in TakeAny.AI: ein Eingangsfilter und ein Filter für personenbezogene Daten am Ausgang" loading="lazy">
             </div>
             <figcaption><span class="fc-tag">Guardrails</span><span>Eingangsfilter (Wolf Defender, LLM-Judge oder Klassifikator) und ein Filter für personenbezogene Daten am Ausgang. Einmal angelegt, weisen Sie sie den Kanälen des Agenten zu.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Die Prüfung läuft, bevor die Nachricht das Modell des Agenten erreicht. Sichere Inhalte gehen durch, unsichere stoppen die Anfrage, und der Nutzer erhält die Ablehnung, die Sie formuliert haben. Eine fehlgeschlagene Prüfung wird nicht stillschweigend übergangen: Im Zweifel wird blockiert.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
-            <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Die Schutzmechanismen sind wiederverwendbare Richtlinien und werden pro Schnittstelle zugewiesen: interner Chat, WebWidget, API und der OpenAI-kompatible Endpunkt. Dazu kommt Content Processing, das nicht vertrauenswürdige Tool-Ausgaben prüft, bevor sie in die Schleife zurückkehren.</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Guardrails sind wiederverwendbare Richtlinien und werden pro Schnittstelle zugewiesen: interner Chat, WebWidget, API und der OpenAI-kompatible Endpunkt. Dazu kommt Content Processing, das nicht vertrauenswürdige Tool-Ausgaben prüft, bevor sie in die Schleife zurückkehren.</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Internal</strong>: ein deterministischer Scanner für Prompt Injection und der lokal gehostete Klassifikator Wolf Defender Small v2. Kein externer Inferenzaufruf.</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Generic Judge</strong>: Ihre Richtlinie in natürlicher Sprache, bewertet von einem beliebigen OpenAI-kompatiblen Modell.</span></li>
             <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Llama Guard</strong> und <strong style="color:var(--ink);font-weight:500">ShieldGemma</strong>: für Installationen, die bereits ein passendes Sicherheitsmodell nutzen.</span></li>
@@ -833,7 +833,7 @@ summary::-webkit-details-marker{display:none}
           </figure>
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Was im Prompt stand, was abgerufen wurde, was das Modell zurückgab, welche Tools liefen und was es gekostet hat: All das wird im laufenden Betrieb automatisch aufgezeichnet.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
-            <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Die Transparenzpflichten nach Artikel 50 gelten seit dem 2. August 2026. Die Pflichten für Hochrisikosysteme nach Anhang III gelten ab dem 2. Dezember 2027. Sie bauen also eine Architektur auf und kaufen keinen Patch.</p><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Darunter liegen klar getrennte Rollen. <strong style="color:var(--ink);font-weight:500">Admins</strong> konfigurieren das System, <strong style="color:var(--ink);font-weight:500">Operatoren</strong> überwachen den Betrieb, und <strong style="color:var(--ink);font-weight:500">User</strong> erreichen nur die Agenten und Apps, die ihnen ausdrücklich zugewiesen sind.</p><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Entschieden wird auf dem Server, für jede geschützte Route, nicht durch das Ausblenden von Schaltflächen. Geänderte Rechte beenden die Sitzungen des Nutzers, der letzte aktive Administrator lässt sich weder herabstufen noch entfernen, und jede Änderung schreibt einen Eintrag mit Akteur, Aktion, Ziel und Ergebnis.</p></div>
+            <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Die Transparenzpflichten nach Artikel 50 gelten seit dem 2. August 2026. Die Pflichten für Hochrisikosysteme nach Anhang III gelten ab dem 2. Dezember 2027. Sie bauen also eine Architektur auf und kaufen keinen Patch.</p><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Darunter liegen klar getrennte Rollen. <strong style="color:var(--ink);font-weight:500">Admins</strong> konfigurieren das System, <strong style="color:var(--ink);font-weight:500">Operatoren</strong> überwachen den Betrieb, und <strong style="color:var(--ink);font-weight:500">User</strong> erreichen nur die Agenten und Apps, die ihnen ausdrücklich zugewiesen sind.</p><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Entschieden wird auf dem Server, für jede geschützte Route, nicht durch das Ausblenden von Schaltflächen. Geänderte Rechte beenden die Sitzungen des Nutzers, der letzte aktive Administrator lässt sich weder herabstufen noch entfernen, und jede Änderung erzeugt einen Eintrag mit Akteur, Aktion, Ziel und Ergebnis.</p></div>
           </details>
         </div>
       </sc-if>
@@ -1352,7 +1352,7 @@ summary::-webkit-details-marker{display:none}
             <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
 <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>In einem freigegebenen Ordner lesen, ändern, erstellen und löschen Agenten Dateien. Eine einzeln freigegebene Datei lässt sich nur bearbeiten</span></li>
 <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Share to Library</strong> verschiebt ein Element nach Bestätigung aus dem Gespräch in die Bibliothek</span></li>
-<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Jede Änderung durch einen Agenten setzt voraus, dass der Nutzer aktuell in die Bibliothek schreiben darf</span></li>
+<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Jede Änderung durch einen Agenten setzt voraus, dass der Nutzer in diesem Moment in die Bibliothek schreiben darf</span></li>
 <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Bis zu 10.000 Dateien und 4 GiB pro Nutzer</span></li>
 </ul></div>
           </details>
@@ -1490,7 +1490,7 @@ summary::-webkit-details-marker{display:none}
             <figcaption><span class="fc-tag">Wissensdatenbanken</span><span>Zuerst legen Sie Quellen an, dann fassen Sie sie zu einer Wissensdatenbank für Agenten zusammen.</span></figcaption>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Eine Quelle kann aus Dateien, einer Linkliste oder einer ganzen Website bestehen. Eine „rolling“ Wissensdatenbank nutzt immer den aktuellen Inhalt, eine „strict“ arbeitet mit einer eingefrorenen, veröffentlichten Version. Der Agent antwortet mit Quellenangabe.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Eine Quelle kann aus Dateien, einer Linkliste oder einer ganzen Website bestehen. Im Modus „rolling“ nutzt eine Wissensdatenbank immer den aktuellen Inhalt, im Modus „strict“ eine eingefrorene, veröffentlichte Version. Der Agent antwortet mit Quellenangabe.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
       </sc-if>
@@ -1508,8 +1508,8 @@ summary::-webkit-details-marker{display:none}
           <details class="more-d" style="display:block">
             <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Datensätze entstehen aus CSV- oder XLSX-Dateien oder aus einer PostgreSQL-Abfrage, immer als versionierter Snapshot. Darauf bauen Sie Analyseprodukte auf: gemeinsam gekaufte Produkte und Kundensegmente. Der Agent sieht nur die veröffentlichte Version.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary><div style="display:flex;flex-direction:column;gap:16px;margin-top:16px"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
 <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">PostgreSQL-Quelle</strong>: <strong style="color:var(--ink);font-weight:500">Refresh from source</strong> führt Ihr <code>SELECT</code> in einer rein lesenden Transaktion aus und speichert das Ergebnis als neue Version. Agenten fragen nie die Produktivdatenbank ab</span></li>
-<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Customer Segmentation</strong>: jeder Kunde in einem von sechs Segmenten, je nachdem, wie kürzlich, wie oft und für wie viel er gekauft hat, von Champions bis Dormant. Der Agent findet Kunden nach Name oder Segment</span></li>
-<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Association Recommender</strong>: gemeinsam gekaufte Produkte, mit Belegen zu jeder Empfehlung und einem Qualitätsvergleich gegen eine Bestsellerliste bei jedem Build</span></li>
+<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Customer Segmentation</strong>: jeder Kunde in einem von sechs Segmenten, je nachdem, wann er zuletzt, wie oft und für wie viel er gekauft hat, von Champions bis Dormant. Der Agent findet Kunden nach Name oder Segment</span></li>
+<li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span><strong style="color:var(--ink);font-weight:500">Association Recommender</strong>: gemeinsam gekaufte Produkte, mit Belegen zu jeder Empfehlung und einem Qualitätsvergleich mit einer Bestsellerliste bei jedem Build</span></li>
 <li style="display:grid;grid-template-columns:14px 1fr;gap:11px;font-size:15.5px;line-height:1.55;color:var(--muted)"><span style="color:var(--ink)">—</span><span>Eine neue Version des Datensatzes baut die zugehörigen Produkte automatisch neu. Ein fehlgeschlagener Build ersetzt nie einen funktionierenden</span></li>
 </ul></div>
           </details>
@@ -1597,7 +1597,7 @@ summary::-webkit-details-marker{display:none}
 <section class="section" id="observability" data-screen-label="08 Observability">
   <div class="container">
     <header class="section-head">
-      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Beobachtbarkeit</span></span>
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>Observability</span></span>
       <h2>Jedes Ereignis protokolliert, <strong>filterbar pro Ressource</strong></h2>
     </header>
     <p class="sub sec-more" style="margin:0 0 32px;max-width:860px">Die Logs sind in Bereiche gegliedert und lassen sich nach Datum, Agent, Sitzung und Status filtern. Der Token-Verbrauch wird gesondert im Bereich Budget ausgewertet.</p>
@@ -1671,7 +1671,7 @@ summary::-webkit-details-marker{display:none}
             </div>
           </figure>
           <details class="more-d" style="display:block">
-            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Sie sehen, welcher Agent und welcher Ingress das Gespräch geführt haben, wie viele Nachrichten es gab, wie viele Wissensdatenbanken genutzt wurden und ob ein Schutzmechanismus angeschlagen hat. Eine Sitzung mit Fehler lässt sich bis zum einzelnen Schritt aufklappen.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
+            <summary class="more-s" style="display:flex;flex-direction:column;gap:8px;cursor:pointer"><p style="margin:0;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty" class="more-p">Sie sehen, welcher Agent und welcher Ingress das Gespräch geführt haben, wie viele Nachrichten es gab, wie viele Wissensdatenbanken genutzt wurden und ob ein Guardrail angeschlagen hat. Eine Sitzung mit Fehler lässt sich bis zum einzelnen Schritt aufklappen.</p><span class="more-l" style="font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px"></span></summary>
           </details>
         </div>
       </sc-if>
@@ -1788,7 +1788,7 @@ summary::-webkit-details-marker{display:none}
         <ul class="sec-list">
           <li>Agenten sprechen per REST-API oder SOAP mit Ihren Systemen: Sie lesen Daten und nehmen Änderungen vor</li>
           <li>RAG auf Ihrer Wissensdatenbank</li>
-          <li>Workflows, in denen ein Agent einen ganzen Prozess über Ihre APIs ausführt, unter Kontrolle</li>
+          <li>Workflows, in denen ein Agent einen ganzen Prozess über Ihre APIs ausführt, mit klaren Grenzen</li>
           <li>PostgreSQL: Snapshots ausgewählter Tabellen in einen lokalen Data Lake, z. B. für klassisches ML</li>
           <li>Oracle: Konnektor in Vorbereitung</li>
         </ul>
@@ -1829,7 +1829,7 @@ summary::-webkit-details-marker{display:none}
         <span style="display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)">02</span>
         <h3 style="margin:12px 0 14px;font-size:19px;letter-spacing:-0.02em;line-height:1.15">Zugriff und Secrets</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Secrets-Tresor<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">AES-256-GCM</sup></span>
+          <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Secrets-Speicher<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">AES-256-GCM</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">Passwörter<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">ARGON2ID</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">RBAC<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">PRO RESSOURCE</sup></span>
           <span style="display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;letter-spacing:-0.01em;color:var(--ink)">SSO<sup style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.06em;color:var(--muted-2)">OIDC + PKCE</sup></span>
@@ -1873,7 +1873,7 @@ summary::-webkit-details-marker{display:none}
     <header class="section-head"><span class="section-num">FAQ</span><h2>Häufige <strong>Fragen</strong></h2></header>
     <div class="faq-list">
 <details><summary><h3>Was gehört zu einer KI-Agenten-Plattform?</h3><span class="pl" aria-hidden="true"></span></summary><p>Fünf Bausteine: Orchestrierung der Agenten, kontrollierte Ausführung, Tools und Integrationen, Richtlinien mit Guardrails sowie Audit und Kostenkontrolle. TakeAny.AI bündelt sie in einer Konsole auf Ihrem eigenen Server.</p></details>
-<details><summary><h3>Welche Systemvoraussetzungen hat TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben.</p></details>
+<details><summary><h3>Welche Systemvoraussetzungen hat TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>TakeAny.AI braucht einen Linux-Host mit KVM, physisch oder virtuell, mit mindestens 8 CPU-Kernen und 16 GB RAM. Docker, Kubernetes und eine externe Datenbank sind nicht nötig. Eine GPU brauchen Sie nur, wenn Sie Modelle lokal betreiben.</p></details>
 <details><summary><h3>Unterstützt TakeAny.AI Single Sign-on und Rollen aus Entra ID?</h3><span class="pl" aria-hidden="true"></span></summary><p>Ja. Die Anmeldung läuft über OpenID Connect, Konten und Gruppen kommen per SCIM 2.0 aus Entra ID oder einem anderen Verzeichnis. Welche Agenten, Daten und Dokumente eine Gruppe nutzen darf, legen Sie in TakeAny.AI fest.</p></details>
 <details><summary><h3>Was ist MCP, und unterstützt TakeAny.AI das Protokoll?</h3><span class="pl" aria-hidden="true"></span></summary><p>Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Agenten Tools und Datenquellen ansprechen. TakeAny.AI bindet MCP-Server als Integrationen an. Für Aufrufe, die Daten ändern, können Sie eine Freigabe durch einen Menschen verlangen.</p></details>
 <details><summary><h3>Laufen Agenten in einer Sandbox?</h3><span class="pl" aria-hidden="true"></span></summary><p>Die Agenten selbst laufen auf dem Host, begrenzt durch Rechte, Guardrails und Limits. Drei riskante Hilfsprozesse laufen in isolierten Firecracker-microVMs: Browser-Automatisierung, Dokumenten-Rendering und RAG-Indexierung.</p></details>
