@@ -6,12 +6,13 @@
 <script src="/support.js"></script>
 <link rel="alternate" hreflang="en" href="https://takeany.ai/en/how-we-differ">
 <link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/czym-sie-rozniemy">
+<link rel="alternate" hreflang="de" href="https://takeany.ai/de/was-uns-unterscheidet">
 <link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/how-we-differ">
 </head>
 <body>
 <x-dc>
 <helmet>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');l=l==='pl'||l==='de'?l:'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='en'?'zz':l)+x;},true);</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -27,7 +28,7 @@
   gtag('js', new Date());
   gtag('config', 'G-5ZKRS09ZYX');
 </script>
-<script src="/assets/consent.js?v=3" defer></script>
+<script src="/assets/consent.js?v=4" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -397,6 +398,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
 <meta property="og:url" content="https://takeany.ai/en/how-we-differ">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="de_DE">
 <meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TakeAny.AI vs orchestration platforms, open-weight models and RAG chats: the market matrix">
@@ -1461,6 +1463,7 @@ section.section:not(.partners)::before{content:"";position:absolute;top:-2px;lef
           <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--ink);padding:6px 0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.9 8h12.2"></path><path d="M8 1.8c1.7 1.7 2.6 3.8 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.8Z"></path></svg><span>English</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;opacity:.7"><path d="M3 4.8 6 7.8l3-3"></path></svg></summary>
           <div role="group" aria-label="Language" style="position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;min-width:168px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column">
             <a href="/en/how-we-differ" hreflang="en" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-3)">English<span style="font-size:11px;font-family:var(--font-mono)">✓</span></a>
+            <a href="/de/was-uns-unterscheidet" hreflang="de" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Deutsch</a>
             <a href="/pl/czym-sie-rozniemy" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
           </div>
         </details>
