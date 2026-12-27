@@ -1,7 +1,8 @@
 # TakeAny.AI — Netlify redirects
 
-# Root: visitor language
-/      /pl/  302  Language=pl
+# Root: visitor location (GeoIP). Poland -> PL, everyone else -> EN.
+# Language=pl was dropped: it read only the first browser language, so Polish browsers abroad got PL.
+/      /pl/  302  Country=pl
 /      /en/  302
 
 # Pretty URLs -> page files
