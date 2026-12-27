@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+<link rel="alternate" hreflang="en" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
+<link rel="alternate" hreflang="pl" href="https://takeany.ai/pl/zastosowania/rag-dla-firmy">
+<link rel="alternate" hreflang="de" href="https://takeany.ai/de/anwendungsfaelle/rag-on-premise">
+<link rel="alternate" hreflang="x-default" href="https://takeany.ai/en/use-cases/self-hosted-rag-assistant">
+<style id="seo-faq-uc-css">
+#faq-uc .faq-list{max-width:920px;border-top:1px solid var(--line)}
+#faq-uc details{border-bottom:1px solid var(--line)}
+#faq-uc summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 4px;cursor:pointer;list-style:none}
+#faq-uc summary::-webkit-details-marker{display:none}
+#faq-uc summary h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+#faq-uc .pl{flex:none;width:22px;height:22px;position:relative}
+#faq-uc .pl::before,#faq-uc .pl::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:1.5px;background:var(--ink);transition:transform 180ms ease}
+#faq-uc .pl::after{transform:rotate(90deg)}
+#faq-uc details[open] .pl::after{transform:rotate(0)}
+#faq-uc details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+<style id="howto-css">
+.howto{margin:0;padding:28px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.howto svg{display:block;width:100%;height:auto}
+.howto .howto-m{display:none;max-width:460px;margin:0 auto}
+.howto-extra{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--muted)}
+.howto-extra b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.howto{padding:0;border:0;border-radius:0}.howto .howto-d{display:none}.howto .howto-m{display:block}}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');l=l==='pl'||l==='de'?l:'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='en'?'zz':l)+x;},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('takeany-consent-v1')); } catch(e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (c && c.analytics) ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-5ZKRS09ZYX');
+</script>
+<script src="/assets/consent.js?v=4" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/theme.css">
+<script src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/_ds_bundle.js"></script>
+
+<style>/* design-system accent-preview widget is not site chrome */ .acc-switch{display:none!important}
+.uc-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+@media (max-width:900px){.uc-hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+.uc-crumb{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.uc-crumb a{color:var(--muted);text-decoration:none}
+.uc-crumb a:hover{color:var(--ink)}
+.uc-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.uc-figslot{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-height:280px;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+/* accent pilot: green signals "live / active / verified" */
+.uc-card:hover{border-color:var(--lit-deep,#7426E8)}
+[data-rail-nav]:hover:not(:disabled){background:var(--lit-deep,#7426E8)!important;border-color:var(--lit-deep,#7426E8)!important;color:var(--paper)!important}
+[data-rail-nav]:disabled{opacity:.25;cursor:default!important}
+[data-rail-dots] button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--muted);opacity:.3;cursor:pointer;transition:width .25s,opacity .25s,background .25s}
+[data-rail-dots] button[aria-current="true"]{width:24px;opacity:1;background:var(--ink)}
+.page-head .lede strong{color:var(--lit-deep,#7426E8)}
+.section-head .sub strong{color:var(--lit-deep,#7426E8)}
+a:hover .arrow{color:var(--lit-deep,#7426E8)}
+.uc-rail{display:flex!important;grid-template-columns:none!important;column-gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:var(--gutter);scroll-padding-right:var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:2px var(--gutter) 8px}
+.uc-rail::-webkit-scrollbar{display:none}
+.uc-rail>.uc-card{flex:0 0 340px;scroll-snap-align:start}
+@media (max-width:760px){.uc-rail>.uc-card{flex:0 0 84%}}
+.uc-figslot img{width:100%;height:auto;border-radius:8px}
+.tab-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+.tab-rail{display:flex;flex-direction:column;gap:2px}
+.tab-shot .frame img{display:block;width:100%;max-height:340px;height:auto;object-fit:contain;object-position:top center;background:var(--paper)}
+@media (max-width:1000px){.tab-shot .frame img{max-height:240px}}
+@media (max-width:1200px){.tab-row{grid-template-columns:200px minmax(0,1fr);gap:28px}}
+@media (max-width:1000px){.uc-caps,.uc-rel{grid-template-columns:1fr}.uc-how{grid-template-columns:1fr;gap:28px}.tab-row{grid-template-columns:1fr;gap:24px}}
+@media (max-width:720px){.section-head .section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}.tab-rail{flex-direction:row;flex-wrap:wrap;gap:8px}.tab-rail>div{width:100%}}
+:root{--icn-accent:#8B3DFF;--icn-ink:#1A1A1A}
+.icn{width:24px;height:24px;display:inline-block;vertical-align:middle;flex:0 0 auto;color:var(--icn-ink);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icn-20{width:20px;height:20px;stroke-width:2}
+.section-num:has(.icn)::before{display:none!important}
+/* section divider standard (Home) */
+section.section:not(.partners){border-top:2px solid var(--ink)!important;position:relative}
+section.section:not(.partners)::before{content:"";position:absolute;top:-2px;left:0;width:92px;height:2px;background:var(--lit)}
+.section-head .section-num{color:var(--lit)!important;border-top:0!important;padding-top:0!important}
+.page-head{border-bottom:0!important}
+.cta-link:hover{text-decoration-thickness:2px!important;color:var(--ink)}
+</style>
+<title>RAG on-premise: KI für Ihre Firmendokumente | TakeAny.AI</title>
+<meta name="description" content="Enterprise-RAG on-premise: Ein KI-Assistent beantwortet Fragen aus Ihren Dokumenten, mit Quellenangabe und Zugriffsrechten, auf Ihrer eigenen Infrastruktur.">
+<link rel="canonical" href="https://takeany.ai/de/anwendungsfaelle/rag-on-premise">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TakeAny.AI">
+<meta property="og:title" content="RAG on-premise: KI für Ihre Firmendokumente | TakeAny.AI">
+<meta property="og:description" content="Ein KI-Assistent beantwortet Fragen aus Ihren Dokumenten, mit Quellenangabe und Zugriffsrechten, auf Ihrer eigenen Infrastruktur.">
+<meta property="og:url" content="https://takeany.ai/de/anwendungsfaelle/rag-on-premise">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG on-premise: KI für Ihre Firmendokumente | TakeAny.AI">
+<meta name="twitter:description" content="Ein KI-Assistent beantwortet Fragen aus Ihren Dokumenten, mit Quellenangabe und Zugriffsrechten, auf Ihrer eigenen Infrastruktur.">
+<meta name="twitter:image" content="https://takeany.ai/assets/og/og-takeany-de.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": "https://takeany.ai/de/anwendungsfaelle/rag-on-premise",
+      "name": "RAG für Unternehmen: Mit lokalen Modellen bleiben Ihre Daten in Ihrer Umgebung.",
+      "description": "Ein KI-Assistent beantwortet Fragen aus Ihren Dokumenten, mit Quellenangabe und Zugriffsrechten, auf Ihrer eigenen Infrastruktur.",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://takeany.ai/de/anwendungsfaelle"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://takeany.ai/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anwendungsfälle",
+          "item": "https://takeany.ai/de/anwendungsfaelle"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG-Assistent",
+          "item": "https://takeany.ai/de/anwendungsfaelle/rag-on-premise"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://takeany.ai/de/anwendungsfaelle/rag-on-premise#faq",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist der RAG-Assistent von TakeAny.AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Agent, der Fragen aus den Dokumenten Ihrer Organisation beantwortet (Retrieval-Augmented Generation) und zu jeder Antwort die Quelle zeigt. Wissensdatenbank und Index laufen auf Ihrem Server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Verlassen Dokumente das Unternehmen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nicht mit einem lokalen Modell: Dokumente, Index und Antworten bleiben in Ihrer Umgebung, und die Plattform kann air-gapped laufen. Binden Sie ein Cloud-Modell an, gehen die für eine Antwort nötigen Textabschnitte an diesen Anbieter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wer hat Zugriff auf die Wissensdatenbank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wem Sie ihn geben. Rechte vergeben Sie pro Agent und pro Wissensdatenbank, und jede Zugriffsänderung steht im Audit-Log: Akteur, Aktion, Ziel und Ergebnis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie unterstützt RAG bei DSGVO und EU AI Act?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mit Mechanismen, die Sie bei Ihren Pflichten unterstützen: Zugriffskontrolle, Filter für personenbezogene Daten am Ausgang und Logs (Artikel 12 des AI Act regelt Aufzeichnungspflichten). Die Plattform ist nicht zertifiziert und ersetzt Ihr Compliance-Programm nicht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist RAG, einfach erklärt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retrieval-Augmented Generation (RAG) verbindet eine Suche mit einem Sprachmodell. Das System findet zuerst passende Stellen in Ihren Dokumenten, dann formuliert das Modell daraus eine Antwort mit Quelle. Ihre Dokumente müssen dafür nicht ins Modell trainiert werden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist ein lokales RAG automatisch DSGVO-konform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Der lokale Betrieb vermeidet die Übermittlung an Dritte, aber Rechtsgrundlage, Zugriffsrechte, Löschfristen und Dokumentation müssen Sie weiterhin regeln. TakeAny.AI unterstützt Sie dabei mit Rechten pro Wissensdatenbank, einem Filter für personenbezogene Daten und einem Audit-Trail."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  function upd(){ var b=document.getElementById('backTop'); if(!b) return;
+    var on = window.scrollY > 600;
+    b.style.opacity = on ? '1' : '0';
+    b.style.pointerEvents = on ? 'auto' : 'none';
+    b.style.transform = on ? 'translateY(0)' : 'translateY(10px)';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd, {passive:true});
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('#backTop');
+    if (a) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+  setInterval(upd, 500);
+})();
+</script>
+<style>.lang-picker summary::-webkit-details-marker{display:none}.lang-picker summary::marker{content:""}.lang-picker[open] summary svg:last-of-type{transform:rotate(180deg)}.lang-picker a:hover{background:var(--paper-3);color:var(--ink)}
+.section-head>.section-num{width:auto!important;max-width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+.section-head>*{min-width:0}
+</style>
+<script>
+(function(){
+  if (window.__takeanyNav) return; window.__takeanyNav = 1;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('#navToggle');
+    if (t){ e.preventDefault(); document.body.classList.toggle('mm-open'); return; }
+    var link = e.target && e.target.closest && e.target.closest('.mobile-menu a');
+    if (link) document.body.classList.remove('mm-open');
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 820) document.body.classList.remove('mm-open'); }, {passive:true});
+})();
+</script>
+<script>
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('[data-rail-nav]');
+    if (!b) return;
+    e.preventDefault();
+    var sec = b.closest('section');
+    var rail = sec && sec.querySelector('.uc-rail');
+    if (!rail) return;
+    var card = rail.querySelector('.uc-card');
+    var step = card ? card.offsetWidth + 20 : 340;
+    var max = rail.scrollWidth - rail.clientWidth;
+    var target = rail.scrollLeft + (b.getAttribute('data-rail-nav') === 'next' ? step : -step);
+    target = Math.max(0, Math.min(max, target));
+    var before = rail.scrollLeft;
+    rail.scrollTo({ left: target, behavior: 'smooth' });
+    setTimeout(function(){ if (Math.abs(rail.scrollLeft - before) < 2) rail.scrollLeft = target; }, 260);
+  });
+</script>
+<script>
+(function(){
+  if (window.__takeanyRailDots) return; window.__takeanyRailDots = 1;
+  function setup(sec){
+    var rail = sec.querySelector('.uc-rail'), dots = sec.querySelector('[data-rail-dots]');
+    if (!rail || !dots || dots.__done) return; dots.__done = 1;
+    var cards = rail.querySelectorAll('.uc-card');
+    var prev = sec.querySelector('[data-rail-nav="prev"]'), next = sec.querySelector('[data-rail-nav="next"]');
+    function pages(){ var c = cards[0]; if (!c) return 1; var step = c.offsetWidth + 20; return Math.max(1, Math.ceil((rail.scrollWidth - rail.clientWidth - 4) / step) + 1); }
+    function build(){
+      var n = pages(); dots.innerHTML = '';
+      for (var i=0;i<n;i++){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Karte '+(i+1)); (function(i,n){ d.onclick=function(){ var c=cards[0], mx=rail.scrollWidth-rail.clientWidth; rail.scrollTo({left: i===n-1 ? mx : Math.min(i*(c.offsetWidth+20), mx), behavior:'smooth'}); }; })(i,n); dots.appendChild(d); }
+      upd();
+    }
+    function upd(){
+      var max = rail.scrollWidth - rail.clientWidth, n = dots.children.length;
+      var i = max > 0 ? Math.round(rail.scrollLeft / max * (n-1)) : 0;
+      for (var k=0;k<n;k++) dots.children[k].setAttribute('aria-current', k===i ? 'true' : 'false');
+      if (prev) prev.disabled = rail.scrollLeft < 4;
+      if (next) next.disabled = rail.scrollLeft > max - 4;
+      sec.querySelector('.rail-nav').style.display = max > 4 ? 'flex' : 'none';
+    }
+    rail.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', build, {passive:true});
+    window.addEventListener('load', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (window.ResizeObserver) { var lw = -1; new ResizeObserver(function(){ var w = rail.scrollWidth + 'x' + rail.clientWidth; if (w !== lw) { lw = w; build(); } }).observe(rail); }
+    dots.__build = build;
+    build();
+  }
+  function scan(){ document.querySelectorAll('.uc-rail').forEach(function(r){ var s=r.closest('section'); if (s) setup(s); }); }
+  var tries = 0, iv = setInterval(function(){ scan(); document.querySelectorAll('[data-rail-dots]').forEach(function(d){ if (d.__build) d.__build(); }); if (++tries > 20) clearInterval(iv); }, 300);
+})();
+</script>
+<style>.rm-btn{display:none}
+@media (max-width:760px){
+.rm-p:not(.rm-open)>.rm-hide{display:none!important}
+.rm-p:not(.rm-open)>.rm-clamp,.rm-c:not(.rm-open){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.rm-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;grid-column:1/-1;width:auto;margin:0;padding:8px 0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.rm-btn::after{content:"↓";display:inline-block;text-decoration:none;color:var(--lit)}
+.rm-p.rm-open>.rm-btn::after,.rm-c.rm-open+.rm-btn::after{content:"↑"}
+}</style>
+<script>
+(function(){
+  if (window.__takeanyRM) return; window.__takeanyRM = 1;
+  var mq = window.matchMedia('(max-width:760px)');
+  var pl = (document.documentElement.lang || '').indexOf('pl') === 0;
+  var L = ['Mehr anzeigen', 'Weniger anzeigen'];
+  var SKIP = 'nav,footer,form,details,summary,table,.page-head,.gs-hero,.hero,.mobile-menu,.nav-wrap,.subnav-wrap,.cta-strip,.tldr,.faq,.foot-top,.foot-bottom,.rm-btn,[data-rm-skip]';
+  var MEDIA = 'img,figure,svg,video,iframe,h1,h2,h3,h4,button,input,select,textarea,a.btn';
+  function len(e){ return (e.textContent || '').replace(/\s+/g, ' ').trim().length; }
+  function addBtn(target, after){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rm-btn'; b.textContent = L[0]; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function(){
+      var o = target.classList.toggle('rm-open');
+      b.textContent = o ? L[1] : L[0]; b.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (!o) { var r = target.getBoundingClientRect(); if (0 > r.top) window.scrollBy(0, r.top - 90); }
+    });
+    if (after) after.parentNode.insertBefore(b, after.nextSibling); else target.appendChild(b);
+  }
+  function scan(){
+    if (!mq.matches || document.querySelector('.read-prog')) return;
+    var groups = new Map();
+    document.querySelectorAll('body p, body ul, body ol').forEach(function(e){
+      if (e.closest(SKIP) || e.closest('.rm-p') || e.classList.contains('rm-c')) return;
+      var p = e.parentElement; if (!p || p.getAttribute('data-rm')) return;
+      if (!groups.has(p)) groups.set(p, []);
+      groups.get(p).push(e);
+    });
+    groups.forEach(function(blocks, p){
+      var total = 0; blocks.forEach(function(b){ total += len(b); });
+      if (blocks.length >= 2 && total > 600) {
+        var first = null, hide = [], hidden = 0;
+        [].slice.call(p.children).forEach(function(k){
+          var t = k.tagName.toUpperCase();
+          var textish = /^(P|UL|OL|BLOCKQUOTE)$/.test(t) || (t === 'DIV' && !k.querySelector(MEDIA) && len(k) > 0);
+          if (!textish) return;
+          if (!first) { first = k; return; }
+          hide.push(k); hidden += len(k);
+        });
+        p.setAttribute('data-rm', '1');
+        if (hidden >= 150) {
+          p.classList.add('rm-p');
+          hide.forEach(function(k){ k.classList.add('rm-hide'); });
+          if (first && first.tagName.toUpperCase() === 'P' && len(first) > 300) first.classList.add('rm-clamp');
+          addBtn(p);
+          return;
+        }
+      }
+      blocks.forEach(function(b){
+        if (b.tagName.toUpperCase() === 'P' && len(b) > 300) { b.classList.add('rm-c'); addBtn(b, b); }
+      });
+    });
+  }
+  var t = 0;
+  function queue(){ clearTimeout(t); t = setTimeout(scan, 150); }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  if (mq.addEventListener) mq.addEventListener('change', queue);
+  document.addEventListener('DOMContentLoaded', queue);
+  window.addEventListener('load', queue);
+})();
+</script>
+<style>/* mobile pass: shared fixes */
+@media (max-width:720px){
+  html,body{overflow-x:clip}
+  .section-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+  .section-head > *{grid-column:auto!important;max-width:100%!important;margin-left:0!important;min-width:0}
+  footer .foot-top{grid-template-columns:1fr 1fr!important;gap:32px 20px!important}
+  footer .foot-brand{grid-column:1 / -1}
+  footer .foot-col{min-width:0}
+  footer .foot-col a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+  footer .btn{margin-left:0!important}
+  .exp-sum{min-height:44px}
+  .pr-grid,.pr-incl,.pr-addons,.pr-faq,.lic-steps{grid-template-columns:minmax(0,1fr)!important}
+  .pr-grid > *,.pr-incl > *,.pr-addons > *,.pr-faq > *,.uc-card{min-width:0;overflow-wrap:anywhere}
+  #licensing-brief [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+  #licensing-brief *{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding-left:14px!important;padding-right:14px!important;font-size:13px!important}
+}
+</style>
+</helmet>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sec" viewBox="0 0 24 24"><path d="M8 3.6v16.8M16 3.6v16.8"></path><path d="M2.6 12h18.8M18.4 9.2 21.4 12l-3 2.8" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-mdl" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2"></rect><rect x="10.6" y="10.6" width="2.8" height="2.8" rx="0.9" fill="currentColor" stroke="none"></rect><path d="M7 10.2H4.4M7 13.8H4.4M17 10.2h2.6M17 13.8h2.6"></path><path d="M6.4 3.6h11.2M15.4 1.8l2.2 1.8-2.2 1.8" stroke="var(--icn-accent)"></path><path d="M17.6 20.4H6.4M8.6 18.6 6.4 20.4l2.2 1.8" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-cost" viewBox="0 0 24 24"><path d="M3 20.6h18"></path><rect x="4.4" y="9.6" width="4" height="9" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="10" y="12.6" width="4" height="6" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="15.6" y="15.2" width="4" height="3.4" rx="1.2" fill="currentColor" stroke="none"></rect><path d="M5 5.6 12 9l6.6 3.2M18.6 12.2l-2.9-.5M18.6 12.2l.2-2.9" stroke="var(--icn-accent)"></path></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="2.6" y="3.6" width="18.8" height="16.8" rx="2.6"></rect><path d="M2.6 8.6h18.8"></path><rect x="5.6" y="11.4" width="5.4" height="6.4" rx="1.2" fill="currentColor" stroke="none"></rect><rect x="13.4" y="11.4" width="5" height="2.2" rx="1.1" fill="currentColor" stroke="none"></rect><rect x="13.4" y="15.6" width="5" height="2.2" rx="1.1" fill="var(--icn-accent)" stroke="none"></rect></symbol>
+<symbol id="i-prem" viewBox="0 0 24 24"><rect x="4.6" y="2.8" width="14.8" height="15.4" rx="2.2"></rect><path d="M4.6 7.9h14.8M4.6 13h14.8"></path><circle cx="7.6" cy="5.35" r="1.05" fill="currentColor" stroke="none"></circle><circle cx="7.6" cy="10.45" r="1.05" fill="currentColor" stroke="none"></circle><path d="M2.2 21.4h19.6" stroke="var(--icn-accent)"></path></symbol>
+</defs></svg>
+
+
+<div class="nav-wrap ta-nav" data-screen-label="Nav">
+  <div class="container nav">
+    <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" tone="butter" height="32px" hint-size="168px,32px"></x-import></a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="/de/anwendungsfaelle" class="active">Anwendungsfälle</a>
+      <a href="/de/produkt">Produkt</a>
+      <a href="/de/preise">Preise</a>
+      <a href="/en/docs">Doku</a>
+      <a href="/de/blog">Blog</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <button id="navToggle" class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <div class="mm-inner">
+      <nav class="mm-links" aria-label="Mobile Navigation">
+        <a href="/de/">Startseite</a>
+        <a href="/de/anwendungsfaelle">Anwendungsfälle</a>
+        <a href="/de/produkt">Produkt</a>
+        <a href="/de/preise">Preise</a>
+        <a href="/en/docs">Doku</a>
+        <a href="/de/blog">Blog</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn btn-primary" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="page-head" data-screen-label="01 Hero">
+  <div class="container uc-hero-grid">
+   <div>
+    <p class="uc-crumb"><a href="/de/anwendungsfaelle">Anwendungsfälle</a> <span aria-hidden="true">/</span> <span style="color:var(--ink)">RAG-Assistent</span></p>
+    <span class="eyebrow"><span class="dot"></span>Enterprise-RAG, lokal betrieben</span>
+    <h1 style="max-width:26ch">RAG für Ihr Unternehmen, <strong>auf Ihrem eigenen Server</strong></h1>
+    <p class="lede" style="max-width:76ch">Ein KI-Assistent, der in Sekunden aus Ihren Firmendokumenten antwortet und die Quelle zeigt.</p>
+    <p class="lede" style="max-width:76ch;font-size:17px;color:var(--muted)">Antworten mit Quellen, Indexierung in einer isolierten microVM, eine Konsole für alles.</p>
+    <div class="hero-cta" style="margin-top:30px">
+      <a class="btn btn-primary btn-lg" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <a class="cta-link" href="/en/docs#rag-step-by-step" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Zur Schritt-für-Schritt-Anleitung</a>
+    </div>
+    <ul style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Mit lokalen Modellen bleiben Dokumente im Unternehmen</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Antworten mit Link zur Quelle</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Air-Gap mit lokalem Modell</li>
+      <li style="display:flex;align-items:center;gap:9px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Kein Token-Aufschlag, keine Gebühr pro Schritt</li>
+    </ul>
+   </div>
+   <dc-import name="Chatbot-widget-wireframe" hint-size="100%,540px"></dc-import>
+  </div>
+</header>
+
+<section class="section" data-screen-label="02 Why RAG">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Warum RAG</span>
+      <h2>Antworten in Sekunden <strong>statt Suche in Hunderten Seiten</strong></h2>
+      <p class="sub" style="max-width:76ch">Aus Handbüchern, Richtlinien und Verträgen wird ein Assistent, der in Sekunden antwortet und die Quelle zeigt. Mit einem lokalen Modell verlassen die Dokumente Ihren Server nicht.</p>
+    </header>
+    <div class="uc-caps uc-rail">
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Weniger Routinefragen für Ihre Fachleute</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Der Assistent übernimmt die wiederkehrenden Fragen. Den Rest klären Ihre Fachleute.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Hilfe in jeder Projektphase</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Vom Prüfen der Anforderungen bis zu Alltagsfragen zu Abläufen.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Antworten, die auf die Quelle verweisen</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Jede Antwort nennt Dokument und Seite und lässt sich so nachprüfen.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Auch außerhalb der Geschäftszeiten verfügbar</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Hilfe am Abend und am Wochenende, ohne zusätzliches Personal.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Was sich im Alltag ändert</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Aus einer halben Stunde Suche in PDFs wird ein kurzer Chat.</p>
+      </div>
+    </div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
+      <button type="button" data-rail-nav="prev" aria-label="Zurück" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button>
+      <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
+      <button type="button" data-rail-nav="next" aria-label="Weiter" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="03 Why TakeAny.AI RAG">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-cost"></use></svg><span>Warum TakeAny.AI</span></span>
+      <h2>Alles, was Sie für RAG <strong>im Unternehmen brauchen</strong></h2>
+      <p class="sub" style="max-width:76ch">Kein Konnektor zu einem fremden Dienst, sondern die komplette Plattform: Wissensdatenbank und Indexierung einrichten, Retrieval live nachvollziehen, Chunking per Prompt steuern. Eine Konsole, Ihre Infrastruktur.</p>
+    </header>
+    <div class="uc-caps">
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">On-premise, mit lokalen Modellen air-gap-fähig</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Eine Go-Binary mit eingebetteter Datenbank. Mit einem lokalen Modell läuft sie ohne Internet.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Belegte Antworten, prüfbare Quellen</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Antworten verweisen auf die Quelldokumente (PDF, DOCX) und lassen sich so nachprüfen.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">0 % Token-Aufschlag, keine Gebühr pro Schritt</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Abrechnung pro Lauf, nicht pro Vektorabfrage oder Agentenschritt. Mit lokalem Modell (Ollama, vLLM) oder eigenem API-Schlüssel.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Isolation und Unterstützung bei Pflichten aus DSGVO und EU AI Act</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Die Indexierung läuft in einer isolierten Firecracker-microVM. Zugriffskontrolle, Filter für personenbezogene Daten und Audit-Trail unterstützen Sie bei Ihren Pflichten aus DSGVO und AI Act.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="03 How it works">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>So funktioniert es</span></span>
+      <h2>Aus verstreuten Dokumenten wird eine KI-Wissensdatenbank: <strong>in vier Schritten</strong></h2>
+    </header>
+    <div class="uc-caps uc-rail">
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/voicebot-knowledge.png" alt="TakeAny.AI-Konsole: Wissenskatalog mit rolling- und strict-Wissensdatenbanken und Dokumentquellen" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Wissensdatenbank</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Wissensdatenbank anlegen</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Geben Sie der Wissensdatenbank einen Namen und wählen Sie das Modell, das Dokumente in Abschnitte teilt.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/rag-step-sandbox.png" alt="TakeAny.AI-Konsole: Einstellungen der Firecracker-Sandbox für Hilfsprozesse" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Firecracker-microVM</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Isoliert indexieren</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Die Indexierung läuft in einer isolierten Firecracker-microVM, getrennt von Ihren Systemen. Für URLs ergänzen Sie Jina Reader.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/rag-step-index.png" alt="TakeAny.AI-Konsole: Wissensdatenbank zu 100 % indexiert, Datei-Upload und URL-Import" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Indexierung</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Hochladen, dann alles indexieren</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Laden Sie Dateien oder URLs hoch und starten Sie die Indexierung. Ein Fortschrittsbalken zeigt den Stand.</p></div>
+<div class="uc-card" style="gap:12px"><div class="vb-step-vis" style="aspect-ratio:4 / 3;margin:-4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff"><img src="/assets/platform/vb-step-rag.png" alt="TakeAny.AI-Konsole: Protokoll der Suchen mit Anfrage und gefundenen Textstellen" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top left"></div><span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Suche und Quellen</span><h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Fragen stellen, belegte Antworten erhalten</h3><p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Der Agent durchsucht die Wissensdatenbank und antwortet mit Quelle. Fehlt ein Beleg, sagt er das.</p></div>
+</div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px"><button type="button" data-rail-nav="prev" aria-label="Zurück" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button><div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div><button type="button" data-rail-nav="next" aria-label="Weiter" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button></div>
+    <div class="uc-foot" style="margin-top:24px">
+      <span>Recht · Gesundheitswesen · Finanzdienstleistungen · Unternehmens-IT · Fertigung</span>
+      <span class="right">Eine Plattform, ein Audit-Trail.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="04 Why it is secure">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-sec"></use></svg><span>Warum das sicher ist</span></span>
+      <h2>Souveränität ist hier <strong>Teil der Architektur</strong></h2>
+      <p class="sub" style="max-width:76ch">Vier Eigenschaften der Architektur, nicht vier Schalter, an die Sie denken müssen.</p>
+    </header>
+    <div class="uc-caps uc-rail">
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Jede Antwort lässt sich an einer Quelle prüfen.</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Quellen werden auf Seitenebene erfasst. Jede Antwort lässt sich im Dokument nachlesen.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Der Index bleibt auf Ihrem Host.</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Mit einem lokalen Modell erhält kein Anbieter Ihre Dokumente. Mit einem Cloud-Modell erhält dessen Anbieter die Abschnitte, die für eine Antwort nötig sind.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Fehlende Belege werden benannt, nicht erfunden.</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Der Prompt weist das Modell an, fehlende Belege zuzugeben, statt zu raten.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <h3 style="margin:0;font-size:25px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink);text-wrap:pretty">Indexierung in einer isolierten microVM.</h3>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Ingestion und Indexierung laufen in einer eigenen Firecracker-microVM, getrennt von Ihren Kernsystemen.</p>
+      </div>
+    </div>
+    <div class="rail-nav" style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:26px">
+      <button type="button" data-rail-nav="prev" aria-label="Zurück" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">←</button>
+      <div data-rail-dots="" style="display:flex;align-items:center;gap:8px"></div>
+      <button type="button" data-rail-nav="next" aria-label="Weiter" style="width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-family:var(--font-mono);font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .2s">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="05 Who this is for">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Für wen das passt</span>
+      <h2>Branchen, in denen Datenkontrolle <strong>Pflicht ist</strong></h2>
+    </header>
+    <div class="uc-caps">
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Recht und Compliance</span>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Verträge, Gesetze und Rechtsprechung mit Seitenangaben. Für Due Diligence und Schriftsätze.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Gesundheitswesen und Life Sciences</span>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Klinische Leitlinien und Behandlungspfade auf Ihrer Infrastruktur.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Finanzdienstleistungen und Banken</span>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Risikobewertungen, Prospekte und interne Unterlagen. Mit einem lokalen Modell geht nichts in die Cloud.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Unternehmens-IT und Softwareentwicklung</span>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Codebasen, Architekturentscheidungen und Logs als Kontext für Support und Fehlersuche.</p>
+      </div>
+      <div class="uc-card" style="gap:12px">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>Fertigung und Verteidigung</span>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty">Technische Handbücher, Wartungspläne und Lieferunterlagen auf Ihrer eigenen Infrastruktur.</p>
+      </div>
+      <a href="/de/starten#form" class="uc-card" style="gap:12px;text-decoration:none;justify-content:center;border-style:dashed">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lit-deep)">Ihre Branche</span>
+        <h3 style="margin:0;font-size:21px;font-weight:400;letter-spacing:-0.022em;line-height:1.2;color:var(--ink)">Sagen Sie uns, was Sie indexieren möchten <span class="arrow">→</span></h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="06 Related">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num">Verwandte Themen</span>
+      <h2>Häufig kombiniert <strong>mit diesem Anwendungsfall</strong></h2>
+    </header>
+    <div class="uc-rel">
+      <a href="/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>03 · Lokale GPU-Inferenz</span>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">Ihre GPUs als KI-Plattform fürs ganze Unternehmen.</h3>
+      </a>
+      <a href="/de/anwendungsfaelle/ki-agenten-entwickeln" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>01 · KI-Agenten entwickeln</span>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">KI-Agenten fürs Unternehmen entwickeln und betreiben, auf Ihrem eigenen Server.</h3>
+      </a>
+      <a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm" class="uc-card" style="gap:12px;text-decoration:none;justify-content:flex-start">
+        <span style="display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)"><span style="width:5px;height:5px;border-radius:50%;background:var(--lit);flex:none"></span>04 · Gewachsene ERP- und CRM-Systeme</span>
+        <h3 style="margin:0;font-size:20px;font-weight:400;letter-spacing:-0.022em;line-height:1.22;color:var(--ink);text-wrap:pretty">KI-Agenten für gewachsene ERP- und CRM-Systeme.</h3>
+      </a>
+    </div>
+    <a href="/de/anwendungsfaelle" class="uc-foot" style="margin-top:16px;text-decoration:none">
+      <span>Ihr Anwendungsfall ist nicht dabei?</span>
+      <span class="right">Alle Anwendungsfälle ansehen <span class="arrow">→</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="how-to-start" data-screen-label="07b How to start">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-num" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px"><svg class="icn icn-20" aria-hidden="true"><use href="#i-dash"></use></svg><span>So starten Sie</span></span>
+      <h2>Drei Entscheidungen, <strong>eine Plattform</strong></h2>
+      <p class="sub" style="max-width:76ch">Sie wählen, wo die Plattform läuft, wo gerechnet wird und welches Modell antwortet. TakeAny.AI verbindet den Rest.</p>
+    </header>
+    <figure class="howto"><svg class="howto-d" viewBox="0 0 1200 560" role="img" aria-label="Diagramm: TakeAny.AI verbindet drei Entscheidungen: Deployment (on-premise oder Private Cloud), Rechenleistung (eigene GPUs oder API-Anbieter) und Modell (Open-Weight lokal oder Frontier per API)."><rect x="0" y="0" width="300" height="560" rx="16" fill="#5C2A6B"/><text x="32" y="58" font-family="var(--font-sans)" font-size="30" fill="#FFFFFF" font-weight="600" letter-spacing="-0.5">TakeAny.AI</text><text x="32" y="86" font-family="var(--font-mono)" font-size="12" fill="#DCCCF0" letter-spacing="1.6">CONTROL PLANE</text><path d="M32 108h236" stroke="#FFFFFF" stroke-opacity=".2"/><circle cx="40" cy="145" r="4" fill="#DCCCF0"/><text x="56" y="150" font-family="var(--font-sans)" font-size="17" fill="#FFFFFF">Agent</text><circle cx="40" cy="189" r="4" fill="#DCCCF0"/><text x="56" y="194" font-family="var(--font-sans)" font-size="17" fill="#FFFFFF">Wissensdatenbank</text><circle cx="40" cy="233" r="4" fill="#DCCCF0"/><text x="56" y="238" font-family="var(--font-sans)" font-size="17" fill="#FFFFFF">Guardrails</text><circle cx="40" cy="277" r="4" fill="#DCCCF0"/><text x="56" y="282" font-family="var(--font-sans)" font-size="17" fill="#FFFFFF">Rechte (RBAC)</text><circle cx="40" cy="321" r="4" fill="#DCCCF0"/><text x="56" y="326" font-family="var(--font-sans)" font-size="17" fill="#FFFFFF">Budget und Kosten</text><text x="32" y="528" font-family="var(--font-mono)" font-size="11" fill="#DCCCF0" letter-spacing="1.4">1 KONSOLE, 3 ENTSCHEIDUNGEN</text><path d="M300 84 H340" stroke="#8B3DFF" stroke-width="2"/><circle cx="300" cy="84" r="5" fill="#8B3DFF"/><circle cx="340" cy="84" r="5" fill="#FFFFFF" stroke="#8B3DFF" stroke-width="2"/><rect x="340.75" y="0.75" width="858.5" height="166.5" rx="14" fill="#FAF8FC" stroke="#E7E2EE" stroke-width="1.5"/><text x="372" y="44" font-family="var(--font-mono)" font-size="12" fill="#6A2BD6" letter-spacing="1.6">01 · DEPLOYMENT</text><text x="372" y="80" font-family="var(--font-sans)" font-size="23" fill="#1A1A1A" font-weight="500" letter-spacing="-0.3">Wo die Plattform läuft</text><text x="372" y="114" font-family="var(--font-sans)" font-size="14" fill="#6B6B6B">Braucht einen Linux-Host mit KVM.</text><rect x="668" y="22" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(684 38) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="26" height="10" rx="2.5"/><rect x="3" y="18" width="26" height="10" rx="2.5"/><circle cx="8" cy="9" r="1.3" fill="#8B3DFF" stroke="none"/><circle cx="8" cy="23" r="1.3" fill="#8B3DFF" stroke="none"/><path d="M14 9h10M14 23h10" opacity=".45"/></g><text x="684" y="97" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">On-Premise</text><text x="684" y="117" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">Ihr Serverraum</text><text x="921" y="88" font-family="var(--font-mono)" font-size="13" fill="#6B6B6B" text-anchor="middle">oder</text><rect x="948" y="22" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(964 38) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25h15.5a6 6 0 0 0 .6-11.97A8.5 8.5 0 0 0 8.6 14.6 5.3 5.3 0 0 0 9 25z"/><rect x="13" y="17" width="7" height="5" rx="1.2" stroke="#8B3DFF"/><path d="M14.6 17v-1.6a1.9 1.9 0 0 1 3.8 0V17" stroke="#8B3DFF"/></g><text x="964" y="97" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">Private Cloud</text><text x="964" y="117" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">Ihr Cloud-Anbieter</text><path d="M300 280 H340" stroke="#8B3DFF" stroke-width="2"/><circle cx="300" cy="280" r="5" fill="#8B3DFF"/><circle cx="340" cy="280" r="5" fill="#FFFFFF" stroke="#8B3DFF" stroke-width="2"/><rect x="340.75" y="196.75" width="858.5" height="166.5" rx="14" fill="#FAF8FC" stroke="#E7E2EE" stroke-width="1.5"/><text x="372" y="240" font-family="var(--font-mono)" font-size="12" fill="#6A2BD6" letter-spacing="1.6">02 · COMPUTE</text><rect x="495.2" y="224.82" width="119.02" height="22" rx="11" fill="#8B3DFF" fill-opacity=".12" stroke="#8B3DFF" stroke-width="1.2"/><circle cx="505.65" cy="235.82" r="3.08" fill="#8B3DFF"/><text x="515.55" y="240" font-family="var(--font-mono)" font-size="11" fill="#6A2BD6" font-weight="600" letter-spacing="1.2">IHRE WAHL</text><text x="372" y="276" font-family="var(--font-sans)" font-size="23" fill="#1A1A1A" font-weight="500" letter-spacing="-0.3">Wo gerechnet wird</text><text x="372" y="310" font-family="var(--font-sans)" font-size="14" fill="#6B6B6B">Z. B. OpenRouter, Azure OpenAI,</text><text x="372" y="330" font-family="var(--font-sans)" font-size="14" fill="#6B6B6B">AWS Bedrock.</text><rect x="668" y="218" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(684 234) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="16" height="16" rx="2.5"/><rect x="12.5" y="12.5" width="7" height="7" rx="1" fill="#8B3DFF" stroke="none"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></g><text x="684" y="293" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">Eigene GPUs</text><text x="684" y="313" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">vLLM, Ollama</text><text x="921" y="284" font-family="var(--font-mono)" font-size="13" fill="#6B6B6B" text-anchor="middle">oder</text><rect x="948" y="218" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(964 234) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="6"/><circle cx="11" cy="16" r="1.8" fill="#8B3DFF" stroke="none"/><path d="M17 16h12M24 16v4M28 16v3"/></g><text x="964" y="293" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">API-Anbieter</text><text x="964" y="313" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">mit eigenem Schlüssel</text><path d="M300 476 H340" stroke="#8B3DFF" stroke-width="2"/><circle cx="300" cy="476" r="5" fill="#8B3DFF"/><circle cx="340" cy="476" r="5" fill="#FFFFFF" stroke="#8B3DFF" stroke-width="2"/><rect x="340.75" y="392.75" width="858.5" height="166.5" rx="14" fill="#FAF8FC" stroke="#E7E2EE" stroke-width="1.5"/><text x="372" y="436" font-family="var(--font-mono)" font-size="12" fill="#6A2BD6" letter-spacing="1.6">03 · MODELL</text><rect x="477" y="420.82" width="119.02" height="22" rx="11" fill="#8B3DFF" fill-opacity=".12" stroke="#8B3DFF" stroke-width="1.2"/><circle cx="487.45" cy="431.82" r="3.08" fill="#8B3DFF"/><text x="497.35" y="436" font-family="var(--font-mono)" font-size="11" fill="#6A2BD6" font-weight="600" letter-spacing="1.2">IHRE WAHL</text><text x="372" y="472" font-family="var(--font-sans)" font-size="23" fill="#1A1A1A" font-weight="500" letter-spacing="-0.3">Welches Modell antwortet</text><text x="372" y="506" font-family="var(--font-sans)" font-size="14" fill="#6B6B6B">Air-Gap nur mit lokalen</text><text x="372" y="526" font-family="var(--font-sans)" font-size="14" fill="#6B6B6B">Modellen.</text><rect x="668" y="414" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(684 430) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5 27 9.5v13L16 28.5 5 22.5v-13z"/><path d="M5 9.5 16 15.5 27 9.5M16 15.5v13"/><path d="M16 15.5 27 9.5 16 3.5 5 9.5z" fill="#8B3DFF" fill-opacity=".14" stroke="none"/></g><text x="684" y="489" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">Open-Weight</text><text x="684" y="509" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">lokal, air-gapped</text><text x="921" y="480" font-family="var(--font-mono)" font-size="13" fill="#6B6B6B" text-anchor="middle">oder</text><rect x="948" y="414" width="226" height="124" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(964 430) scale(1)" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4.5 12h23M4.5 20h23" opacity=".45"/><circle cx="25" cy="7" r="2.4" fill="#8B3DFF" stroke="none"/></g><text x="964" y="489" font-family="var(--font-sans)" font-size="17" fill="#1A1A1A" font-weight="500">Frontier</text><text x="964" y="509" font-family="var(--font-mono)" font-size="12" fill="#6B6B6B">per Anbieter-API</text></svg><svg class="howto-m" viewBox="0 0 360 853" role="img" aria-label="Diagramm: TakeAny.AI verbindet drei Entscheidungen: Deployment (on-premise oder Private Cloud), Rechenleistung (eigene GPUs oder API-Anbieter) und Modell (Open-Weight lokal oder Frontier per API)."><path d="M20 112 V633" stroke="#8B3DFF" stroke-width="2"/><path d="M20 150 H36" stroke="#8B3DFF" stroke-width="2"/><circle cx="20" cy="150" r="4.5" fill="#8B3DFF"/><path d="M20 383 H36" stroke="#8B3DFF" stroke-width="2"/><circle cx="20" cy="383" r="4.5" fill="#8B3DFF"/><path d="M20 633 H36" stroke="#8B3DFF" stroke-width="2"/><circle cx="20" cy="633" r="4.5" fill="#8B3DFF"/><rect x="0" y="0" width="360" height="112" rx="14" fill="#5C2A6B"/><text x="20" y="42" font-family="var(--font-sans)" font-size="24" fill="#FFFFFF" font-weight="600" letter-spacing="-0.4">TakeAny.AI</text><text x="20" y="64" font-family="var(--font-mono)" font-size="10" fill="#DCCCF0" letter-spacing="1.4">CONTROL PLANE</text><text x="20" y="90" font-family="var(--font-mono)" font-size="10" fill="#FFFFFF">Agent · Wissen · Guardrails · RBAC · Budget</text><text x="44" y="154" font-family="var(--font-mono)" font-size="10" fill="#6A2BD6" letter-spacing="1.3">01 · DEPLOYMENT</text><text x="44" y="180" font-family="var(--font-sans)" font-size="18" fill="#1A1A1A" font-weight="500" letter-spacing="-0.2">Wo die Plattform läuft</text><rect x="44" y="196" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(56 208) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="26" height="10" rx="2.5"/><rect x="3" y="18" width="26" height="10" rx="2.5"/><circle cx="8" cy="9" r="1.3" fill="#8B3DFF" stroke="none"/><circle cx="8" cy="23" r="1.3" fill="#8B3DFF" stroke="none"/><path d="M14 9h10M14 23h10" opacity=".45"/></g><text x="56" y="261" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">On-Premise</text><text x="56" y="279" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">Ihr Serverraum</text><rect x="206" y="196" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(218 208) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25h15.5a6 6 0 0 0 .6-11.97A8.5 8.5 0 0 0 8.6 14.6 5.3 5.3 0 0 0 9 25z"/><rect x="13" y="17" width="7" height="5" rx="1.2" stroke="#8B3DFF"/><path d="M14.6 17v-1.6a1.9 1.9 0 0 1 3.8 0V17" stroke="#8B3DFF"/></g><text x="218" y="261" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">Private Cloud</text><text x="218" y="279" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">Ihr Cloud-Anbieter</text><text x="44" y="326" font-family="var(--font-sans)" font-size="12.5" fill="#6B6B6B">Braucht einen Linux-Host mit KVM.</text><text x="44" y="387" font-family="var(--font-mono)" font-size="10" fill="#6A2BD6" letter-spacing="1.3">02 · COMPUTE</text><rect x="142.8" y="373.89" width="104.59" height="19" rx="9.5" fill="#8B3DFF" fill-opacity=".12" stroke="#8B3DFF" stroke-width="1.2"/><circle cx="151.825" cy="383.39" r="2.66" fill="#8B3DFF"/><text x="160.375" y="387" font-family="var(--font-mono)" font-size="9.5" fill="#6A2BD6" font-weight="600" letter-spacing="1.2">IHRE WAHL</text><text x="44" y="413" font-family="var(--font-sans)" font-size="18" fill="#1A1A1A" font-weight="500" letter-spacing="-0.2">Wo gerechnet wird</text><rect x="44" y="429" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(56 441) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="16" height="16" rx="2.5"/><rect x="12.5" y="12.5" width="7" height="7" rx="1" fill="#8B3DFF" stroke="none"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></g><text x="56" y="494" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">Eigene GPUs</text><text x="56" y="512" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">vLLM, Ollama</text><rect x="206" y="429" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(218 441) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="6"/><circle cx="11" cy="16" r="1.8" fill="#8B3DFF" stroke="none"/><path d="M17 16h12M24 16v4M28 16v3"/></g><text x="218" y="494" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">API-Anbieter</text><text x="218" y="512" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">mit eigenem Schlüssel</text><text x="44" y="559" font-family="var(--font-sans)" font-size="12.5" fill="#6B6B6B">Z. B. OpenRouter, Azure OpenAI,</text><text x="44" y="576" font-family="var(--font-sans)" font-size="12.5" fill="#6B6B6B">AWS Bedrock.</text><text x="44" y="637" font-family="var(--font-mono)" font-size="10" fill="#6A2BD6" letter-spacing="1.3">03 · MODELL</text><rect x="128" y="623.89" width="104.59" height="19" rx="9.5" fill="#8B3DFF" fill-opacity=".12" stroke="#8B3DFF" stroke-width="1.2"/><circle cx="137.025" cy="633.39" r="2.66" fill="#8B3DFF"/><text x="145.575" y="637" font-family="var(--font-mono)" font-size="9.5" fill="#6A2BD6" font-weight="600" letter-spacing="1.2">IHRE WAHL</text><text x="44" y="663" font-family="var(--font-sans)" font-size="18" fill="#1A1A1A" font-weight="500" letter-spacing="-0.2">Welches Modell antwortet</text><rect x="44" y="679" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(56 691) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5 27 9.5v13L16 28.5 5 22.5v-13z"/><path d="M5 9.5 16 15.5 27 9.5M16 15.5v13"/><path d="M16 15.5 27 9.5 16 3.5 5 9.5z" fill="#8B3DFF" fill-opacity=".14" stroke="none"/></g><text x="56" y="744" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">Open-Weight</text><text x="56" y="762" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">lokal, air-gapped</text><rect x="206" y="679" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/><g transform="translate(218 691) scale(0.875)" fill="none" stroke="#1A1A1A" stroke-width="1.82857" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4.5 12h23M4.5 20h23" opacity=".45"/><circle cx="25" cy="7" r="2.4" fill="#8B3DFF" stroke="none"/></g><text x="218" y="744" font-family="var(--font-sans)" font-size="15" fill="#1A1A1A" font-weight="500">Frontier</text><text x="218" y="762" font-family="var(--font-mono)" font-size="10" fill="#6B6B6B">per Anbieter-API</text><text x="44" y="809" font-family="var(--font-sans)" font-size="12.5" fill="#6B6B6B">Air-Gap nur mit lokalen</text><text x="44" y="826" font-family="var(--font-sans)" font-size="12.5" fill="#6B6B6B">Modellen.</text></svg><figcaption class="howto-extra"><b>Für RAG brauchen Sie außerdem:</b> eine Wissensdatenbank mit Quellen (Dateien, Links, eine Website), indexiert in einer isolierten microVM.</figcaption></figure>
+    <a href="/de/starten" class="uc-foot" style="margin-top:24px;text-decoration:none"><span>Kostenlose Sandbox oder Installation bei Ihnen</span><span class="right">Loslegen <span class="arrow">→</span></span></a>
+  </div>
+</section>
+
+<section class="section" id="faq-uc" data-screen-label="FAQ">
+  <div class="container">
+    <header class="section-head"><span class="section-num">FAQ</span><h2>Häufige <strong>Fragen</strong></h2></header>
+    <div class="faq-list">
+<details><summary><h3>Was ist der RAG-Assistent von TakeAny.AI?</h3><span class="pl" aria-hidden="true"></span></summary><p>Ein Agent, der Fragen aus den Dokumenten Ihrer Organisation beantwortet (Retrieval-Augmented Generation) und zu jeder Antwort die Quelle zeigt. Wissensdatenbank und Index laufen auf Ihrem Server.</p></details>
+<details><summary><h3>Verlassen Dokumente das Unternehmen?</h3><span class="pl" aria-hidden="true"></span></summary><p>Nicht mit einem lokalen Modell: Dokumente, Index und Antworten bleiben in Ihrer Umgebung, und die Plattform kann air-gapped laufen. Binden Sie ein Cloud-Modell an, gehen die für eine Antwort nötigen Textabschnitte an diesen Anbieter.</p></details>
+<details><summary><h3>Wer hat Zugriff auf die Wissensdatenbank?</h3><span class="pl" aria-hidden="true"></span></summary><p>Wem Sie ihn geben. Rechte vergeben Sie pro Agent und pro Wissensdatenbank, und jede Zugriffsänderung steht im Audit-Log: Akteur, Aktion, Ziel und Ergebnis.</p></details>
+<details><summary><h3>Wie unterstützt RAG bei DSGVO und EU AI Act?</h3><span class="pl" aria-hidden="true"></span></summary><p>Mit Mechanismen, die Sie bei Ihren Pflichten unterstützen: Zugriffskontrolle, Filter für personenbezogene Daten am Ausgang und Logs (Artikel 12 des AI Act regelt Aufzeichnungspflichten). Die Plattform ist nicht zertifiziert und ersetzt Ihr Compliance-Programm nicht.</p></details>
+<details><summary><h3>Was ist RAG, einfach erklärt?</h3><span class="pl" aria-hidden="true"></span></summary><p>Retrieval-Augmented Generation (RAG) verbindet eine Suche mit einem Sprachmodell. Das System findet zuerst passende Stellen in Ihren Dokumenten, dann formuliert das Modell daraus eine Antwort mit Quelle. Ihre Dokumente müssen dafür nicht ins Modell trainiert werden.</p></details>
+<details><summary><h3>Ist ein lokales RAG automatisch DSGVO-konform?</h3><span class="pl" aria-hidden="true"></span></summary><p>Nein. Der lokale Betrieb vermeidet die Übermittlung an Dritte, aber Rechtsgrundlage, Zugriffsrechte, Löschfristen und Dokumentation müssen Sie weiterhin regeln. TakeAny.AI unterstützt Sie dabei mit Rechten pro Wissensdatenbank, einem Filter für personenbezogene Daten und einem Audit-Trail.</p></details>
+    </div>
+  </div>
+</section>
+<section class="cta-strip plum" data-screen-label="07 Close">
+  <div class="container cta-grid">
+    <div><h2>Ihr eigenes RAG. <strong>Auf Ihrem Server statt in einer fremden Cloud</strong></h2></div>
+    <div class="cta-bts">
+      <a class="btn btn-lg ta-btn-light" href="/de/starten">Loslegen <span class="arrow">→</span></a>
+      <a class="cta-link" href="/de/preise" style="display:inline-flex;align-items:center;align-self:center;gap:6px;padding:10px 4px;font-size:16px;font-weight:500;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;background:none;border:0">Preise ansehen →</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top" style="grid-template-columns:1.25fr 1fr 1.35fr 0.9fr">
+      <div class="foot-brand">
+        <a class="wordmark" href="/de/" aria-label="TakeAny.AI"><x-import component-from-global-scope="TakeAnyAIDesignSystem_365327.Logo" height="36px" hint-size="189px,36px"></x-import></a>
+        <details class="lang-picker" style="position:relative;margin-top:14px;width:max-content">
+          <summary style="display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--ink);padding:6px 0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.9 8h12.2"></path><path d="M8 1.8c1.7 1.7 2.6 3.8 2.6 6.2S9.7 12.5 8 14.2C6.3 12.5 5.4 10.4 5.4 8S6.3 3.5 8 1.8Z"></path></svg><span>Deutsch</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px;opacity:.7"><path d="M3 4.8 6 7.8l3-3"></path></svg></summary>
+          <div role="group" aria-label="Sprache" style="position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;min-width:168px;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column">
+            <a href="/en/use-cases/self-hosted-rag-assistant" hreflang="en" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">English</a>
+            <a href="/de/anwendungsfaelle/rag-on-premise" hreflang="de" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-3)">Deutsch<span style="font-size:11px;font-family:var(--font-mono)">✓</span></a>
+            <a href="/pl/zastosowania/rag-dla-firmy" hreflang="pl" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px;color:var(--muted);text-decoration:none;background:transparent">Polski</a>
+          </div>
+        </details>
+        <p>Die Control Plane für KI-Agenten. Auf Ihrer Infrastruktur.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Produkt</h6>
+        <ul>
+          <li><a href="/de/produkt">Überblick</a></li>
+          <li><a href="/de/anwendungsfaelle">Anwendungsfälle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-sovereignty">Souveränität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#stack">Sicherheit</a></li>
+          <li><a href="/de/was-uns-unterscheidet#identity-access">Zugriff &amp; Identität</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-cost">Kostenkontrolle</a></li>
+          <li><a href="/de/was-uns-unterscheidet#why-model-freedom">Freie Modellwahl</a></li>
+          <li><a href="/de/preise">Preise</a></li>
+          <li><a href="/de/was-uns-unterscheidet">Was uns unterscheidet</a></li>
+          <li><a href="/de/n8n-alternative">TakeAny.AI vs. n8n</a></li>
+          <li><a href="/de/dify-alternative">TakeAny.AI vs. Dify.ai</a></li>
+          <li><a href="/de/flowise-langflow-alternative">TakeAny.AI vs. Flowise / Langflow</a></li>
+          <li><a href="/de/lindy-alternative">TakeAny.AI vs. Lindy.ai</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Anwendungsfälle</h6>
+        <ul>
+          <li><a href="/de/anwendungsfaelle/ki-telefonassistent">KI-Telefonassistent und Voicebot</a></li>
+          <li><a href="/de/anwendungsfaelle/chatbot-mit-wissensdatenbank">KI-Chatbot mit Wissensdatenbank</a></li>
+          <li><a href="/de/anwendungsfaelle/rag-on-premise">RAG für vertrauliche Dokumente</a></li>
+          <li><a href="/de/anwendungsfaelle/white-label-ki">White-Label-KI unter Ihrer Marke</a></li>
+          <li><a href="/de/anwendungsfaelle/ausschreibungen-automatisieren">Ausschreibungen mit KI bearbeiten</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-agenten-entwickeln">KI-Agenten mit Zugriff auf Firmendaten</a></li>
+          <li><a href="/de/anwendungsfaelle/ki-fuer-erp-und-crm">KI-Agenten für ERP und CRM</a></li>
+          <li><a href="/de/anwendungsfaelle/prozessautomatisierung-on-premise">Workflow-Automatisierung auf eigenen Servern</a></li>
+          <li><a href="/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus">Lokale LLMs auf eigenen GPUs</a></li>
+          <li><a href="/de/anwendungsfaelle/freie-modellwahl-llm">Freie Modellwahl</a></li>
+          <li><a href="/de/starten#form">Ihre KI-Idee <span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Loslegen</h6>
+        <ul>
+          <li><a href="/de/starten">Loslegen</a></li>
+          <li><a href="/en/docs">Doku</a></li>
+          <li><a href="/de/blog">Blog</a></li>
+          <li><a href="/de/starten#talk">Kontakt aufnehmen</a></li>
+          <li><a href="/de/partner">Partnerschaft</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin:8px 0 28px;min-height:64px;background:var(--surface-plum);border-radius:14px;padding:10px 12px 10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+      <img src="/_ds/takeany-ai-design-system-365327f4-89d8-418c-be14-ea19a91e4fcb/assets/logo/takeany-logo-ube-butter.svg" alt="TakeAny.AI" width="137" height="26" style="height:26px;width:auto;display:block">
+      <span style="width:1px;height:28px;background:rgba(255,255,255,.2)"></span>
+      <div style="position:relative;flex:1 1 360px;min-width:0">
+        <button type="button" onClick="{{ abToggle }}" aria-expanded="{{ abOpenStr }}" style="width:100%;max-width:640px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#fff;font-size:14.5px;cursor:pointer;text-align:left">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-on-plum-muted);white-space:nowrap">KI einsetzen für</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ abCur.full }}</span>
+          <span style="color:var(--text-on-plum-muted)">{{ abCaret }}</span>
+        </button>
+        <ul style="display:{{ abListDisplay }};position:absolute;left:0;bottom:52px;width:100%;max-width:640px;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;z-index:30">
+          <sc-for list="{{ abItems }}" as="it" hint-placeholder-count="5">
+            <li style="border-bottom:1px solid var(--line)"><a href="{{ it.href }}" onClick="{{ it.pick }}" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:baseline;min-height:52px;padding:14px 18px;color:var(--ink);text-decoration:none;background:{{ it.bg }}" style-hover="background:var(--ube-lavender-50)"><span style="font-size:15px;line-height:1.35">{{ it.full }}</span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+      <a class="btn btn-accent" href="/de/starten#form" style="margin-left:auto">Ihre KI-Idee umsetzen <span class="arrow">→</span></a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 TakeAny.AI</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/de/rechtliches#privacy">Datenschutz</a> · <a href="/de/rechtliches#terms">AGB</a> · <a href="/de/rechtliches#dpa">AVV</a> · <a href="#" data-cookie-settings="">Cookie-Einstellungen</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<a id="backTop" href="#" aria-label="Nach oben" title="Nach oben" style="position:fixed;right:22px;bottom:28px;z-index:70;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--muted);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 200ms ease,transform 200ms ease,color 160ms ease,border-color 160ms ease" onMouseEnter="this.style.color='var(--ink)';this.style.borderColor='var(--ink)'" onMouseLeave="this.style.color='var(--muted)';this.style.borderColor='var(--line)'"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5"></path><path d="M3 6.3 7 2.3l4 4"></path></svg></a>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return { ...this.__rv0(), ...this.__ab() }; }
+  __ab() {
+    const L = [
+          { n: '01', full: 'RAG für Dokumente, die das Haus nicht verlassen dürfen', href: '/de/anwendungsfaelle/rag-on-premise' },
+          { n: '02', full: 'Lokale LLMs auf Ihren GPU-Servern bereitstellen', href: '/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus' },
+          { n: '03', full: 'KI-Agenten ans ERP anbinden, auch ohne moderne API', href: '/de/anwendungsfaelle/ki-fuer-erp-und-crm' },
+          { n: '04', full: 'LLMs frei kombinieren und wechseln, ohne Umbau', href: '/de/anwendungsfaelle/freie-modellwahl-llm' },
+          { n: '05', full: 'White-Label-KI unter Ihrer Marke verkaufen', href: '/de/anwendungsfaelle/white-label-ki' },
+          { n: '06', full: 'Ihre KI-Idee umsetzen', href: '/de/starten#form', hl: true }
+        ];
+    const ab = this.state.ab || 0, open = !!this.state.abOpen;
+    return {
+      abCur: L[ab], abOpenStr: open ? 'true' : 'false', abCaret: open ? '▴' : '▾', abListDisplay: open ? 'block' : 'none',
+      abToggle: () => this.setState(s => ({ abOpen: !s.abOpen })),
+      abItems: L.map((x, k) => ({ ...x, bg: x.hl ? 'var(--ube-lavender-100)' : k === ab ? 'var(--ube-lavender-50)' : '#fff', pick: () => this.setState({ ab: k, abOpen: false }) }))
+    };
+  }
+  groups = { get: 6, sec: 4 };
+  state = { navOpen: false, tabs: { get: 0, sec: 0 } };
+
+  componentDidMount() { document.documentElement.lang = 'de'; }
+
+  step(group, d) {
+    const n = this.groups[group];
+    this.setState(s => ({ tabs: Object.assign({}, s.tabs, { [group]: (s.tabs[group] + d + n) % n }) }));
+  }
+  pick(group, i) {
+    this.setState(s => ({ tabs: Object.assign({}, s.tabs, { [group]: i }) }));
+  }
+
+  btnStyle(active) {
+    return {
+      display: 'grid', gridTemplateColumns: '28px 1fr', alignItems: 'center', gap: 12,
+      width: '100%', padding: '10px 8px', border: 0, borderRadius: 9, cursor: 'pointer',
+      background: active ? 'var(--paper-2)' : 'transparent',
+      fontSize: 16, fontWeight: 400, letterSpacing: '-0.012em', lineHeight: 1.3, textAlign: 'left',
+      color: active ? 'var(--ink)' : 'var(--muted-2)',
+      transition: 'color 160ms ease, background 160ms ease'
+    };
+  }
+  icoStyle(active) {
+    return {
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      width: 28, height: 28, borderRadius: 7,
+      border: '1px solid ' + (active ? 'var(--ink)' : 'var(--line)'),
+      background: 'var(--paper)',
+      fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600, letterSpacing: '.03em',
+      color: active ? 'var(--ink)' : 'var(--muted-2)',
+      transition: 'border-color 160ms ease, color 160ms ease'
+    };
+  }
+
+  __rv0() {
+    const navOpen = this.state.navOpen;
+    const vals = {
+      toggleMobileNav: () => this.setState(s => ({ navOpen: !s.navOpen })),
+      mobileMenuStyle: { opacity: navOpen ? 1 : 0, pointerEvents: navOpen ? 'auto' : 'none' }
+    };
+    Object.keys(this.groups).forEach(g => {
+      const active = this.state.tabs[g];
+      vals[g + 'Prev'] = () => this.step(g, -1);
+      vals[g + 'Next'] = () => this.step(g, 1);
+      for (let i = 0; i < this.groups[g]; i++) {
+        vals[g + 'Active' + i] = active === i;
+        vals[g + 'Btn' + i] = this.btnStyle(active === i);
+        vals[g + 'Ico' + i] = this.icoStyle(active === i);
+        vals[g + 'Set' + i] = () => this.pick(g, i);
+      }
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

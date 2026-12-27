@@ -1,5 +1,36 @@
 # TakeAny.AI — Netlify redirects
 
+# German: visitors from Germany and Austria; the language switcher cookie overrides it
+/      /de/  302  Country=de,at
+/de/docs  /en/docs  301!
+/de/produkt  /de/produkt.html  200
+/de/was-uns-unterscheidet  /de/was-uns-unterscheidet.html  200
+/de/preise  /de/preise.html  200
+/de/starten  /de/starten.html  200
+/de/partner  /de/partner.html  200
+/de/rechtliches  /de/rechtliches.html  200
+/de/anwendungsfaelle  /de/anwendungsfaelle.html  200
+/de/anwendungsfaelle/ki-telefonassistent  /de/anwendungsfaelle/ki-telefonassistent.html  200
+/de/anwendungsfaelle/chatbot-mit-wissensdatenbank  /de/anwendungsfaelle/chatbot-mit-wissensdatenbank.html  200
+/de/anwendungsfaelle/rag-on-premise  /de/anwendungsfaelle/rag-on-premise.html  200
+/de/anwendungsfaelle/white-label-ki  /de/anwendungsfaelle/white-label-ki.html  200
+/de/anwendungsfaelle/ausschreibungen-automatisieren  /de/anwendungsfaelle/ausschreibungen-automatisieren.html  200
+/de/anwendungsfaelle/ki-agenten-entwickeln  /de/anwendungsfaelle/ki-agenten-entwickeln.html  200
+/de/anwendungsfaelle/ki-fuer-erp-und-crm  /de/anwendungsfaelle/ki-fuer-erp-und-crm.html  200
+/de/anwendungsfaelle/prozessautomatisierung-on-premise  /de/anwendungsfaelle/prozessautomatisierung-on-premise.html  200
+/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus  /de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus.html  200
+/de/anwendungsfaelle/freie-modellwahl-llm  /de/anwendungsfaelle/freie-modellwahl-llm.html  200
+/de/n8n-alternative  /de/n8n-alternative.html  200
+/de/dify-alternative  /de/dify-alternative.html  200
+/de/flowise-langflow-alternative  /de/flowise-langflow-alternative.html  200
+/de/lindy-alternative  /de/lindy-alternative.html  200
+/de/blog  /de/blog.html  200
+/de/blog/digitale-souveraenitaet-ki  /de/blog/digitale-souveraenitaet-ki.html  200
+/de/blog/schutz-vor-prompt-injection  /de/blog/schutz-vor-prompt-injection.html  200
+/de/blog/llm-kosten-fuer-unternehmen  /de/blog/llm-kosten-fuer-unternehmen.html  200
+/de/blog/sandbox-fuer-ki-agenten  /de/blog/sandbox-fuer-ki-agenten.html  200
+# /German
+
 # Root: visitor language
 /      /pl/  302  Language=pl
 /      /en/  302

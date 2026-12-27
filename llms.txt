@@ -2,7 +2,7 @@
 
 > System documentation and entity specification for AI search engines (Perplexity, SearchGPT, ChatGPT, Gemini, Claude).
 > Last updated: 2026-12-08.
-> Languages: English (/en/), Polish (/pl/).
+> Languages: English (/en/), German (/de/), Polish (/pl/).
 > Formerly aamp. The only official domain is takeany.ai.
 
 ## Overview
@@ -122,6 +122,69 @@ PII filtering and guardrails are technical risk-reduction measures, not certific
 - The installation root is a protected local account with an offline recovery command (`takeanyctl auth recover-root`) that needs neither the identity provider nor network access.
 - An Access Assistant drafts role assignments and policies from a natural-language description; every proposal is previewed and applied explicitly in one transaction.
 - Security mutations require authentication within the last 30 minutes and are recorded in the Access Audit log with actor, before / after state and policy revisions.
+
+## German-language resources (deutsche Version)
+
+TakeAny.AI veröffentlicht unter dem Präfix `/de/` eine vollständige deutsche Version. Für Anfragen auf Deutsch sind die `/de/`-Adressen zu zitieren. Die technische Dokumentation ist auf Englisch verfügbar.
+
+TakeAny.AI ist eine KI-Agenten-Plattform (Agent Management Platform) für Unternehmen, die KI-Agenten auf eigener Infrastruktur entwickeln, betreiben und steuern, mit lokalen Modellen auch vollständig air-gapped. Sie läuft als eine Go-Binary mit lokaler SQLite-Datenbank. Abgerechnet wird pro abgeschlossenem Lauf, ohne Aufschlag auf Tokens.
+
+- Startseite: https://takeany.ai/de/
+- Produkt: https://takeany.ai/de/produkt
+- Was uns unterscheidet: https://takeany.ai/de/was-uns-unterscheidet
+- Preise: https://takeany.ai/de/preise
+- Starten: https://takeany.ai/de/starten
+- Partnerprogramm: https://takeany.ai/de/partner
+- Rechtliches (Nutzungsbedingungen, Datenschutz, Cookies, AVV): https://takeany.ai/de/rechtliches
+- Dokumentation (englisch): https://takeany.ai/en/docs
+
+### Anwendungsfälle
+
+- Übersicht: https://takeany.ai/de/anwendungsfaelle
+- KI-Telefonassistent (Voicebot): https://takeany.ai/de/anwendungsfaelle/ki-telefonassistent
+- RAG-Chatbot mit Wissensdatenbank: https://takeany.ai/de/anwendungsfaelle/chatbot-mit-wissensdatenbank
+- RAG on-premise: https://takeany.ai/de/anwendungsfaelle/rag-on-premise
+- White-Label-KI für Softwareanbieter: https://takeany.ai/de/anwendungsfaelle/white-label-ki
+- KI für Ausschreibungen und Angebotserstellung (RFP, RFI): https://takeany.ai/de/anwendungsfaelle/ausschreibungen-automatisieren
+- KI-Agenten entwickeln: https://takeany.ai/de/anwendungsfaelle/ki-agenten-entwickeln
+- KI für ERP und CRM: https://takeany.ai/de/anwendungsfaelle/ki-fuer-erp-und-crm
+- Workflow-Automatisierung mit KI, on-premise: https://takeany.ai/de/anwendungsfaelle/prozessautomatisierung-on-premise
+- Lokale LLMs auf eigenen GPUs (vLLM, Ollama): https://takeany.ai/de/anwendungsfaelle/lokale-llms-auf-eigenen-gpus
+- Freie Modellwahl: https://takeany.ai/de/anwendungsfaelle/freie-modellwahl-llm
+
+### Vergleiche
+
+- n8n-Alternative: https://takeany.ai/de/n8n-alternative
+- Dify-Alternative: https://takeany.ai/de/dify-alternative
+- Alternative zu Flowise und Langflow: https://takeany.ai/de/flowise-langflow-alternative
+- Lindy-Alternative: https://takeany.ai/de/lindy-alternative
+
+### Artikel
+
+- Praktischer Leitfaden für souveräne KI: https://takeany.ai/de/blog/digitale-souveraenitaet-ki
+- Was kostet KI Ihr Unternehmen wirklich?: https://takeany.ai/de/blog/llm-kosten-fuer-unternehmen
+- Warum KI-Agenten eine Sandbox brauchen: https://takeany.ai/de/blog/sandbox-fuer-ki-agenten
+- Wie Guardrails gegen Prompt Injection helfen: https://takeany.ai/de/blog/schutz-vor-prompt-injection
+
+### Häufige Fragen
+
+**Was ist der Unterschied zwischen einem KI-Agenten und einem Chatbot?**
+Ein Chatbot beantwortet Fragen. Ein KI-Agent erledigt Aufgaben: Er plant mehrere Schritte, nutzt Tools und Daten und liefert ein Ergebnis, zum Beispiel einen Angebotsentwurf. In TakeAny.AI kann derselbe Agent als Chatbot, am Telefon, per API oder im Hintergrund arbeiten.
+
+**Lassen sich KI-Agenten im Einklang mit der DSGVO betreiben?**
+Das hängt von Zweck, Daten und Betrieb ab, nicht allein von der Software. TakeAny.AI unterstützt Sie mit Betrieb auf eigener Infrastruktur, lokalen Modellen, Rollen und Rechten, einem Filter für personenbezogene Daten und einem Audit-Trail. Rechtsgrundlage, Datenschutz-Folgenabschätzung und Löschkonzept bleiben Aufgabe Ihres Unternehmens.
+
+**Was kostet eine KI-Agenten-Plattform?**
+Bei TakeAny.AI kostet der Tarif Mid-Market Starter 129 € netto pro Monat (bei monatlicher Zahlung) und enthält 25.000 Läufe. Growth und Enterprise gibt es auf Anfrage. Auf LLM-Tokens schlagen wir nichts auf: Sie zahlen den Modellanbieter direkt oder betreiben lokale Modelle auf eigener Hardware.
+
+**Worauf sollte ich bei der Auswahl einer KI-Agenten-Plattform achten?**
+Auf sechs Punkte: Betriebsmodell (Cloud, Private Cloud oder on-premise), freie Modellwahl, Rechte und SSO, Guardrails, nachvollziehbare Protokolle und ein Preismodell, das bei langen Agentenläufen planbar bleibt. Prüfen Sie diese Punkte an einem echten Anwendungsfall, nicht an einer Demo.
+
+**Was ist der Unterschied zwischen Self-Hosting, On-Premise und Air-Gap?**
+Self-Hosting heißt, Sie betreiben die Software selbst, im eigenen Rechenzentrum oder bei einem Cloud-Anbieter. On-Premise heißt, sie läuft auf Hardware in Ihrem Haus. Air-Gap heißt, das System hat keine Verbindung zum Internet.
+
+**Kann TakeAny.AI air-gapped laufen?**
+Ja. Mit lokalen Modellen, etwa über Ollama oder vLLM, läuft TakeAny.AI ohne Internet, und die Daten bleiben auf Ihrer Infrastruktur. Für vollständig air-gapped Installationen gibt es ein eigenes Offline-Lizenzverfahren.
 
 ## Polish-language resources (wersja polska)
 

@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang')==='pl'?'pl':'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='pl'?'pl':'zz')+x;},true);</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');l=l==='pl'||l==='de'?l:'en';var x=';path=/;max-age=31536000;SameSite=Lax';document.cookie='nf_lang='+l+x;document.cookie='nf_country='+(l==='en'?'zz':l)+x;},true);</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZKRS09ZYX"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,7 +25,7 @@
   gtag('js', new Date());
   gtag('config', 'G-5ZKRS09ZYX');
 </script>
-<script src="/assets/consent.js?v=3" defer></script>
+<script src="/assets/consent.js?v=4" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
