@@ -718,7 +718,9 @@ footer{padding:64px 0 32px;background:var(--paper-2)}
 body.mm-open .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 body.mm-open .nav-toggle span:nth-child(2){opacity:0}
 body.mm-open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.mobile-menu{position:fixed;inset:auto;top:100%;left:0;right:0;bottom:auto;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));z-index:49;background:rgba(255,255,255,0.98);backdrop-filter:saturate(180%) blur(8px);-webkit-backdrop-filter:saturate(180%) blur(8px);opacity:0;pointer-events:none;transition:opacity 180ms ease;overflow-y:auto}
+/* absolute, not fixed: anchored to .nav-wrap in every browser. With fixed, top:100% only worked where
+   backdrop-filter makes .nav-wrap the containing block; elsewhere the menu opened below the screen. */
+.mobile-menu{position:absolute;inset:auto;top:100%;left:0;right:0;bottom:auto;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));z-index:49;background:rgba(255,255,255,0.98);backdrop-filter:saturate(180%) blur(8px);-webkit-backdrop-filter:saturate(180%) blur(8px);opacity:0;pointer-events:none;transition:opacity 180ms ease;overflow-y:auto}
 body.mm-open{overflow:hidden}
 body.mm-open .mobile-menu{opacity:1;pointer-events:auto}
 .mm-inner{max-width:var(--container);margin:0 auto;padding:20px var(--gutter) 40px;display:flex;flex-direction:column;min-height:100%}
