@@ -22,6 +22,7 @@
 #faq-home details p{margin:0 4px 22px;max-width:76ch;font-size:15px;line-height:1.6;color:var(--muted)}
 </style>
 <style id="pf-card-css">#platform .pf-split{background:var(--ube-lavender-50,#FAF8FC)}#platform .pf-split-copy{background:transparent}</style>
+<style>/* hero-words */.ta-h1 [data-w]::before{content:attr(data-w)}</style>
 </head>
 <body>
 <x-dc>
@@ -902,10 +903,8 @@ html[data-bul-style="dash"] [data-bul]::before{width:12px;height:1.5px;backgroun
       <button type="button" class="nav-toggle ta-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
     <div class="ta-mast-copy">
-      <h1 class="ta-h1" style="margin-top:0"><span class="h1-kicker">AI agent platform to build and manage agents</span><span>Ship the <span style="display:inline-grid;vertical-align:bottom"><sc-for list="{{ rotAi }}" as="r" hint-placeholder-count="3"><span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ r.wd }};opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span></sc-for></span> idea</span> <span style="display:grid;font-weight:800">
-        <sc-for list="{{ rot }}" as="r" hint-placeholder-count="3">
-          <span aria-hidden="{{ r.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ r.o }};transform:{{ r.tf }};transition:opacity 320ms ease, transform 420ms ease">{{ r.w }}</span>
-        </sc-for>
+      <h1 class="ta-h1" style="margin-top:0"><span class="h1-kicker">AI agent platform to build and manage agents</span><span>Ship the <span style="display:inline-grid;vertical-align:bottom"><!-- rotAi --><span aria-hidden="{{ rotAi.0.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ rotAi.0.wd }};opacity:{{ rotAi.0.o }};transform:{{ rotAi.0.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw">AI</span></span><span aria-hidden="{{ rotAi.1.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ rotAi.1.wd }};opacity:{{ rotAi.1.o }};transform:{{ rotAi.1.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw" data-w="LLM"></span></span><span aria-hidden="{{ rotAi.2.hid }}" style="grid-area:1 / 1;display:block;white-space:nowrap;width:{{ rotAi.2.wd }};opacity:{{ rotAi.2.o }};transform:{{ rotAi.2.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw" data-w="GenAI"></span></span><!-- /rotAi --></span> idea</span> <span style="display:grid;font-weight:800">
+        <!-- rot --><span aria-hidden="{{ rot.0.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ rot.0.o }};transform:{{ rot.0.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw">your boss pitched</span></span><span aria-hidden="{{ rot.1.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ rot.1.o }};transform:{{ rot.1.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw" data-w="HR asked for"></span></span><span aria-hidden="{{ rot.2.hid }}" style="grid-area:1 / 1;display:block;font-weight:800;opacity:{{ rot.2.o }};transform:{{ rot.2.tf }};transition:opacity 320ms ease, transform 420ms ease"><span class="hw" data-w="security vetoed"></span></span><!-- /rot -->
       </span></h1>
       <p class="ta-lede"><strong>AI agents</strong>, <strong>LLMs</strong> and <strong>RAG</strong> on <strong>your own server</strong> or in a <strong>private cloud</strong>. <strong>Any model</strong>, local or via API. Fully air-gapped with local models.</p>
       <div class="ta-ctas" style="align-items:center;gap:12px 28px">
